@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.git/
+__pycache__/
+*.py[cod]
+*.duckdb
+*.duckdb.wal
+.ingest_status.json
+.ingest.lock
+.pytest_cache/
+.coverage
+*.log
+tests/

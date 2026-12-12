@@ -1,0 +1,15 @@
+streamlit>=1.40
+fastapi>=0.115
+uvicorn[standard]>=0.30
+duckdb>=1.1
+pandas>=2.0
+numpy>=2.0
+openpyxl>=3.1
+pyyaml>=6.0
+requests>=2.31
+python-dotenv>=1.0,<2
+scikit-learn>=1.6,<1.7
+shap>=0.54,<0.55
+joblib>=1.5,<1.6
+psycopg[binary]>=3.2,<4
+python-pptx>=1.0,<1.1
