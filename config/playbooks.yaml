@@ -1,0 +1,68 @@
+# Ação sugerida para cada motivo. A primeira regra que combinar vale.
+# Campos de "quando": motivo, faixa (Alto/Médio/Baixo), tipo (Público/Privado).
+
+playbooks:
+  - quando: {motivo: Técnico, faixa: Alto}
+    acao: Revisão técnica proativa dos pontos com mais quedas
+    responsavel: Suporte N2
+    prazo_horas: 24
+    passos:
+      - Ligar para o cliente antes que ele ligue, reconhecendo as quedas recentes
+      - Abrir análise de causa raiz dos pontos mais afetados (link, equipamento, energia)
+      - Enviar plano de correção com data e acompanhar até a estabilidade voltar
+
+  - quando: {motivo: Técnico}
+    acao: Monitorar de perto e corrigir a causa das instabilidades
+    responsavel: Suporte N1
+    prazo_horas: 72
+    passos:
+      - Revisar os alertas do Zabbix dos pontos afetados
+      - Agendar manutenção preventiva se houver padrão
+
+  - quando: {motivo: Atendimento}
+    acao: Designar um responsável único e resolver a causa dos chamados repetidos
+    responsavel: Coordenação de Suporte
+    prazo_horas: 48
+    passos:
+      - Revisar todos os chamados repetidos e reabertos do cliente
+      - Nomear um analista de referência e informar ao cliente
+      - Retornar com a causa raiz e o que muda a partir de agora
+
+  - quando: {motivo: Financeiro, tipo: Público}
+    acao: Verificar com o órgão o andamento do empenho e da liquidação
+    responsavel: Financeiro
+    prazo_horas: 72
+    passos:
+      - Confirmar se as notas foram atestadas e se há empenho para o exercício
+      - Ajudar o fiscal do contrato com a documentação pendente
+
+  - quando: {motivo: Financeiro}
+    acao: Contato do Financeiro para entender a situação e oferecer renegociação
+    responsavel: Financeiro
+    prazo_horas: 72
+    passos:
+      - Ligar antes de qualquer bloqueio ou cobrança formal
+      - Oferecer parcelamento ou ajuste de vencimento
+      - Avisar o Comercial se houver risco de downgrade
+
+  - quando: {motivo: Relacionamento}
+    acao: Conversa de renovação com proposta de valor
+    responsavel: Comercial
+    prazo_horas: 168
+    passos:
+      - Levar um resumo do que o cliente usou e dos resultados no período
+      - Apresentar melhorias ou upgrade antes de o cliente cotar a concorrência
+
+  - quando: {}
+    acao: Acompanhamento de rotina
+    responsavel: Comercial
+    prazo_horas: 720
+    passos:
+      - Manter o contato periódico
+
+# Reforços que se somam à ação principal
+escalonamento:
+  - quando: {faixa: Alto, mensalidade_percentil_min: 75}
+    acao: "Cliente de alto valor: Comercial entra junto com uma reunião executiva"
+  - quando: {faixa: Alto, motivo: Técnico, tipo: Público}
+    acao: "Checar se houve descumprimento de SLA previsto em contrato e registrar justificativa"

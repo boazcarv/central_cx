@@ -1,91 +1,24 @@
 services:
   api:
     build: .
-    command: uvicorn api:app --host 0.0.0.0 --port 8000
-    environment:
-      DUCKDB_PATH: /data/central_cx.duckdb
-      SNAPSHOT_PATH: /app/data.json
-      APP_ENV: ${APP_ENV:-development}
-      API_ACCESS_KEY: ${API_ACCESS_KEY:-}
-    ports:
-      - "8000:8000"
-    volumes:
-      - .:/app
-      - central-cx-data:/data
+    command: uvicorn central_cx.api:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes: ["dados:/app/data"]
 
   painel:
     build: .
-    command: streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enableCORS false --server.enableXsrfProtection false
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
     environment:
-      API_URL: http://api:8000
-      API_ACCESS_KEY: ${API_ACCESS_KEY:-}
-    ports:
-      - "8501:8501"
-    volumes:
-      - .:/app
-    depends_on:
-      - api
+      CX_API_URL: http://api:8000     # o painel consome a API, como na arquitetura de produção
+    ports: ["8501:8501"]
+    depends_on: [api]
 
-  # Opt-in daily rebuild from CSV; mount a trusted source directory explicitly.
-  ingestor:
+  # Roda o pipeline sob demanda: docker compose run --rm pipeline
+  pipeline:
     build: .
-    profiles: ["ingest"]
-    command: python ingest_job.py --daily --source-dir /sources
-    environment:
-      SNAPSHOT_PATH: /app/data.json
-    volumes:
-      - .:/app
-      - ${CSV_SOURCE_DIR_HOST:-../datasets_pacote_alunos_v1/csv}:/sources:ro
-
-  # PostgreSQL stack is opt-in and uses demo-only credentials.
-  postgres:
-    image: postgres:16-alpine
-    profiles: ["postgres"]
-    environment:
-      POSTGRES_DB: centralcx
-      POSTGRES_USER: centralcx
-      POSTGRES_PASSWORD: centralcx-local-demo
-    ports:
-      - "5432:5432"
-    volumes:
-      - central-cx-postgres:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U centralcx -d centralcx"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
-
-  api-postgres:
-    build: .
-    profiles: ["postgres"]
-    command: uvicorn api:app --host 0.0.0.0 --port 8000
-    environment:
-      DATABASE_URL: postgresql://centralcx:centralcx-local-demo@postgres:5432/centralcx
-      SNAPSHOT_PATH: /app/data.json
-      APP_ENV: ${APP_ENV:-development}
-      API_ACCESS_KEY: ${API_ACCESS_KEY:-}
-    ports:
-      - "8001:8000"
-    volumes:
-      - .:/app
-    depends_on:
-      postgres:
-        condition: service_healthy
-
-  painel-postgres:
-    build: .
-    profiles: ["postgres"]
-    command: streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.enableCORS false --server.enableXsrfProtection false
-    environment:
-      API_URL: http://api-postgres:8000
-      API_ACCESS_KEY: ${API_ACCESS_KEY:-}
-    ports:
-      - "8502:8501"
-    volumes:
-      - .:/app
-    depends_on:
-      - api-postgres
+    command: python -m central_cx.pipeline
+    volumes: ["dados:/app/data"]
+    profiles: ["job"]
 
 volumes:
-  central-cx-data:
-  central-cx-postgres:
+  dados:

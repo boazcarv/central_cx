@@ -1,12 +1,7 @@
-.env
-.env.*
-!.env.example
 __pycache__/
-*.py[cod]
-*.duckdb
-*.duckdb.wal
-.ingest.lock
-ingest_status.json
+*.pyc
 .pytest_cache/
-.coverage
-rest_mappings/*.local.json
+data/*.duckdb
+data/*.tmp
+data/acoes.sqlite
+.env

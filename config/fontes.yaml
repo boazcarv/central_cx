@@ -1,0 +1,23 @@
+# De onde vêm os dados.
+# modo: csv  -> lê as exportações da base fictícia (padrão do desafio)
+# modo: api  -> chama Bitrix24, Omie e Zabbix (integração futura; credenciais por variável de ambiente)
+modo: xlsx
+
+csv:
+  diretorio: data/raw   # subpastas bitrix24/, omie/, zabbix/ com os mesmos nomes de campo das APIs
+xlsx:
+  diretorio: data/alunos
+
+api:
+  bitrix24:
+    webhook_url: ${BITRIX24_WEBHOOK_URL}       # ex.: https://interjato.bitrix24.com.br/rest/1/xxxx/
+    chamados_entity_type_id: 1036              # processo inteligente "Chamados" (confirmar com o time)
+    cancelamentos_category_id: 4               # funil de negócios "Cancelamentos" (confirmar com o time)
+  omie:
+    base_url: https://app.omie.com.br/api/v1
+    app_key: ${OMIE_APP_KEY}
+    app_secret: ${OMIE_APP_SECRET}
+  zabbix:
+    url: ${ZABBIX_URL}                         # ex.: https://zabbix.interjato.local
+    token: ${ZABBIX_API_TOKEN}
+    dias_historico: 455

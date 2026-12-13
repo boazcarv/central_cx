@@ -1,0 +1,2215 @@
+hostid,host,name,tag_cliente,tag_tipo,tag_empresa
+10501,zaori-c1001-p01,Sede,1001,Plataforma,Zaori Data
+10502,zaori-c1001-p02,Unidade 02,1001,Plataforma,Zaori Data
+10503,evos-c1002-p01,Sede,1002,Link dedicado,EVOS
+10504,mesotech-c1003-p01,Escola Municipal 01,1003,Câmera/NVR,Mesotech
+10505,mesotech-c1003-p02,Escola Municipal 02,1003,Controle de acesso,Mesotech
+10506,mesotech-c1003-p03,Unidade 03,1003,Controle de acesso,Mesotech
+10507,evos-c1004-p01,Sede,1004,Link dedicado,EVOS
+10508,mesotech-c1005-p01,Sede,1005,Controle de acesso,Mesotech
+10509,mesotech-c1005-p02,Unidade 02,1005,Câmera/NVR,Mesotech
+10510,evos-c1006-p01,Sede,1006,SD-WAN,EVOS
+10511,evos-c1006-p02,Unidade 02,1006,Link dedicado,EVOS
+10512,mesotech-c1007-p01,Sede,1007,Controle de acesso,Mesotech
+10513,mesotech-c1007-p02,Unidade 02,1007,Controle de acesso,Mesotech
+10514,mesotech-c1007-p03,Unidade 03,1007,Controle de acesso,Mesotech
+10515,mesotech-c1007-p04,Unidade 04,1007,Câmera/NVR,Mesotech
+10516,mesotech-c1007-p05,Unidade 05,1007,Controle de acesso,Mesotech
+10517,evos-c1008-p01,Sede,1008,Link dedicado,EVOS
+10518,evos-c1008-p02,Unidade 02,1008,SD-WAN,EVOS
+10519,zaori-c1009-p01,Sede,1009,Plataforma,Zaori Data
+10520,mesotech-c1010-p01,Escola Municipal 01,1010,Câmera/NVR,Mesotech
+10521,mesotech-c1010-p02,Unidade 02,1010,Controle de acesso,Mesotech
+10522,evos-c1011-p01,Sede,1011,SD-WAN,EVOS
+10523,evos-c1011-p02,Unidade 02,1011,SD-WAN,EVOS
+10524,evos-c1011-p03,Unidade 03,1011,Link dedicado,EVOS
+10525,evos-c1011-p04,Unidade 04,1011,SD-WAN,EVOS
+10526,mesotech-c1012-p01,Unidade 01,1012,Câmera/NVR,Mesotech
+10527,mesotech-c1012-p02,Unidade 02,1012,Câmera/NVR,Mesotech
+10528,evos-c1013-p01,Sede,1013,SD-WAN,EVOS
+10529,evos-c1013-p02,Unidade 02,1013,Link dedicado,EVOS
+10530,evos-c1013-p03,Unidade 03,1013,SD-WAN,EVOS
+10531,evos-c1013-p04,Unidade 04,1013,SD-WAN,EVOS
+10532,mesotech-c1014-p01,Escola Municipal 01,1014,Câmera/NVR,Mesotech
+10533,mesotech-c1014-p02,Escola Municipal 02,1014,Controle de acesso,Mesotech
+10534,mesotech-c1014-p03,Unidade 03,1014,Controle de acesso,Mesotech
+10535,mesotech-c1014-p04,Unidade 04,1014,Câmera/NVR,Mesotech
+10536,mesotech-c1014-p05,Escola Municipal 05,1014,Controle de acesso,Mesotech
+10537,mesotech-c1014-p06,Unidade 06,1014,Controle de acesso,Mesotech
+10538,mesotech-c1014-p07,Escola Municipal 07,1014,Câmera/NVR,Mesotech
+10539,mesotech-c1015-p01,Sede,1015,Câmera/NVR,Mesotech
+10540,mesotech-c1015-p02,Unidade 02,1015,Controle de acesso,Mesotech
+10541,mesotech-c1015-p03,Unidade 03,1015,Controle de acesso,Mesotech
+10542,instituto-c1016-p01,Sede,1016,Plataforma,Instituto Affare
+10543,instituto-c1016-p02,Unidade 02,1016,Plataforma,Instituto Affare
+10544,mesotech-c1017-p01,Sede,1017,Controle de acesso,Mesotech
+10545,mesotech-c1017-p02,Unidade 02,1017,Câmera/NVR,Mesotech
+10546,mesotech-c1017-p03,Unidade 03,1017,Controle de acesso,Mesotech
+10547,mesotech-c1017-p04,Unidade 04,1017,Câmera/NVR,Mesotech
+10548,mesotech-c1017-p05,Unidade 05,1017,Câmera/NVR,Mesotech
+10549,mesotech-c1017-p06,Unidade 06,1017,Controle de acesso,Mesotech
+10550,mesotech-c1018-p01,Sede,1018,Câmera/NVR,Mesotech
+10551,mesotech-c1018-p02,Unidade 02,1018,Câmera/NVR,Mesotech
+10552,mesotech-c1018-p03,Unidade 03,1018,Controle de acesso,Mesotech
+10553,mesotech-c1018-p04,Unidade 04,1018,Câmera/NVR,Mesotech
+10554,evos-c1019-p01,Sede,1019,Link dedicado,EVOS
+10555,evos-c1019-p02,Unidade 02,1019,Link dedicado,EVOS
+10556,evos-c1019-p03,Unidade 03,1019,SD-WAN,EVOS
+10557,evos-c1019-p04,Unidade 04,1019,SD-WAN,EVOS
+10558,evos-c1019-p05,Unidade 05,1019,Link dedicado,EVOS
+10559,gotiva-c1020-p01,Sede,1020,Plataforma,Gotiva
+10560,gotiva-c1020-p02,Unidade 02,1020,Plataforma,Gotiva
+10561,gotiva-c1021-p01,Sede,1021,Plataforma,Gotiva
+10562,gotiva-c1021-p02,Unidade 02,1021,Plataforma,Gotiva
+10563,zaori-c1022-p01,Sede,1022,Plataforma,Zaori Data
+10564,zaori-c1022-p02,Unidade 02,1022,Plataforma,Zaori Data
+10565,evos-c1023-p01,Sede,1023,SD-WAN,EVOS
+10566,evos-c1024-p01,Sede,1024,SD-WAN,EVOS
+10567,evos-c1024-p02,Unidade 02,1024,Link dedicado,EVOS
+10568,gotiva-c1025-p01,Sede,1025,Plataforma,Gotiva
+10569,gotiva-c1025-p02,Unidade 02,1025,Plataforma,Gotiva
+10570,evos-c1026-p01,Sede,1026,Link dedicado,EVOS
+10571,evos-c1026-p02,Unidade 02,1026,SD-WAN,EVOS
+10572,mesotech-c1027-p01,Escola Municipal 01,1027,Câmera/NVR,Mesotech
+10573,mesotech-c1027-p02,Unidade 02,1027,Câmera/NVR,Mesotech
+10574,mesotech-c1027-p03,Escola Municipal 03,1027,Controle de acesso,Mesotech
+10575,evos-c1028-p01,Sede,1028,SD-WAN,EVOS
+10576,evos-c1028-p02,Unidade 02,1028,Link dedicado,EVOS
+10577,mesotech-c1029-p01,Sede,1029,Controle de acesso,Mesotech
+10578,mesotech-c1029-p02,Unidade 02,1029,Câmera/NVR,Mesotech
+10579,mesotech-c1029-p03,Unidade 03,1029,Câmera/NVR,Mesotech
+10580,mesotech-c1029-p04,Unidade 04,1029,Controle de acesso,Mesotech
+10581,mesotech-c1029-p05,Unidade 05,1029,Controle de acesso,Mesotech
+10582,mesotech-c1029-p06,Unidade 06,1029,Câmera/NVR,Mesotech
+10583,mesotech-c1029-p07,Unidade 07,1029,Controle de acesso,Mesotech
+10584,mesotech-c1029-p08,Unidade 08,1029,Controle de acesso,Mesotech
+10585,mesotech-c1030-p01,Escola Municipal 01,1030,Controle de acesso,Mesotech
+10586,mesotech-c1030-p02,Escola Municipal 02,1030,Câmera/NVR,Mesotech
+10587,mesotech-c1030-p03,Escola Municipal 03,1030,Controle de acesso,Mesotech
+10588,mesotech-c1030-p04,Unidade 04,1030,Controle de acesso,Mesotech
+10589,mesotech-c1030-p05,Unidade 05,1030,Controle de acesso,Mesotech
+10590,mesotech-c1030-p06,Unidade 06,1030,Câmera/NVR,Mesotech
+10591,mesotech-c1030-p07,Unidade 07,1030,Câmera/NVR,Mesotech
+10592,mesotech-c1030-p08,Unidade 08,1030,Controle de acesso,Mesotech
+10593,mesotech-c1030-p09,Unidade 09,1030,Câmera/NVR,Mesotech
+10594,mesotech-c1030-p10,Escola Municipal 10,1030,Controle de acesso,Mesotech
+10595,evos-c1031-p01,Sede,1031,SD-WAN,EVOS
+10596,evos-c1031-p02,Unidade 02,1031,Link dedicado,EVOS
+10597,evos-c1031-p03,Unidade 03,1031,SD-WAN,EVOS
+10598,mesotech-c1032-p01,Escola Municipal 01,1032,Controle de acesso,Mesotech
+10599,mesotech-c1032-p02,Unidade 02,1032,Controle de acesso,Mesotech
+10600,zaori-c1033-p01,Sede,1033,Plataforma,Zaori Data
+10601,mesotech-c1034-p01,Escola Municipal 01,1034,Controle de acesso,Mesotech
+10602,mesotech-c1034-p02,Escola Municipal 02,1034,Controle de acesso,Mesotech
+10603,mesotech-c1034-p03,Unidade 03,1034,Câmera/NVR,Mesotech
+10604,instituto-c1035-p01,Sede,1035,Plataforma,Instituto Affare
+10605,evos-c1036-p01,Sede,1036,SD-WAN,EVOS
+10606,evos-c1036-p02,Unidade 02,1036,Link dedicado,EVOS
+10607,mesotech-c1037-p01,Unidade 01,1037,Câmera/NVR,Mesotech
+10608,mesotech-c1037-p02,Unidade 02,1037,Controle de acesso,Mesotech
+10609,mesotech-c1037-p03,Escola Municipal 03,1037,Câmera/NVR,Mesotech
+10610,mesotech-c1037-p04,Unidade 04,1037,Controle de acesso,Mesotech
+10611,mesotech-c1037-p05,Unidade 05,1037,Câmera/NVR,Mesotech
+10612,evos-c1038-p01,Sede,1038,SD-WAN,EVOS
+10613,evos-c1038-p02,Unidade 02,1038,Link dedicado,EVOS
+10614,evos-c1038-p03,Unidade 03,1038,SD-WAN,EVOS
+10615,evos-c1038-p04,Unidade 04,1038,Link dedicado,EVOS
+10616,evos-c1038-p05,Unidade 05,1038,SD-WAN,EVOS
+10617,evos-c1038-p06,Unidade 06,1038,Link dedicado,EVOS
+10618,mesotech-c1039-p01,Sede,1039,Câmera/NVR,Mesotech
+10619,mesotech-c1039-p02,Unidade 02,1039,Câmera/NVR,Mesotech
+10620,mesotech-c1039-p03,Unidade 03,1039,Controle de acesso,Mesotech
+10621,evos-c1040-p01,Sede,1040,Link dedicado,EVOS
+10622,zaori-c1041-p01,Sede,1041,Plataforma,Zaori Data
+10623,zaori-c1041-p02,Unidade 02,1041,Plataforma,Zaori Data
+10624,zaori-c1041-p03,Unidade 03,1041,Plataforma,Zaori Data
+10625,gotiva-c1042-p01,Sede,1042,Plataforma,Gotiva
+10626,gotiva-c1042-p02,Unidade 02,1042,Plataforma,Gotiva
+10627,evos-c1043-p01,Sede,1043,Link dedicado,EVOS
+10628,evos-c1043-p02,Unidade 02,1043,Link dedicado,EVOS
+10629,evos-c1043-p03,Unidade 03,1043,Link dedicado,EVOS
+10630,evos-c1043-p04,Unidade 04,1043,Link dedicado,EVOS
+10631,evos-c1043-p05,Unidade 05,1043,Link dedicado,EVOS
+10632,evos-c1043-p06,Unidade 06,1043,Link dedicado,EVOS
+10633,evos-c1043-p07,Unidade 07,1043,SD-WAN,EVOS
+10634,evos-c1043-p08,Unidade 08,1043,Link dedicado,EVOS
+10635,evos-c1043-p09,Unidade 09,1043,Link dedicado,EVOS
+10636,evos-c1044-p01,Sede,1044,Link dedicado,EVOS
+10637,evos-c1044-p02,Unidade 02,1044,Link dedicado,EVOS
+10638,evos-c1045-p01,Sede,1045,Link dedicado,EVOS
+10639,evos-c1045-p02,Unidade 02,1045,Link dedicado,EVOS
+10640,evos-c1045-p03,Unidade 03,1045,SD-WAN,EVOS
+10641,evos-c1046-p01,Sede,1046,Link dedicado,EVOS
+10642,evos-c1046-p02,Unidade 02,1046,SD-WAN,EVOS
+10643,evos-c1046-p03,Unidade 03,1046,SD-WAN,EVOS
+10644,evos-c1047-p01,Sede,1047,SD-WAN,EVOS
+10645,evos-c1047-p02,Unidade 02,1047,Link dedicado,EVOS
+10646,evos-c1048-p01,Sede,1048,SD-WAN,EVOS
+10647,evos-c1048-p02,Unidade 02,1048,SD-WAN,EVOS
+10648,evos-c1048-p03,Unidade 03,1048,Link dedicado,EVOS
+10649,instituto-c1049-p01,Sede,1049,Plataforma,Instituto Affare
+10650,instituto-c1049-p02,Unidade 02,1049,Plataforma,Instituto Affare
+10651,gotiva-c1050-p01,Sede,1050,Plataforma,Gotiva
+10652,gotiva-c1050-p02,Unidade 02,1050,Plataforma,Gotiva
+10653,zaori-c1051-p01,Sede,1051,Plataforma,Zaori Data
+10654,zaori-c1052-p01,Sede,1052,Plataforma,Zaori Data
+10655,zaori-c1052-p02,Unidade 02,1052,Plataforma,Zaori Data
+10656,zaori-c1052-p03,Unidade 03,1052,Plataforma,Zaori Data
+10657,gotiva-c1053-p01,Sede,1053,Plataforma,Gotiva
+10658,gotiva-c1053-p02,Unidade 02,1053,Plataforma,Gotiva
+10659,gotiva-c1054-p01,Sede,1054,Plataforma,Gotiva
+10660,gotiva-c1054-p02,Unidade 02,1054,Plataforma,Gotiva
+10661,evos-c1055-p01,Sede,1055,SD-WAN,EVOS
+10662,evos-c1055-p02,Unidade 02,1055,Link dedicado,EVOS
+10663,evos-c1055-p03,Unidade 03,1055,SD-WAN,EVOS
+10664,evos-c1055-p04,Unidade 04,1055,SD-WAN,EVOS
+10665,evos-c1055-p05,Unidade 05,1055,Link dedicado,EVOS
+10666,evos-c1056-p01,Sede,1056,SD-WAN,EVOS
+10667,evos-c1056-p02,Unidade 02,1056,Link dedicado,EVOS
+10668,evos-c1056-p03,Unidade 03,1056,SD-WAN,EVOS
+10669,evos-c1056-p04,Unidade 04,1056,Link dedicado,EVOS
+10670,evos-c1056-p05,Unidade 05,1056,SD-WAN,EVOS
+10671,evos-c1057-p01,Sede,1057,Link dedicado,EVOS
+10672,evos-c1058-p01,Sede,1058,Link dedicado,EVOS
+10673,evos-c1058-p02,Unidade 02,1058,Link dedicado,EVOS
+10674,evos-c1058-p03,Unidade 03,1058,Link dedicado,EVOS
+10675,evos-c1058-p04,Unidade 04,1058,SD-WAN,EVOS
+10676,evos-c1059-p01,Sede,1059,Link dedicado,EVOS
+10677,evos-c1059-p02,Unidade 02,1059,SD-WAN,EVOS
+10678,evos-c1059-p03,Unidade 03,1059,Link dedicado,EVOS
+10679,zaori-c1060-p01,Sede,1060,Plataforma,Zaori Data
+10680,evos-c1061-p01,Sede,1061,Link dedicado,EVOS
+10681,evos-c1061-p02,Unidade 02,1061,Link dedicado,EVOS
+10682,evos-c1061-p03,Unidade 03,1061,SD-WAN,EVOS
+10683,evos-c1061-p04,Unidade 04,1061,Link dedicado,EVOS
+10684,evos-c1061-p05,Unidade 05,1061,Link dedicado,EVOS
+10685,evos-c1061-p06,Unidade 06,1061,Link dedicado,EVOS
+10686,evos-c1061-p07,Unidade 07,1061,SD-WAN,EVOS
+10687,evos-c1062-p01,Sede,1062,Link dedicado,EVOS
+10688,evos-c1062-p02,Unidade 02,1062,SD-WAN,EVOS
+10689,evos-c1063-p01,Sede,1063,Link dedicado,EVOS
+10690,evos-c1063-p02,Unidade 02,1063,SD-WAN,EVOS
+10691,evos-c1064-p01,Sede,1064,Link dedicado,EVOS
+10692,evos-c1064-p02,Unidade 02,1064,Link dedicado,EVOS
+10693,evos-c1064-p03,Unidade 03,1064,Link dedicado,EVOS
+10694,evos-c1064-p04,Unidade 04,1064,SD-WAN,EVOS
+10695,evos-c1065-p01,Sede,1065,Link dedicado,EVOS
+10696,evos-c1065-p02,Unidade 02,1065,SD-WAN,EVOS
+10697,evos-c1065-p03,Unidade 03,1065,Link dedicado,EVOS
+10698,evos-c1065-p04,Unidade 04,1065,Link dedicado,EVOS
+10699,evos-c1065-p05,Unidade 05,1065,Link dedicado,EVOS
+10700,evos-c1065-p06,Unidade 06,1065,Link dedicado,EVOS
+10701,evos-c1065-p07,Unidade 07,1065,Link dedicado,EVOS
+10702,zaori-c1066-p01,Sede,1066,Plataforma,Zaori Data
+10703,zaori-c1066-p02,Unidade 02,1066,Plataforma,Zaori Data
+10704,zaori-c1066-p03,Unidade 03,1066,Plataforma,Zaori Data
+10705,zaori-c1067-p01,Sede,1067,Plataforma,Zaori Data
+10706,zaori-c1067-p02,Unidade 02,1067,Plataforma,Zaori Data
+10707,zaori-c1067-p03,Unidade 03,1067,Plataforma,Zaori Data
+10708,evos-c1068-p01,Sede,1068,SD-WAN,EVOS
+10709,evos-c1068-p02,Unidade 02,1068,SD-WAN,EVOS
+10710,evos-c1068-p03,Unidade 03,1068,SD-WAN,EVOS
+10711,evos-c1068-p04,Unidade 04,1068,Link dedicado,EVOS
+10712,evos-c1068-p05,Unidade 05,1068,SD-WAN,EVOS
+10713,evos-c1068-p06,Unidade 06,1068,Link dedicado,EVOS
+10714,zaori-c1069-p01,Sede,1069,Plataforma,Zaori Data
+10715,zaori-c1069-p02,Unidade 02,1069,Plataforma,Zaori Data
+10716,zaori-c1069-p03,Unidade 03,1069,Plataforma,Zaori Data
+10717,evos-c1070-p01,Sede,1070,Link dedicado,EVOS
+10718,evos-c1070-p02,Unidade 02,1070,SD-WAN,EVOS
+10719,mesotech-c1071-p01,Escola Municipal 01,1071,Câmera/NVR,Mesotech
+10720,mesotech-c1071-p02,Escola Municipal 02,1071,Câmera/NVR,Mesotech
+10721,mesotech-c1071-p03,Unidade 03,1071,Controle de acesso,Mesotech
+10722,evos-c1072-p01,Sede,1072,SD-WAN,EVOS
+10723,evos-c1073-p01,Sede,1073,SD-WAN,EVOS
+10724,evos-c1073-p02,Unidade 02,1073,SD-WAN,EVOS
+10725,evos-c1073-p03,Unidade 03,1073,Link dedicado,EVOS
+10726,mesotech-c1074-p01,Sede,1074,Controle de acesso,Mesotech
+10727,mesotech-c1074-p02,Unidade 02,1074,Câmera/NVR,Mesotech
+10728,mesotech-c1075-p01,Unidade 01,1075,Câmera/NVR,Mesotech
+10729,mesotech-c1075-p02,Unidade 02,1075,Câmera/NVR,Mesotech
+10730,mesotech-c1075-p03,Escola Municipal 03,1075,Câmera/NVR,Mesotech
+10731,mesotech-c1075-p04,Escola Municipal 04,1075,Controle de acesso,Mesotech
+10732,mesotech-c1075-p05,Unidade 05,1075,Câmera/NVR,Mesotech
+10733,mesotech-c1075-p06,Escola Municipal 06,1075,Câmera/NVR,Mesotech
+10734,mesotech-c1075-p07,Unidade 07,1075,Câmera/NVR,Mesotech
+10735,instituto-c1076-p01,Sede,1076,Plataforma,Instituto Affare
+10736,instituto-c1076-p02,Unidade 02,1076,Plataforma,Instituto Affare
+10737,gotiva-c1077-p01,Sede,1077,Plataforma,Gotiva
+10738,zaori-c1078-p01,Sede,1078,Plataforma,Zaori Data
+10739,mesotech-c1079-p01,Escola Municipal 01,1079,Controle de acesso,Mesotech
+10740,mesotech-c1079-p02,Unidade 02,1079,Câmera/NVR,Mesotech
+10741,evos-c1080-p01,Sede,1080,Link dedicado,EVOS
+10742,evos-c1080-p02,Unidade 02,1080,SD-WAN,EVOS
+10743,evos-c1080-p03,Unidade 03,1080,Link dedicado,EVOS
+10744,evos-c1080-p04,Unidade 04,1080,Link dedicado,EVOS
+10745,evos-c1080-p05,Unidade 05,1080,Link dedicado,EVOS
+10746,evos-c1080-p06,Unidade 06,1080,Link dedicado,EVOS
+10747,evos-c1080-p07,Unidade 07,1080,SD-WAN,EVOS
+10748,evos-c1080-p08,Unidade 08,1080,Link dedicado,EVOS
+10749,evos-c1080-p09,Unidade 09,1080,Link dedicado,EVOS
+10750,evos-c1080-p10,Unidade 10,1080,SD-WAN,EVOS
+10751,mesotech-c1081-p01,Sede,1081,Controle de acesso,Mesotech
+10752,mesotech-c1081-p02,Unidade 02,1081,Controle de acesso,Mesotech
+10753,mesotech-c1081-p03,Unidade 03,1081,Câmera/NVR,Mesotech
+10754,mesotech-c1081-p04,Unidade 04,1081,Câmera/NVR,Mesotech
+10755,mesotech-c1081-p05,Unidade 05,1081,Controle de acesso,Mesotech
+10756,gotiva-c1082-p01,Sede,1082,Plataforma,Gotiva
+10757,gotiva-c1082-p02,Unidade 02,1082,Plataforma,Gotiva
+10758,instituto-c1083-p01,Sede,1083,Plataforma,Instituto Affare
+10759,mesotech-c1084-p01,Sede,1084,Câmera/NVR,Mesotech
+10760,mesotech-c1084-p02,Unidade 02,1084,Controle de acesso,Mesotech
+10761,mesotech-c1084-p03,Unidade 03,1084,Câmera/NVR,Mesotech
+10762,mesotech-c1084-p04,Unidade 04,1084,Controle de acesso,Mesotech
+10763,mesotech-c1084-p05,Unidade 05,1084,Câmera/NVR,Mesotech
+10764,evos-c1085-p01,Sede,1085,Link dedicado,EVOS
+10765,evos-c1085-p02,Unidade 02,1085,Link dedicado,EVOS
+10766,evos-c1085-p03,Unidade 03,1085,SD-WAN,EVOS
+10767,evos-c1085-p04,Unidade 04,1085,Link dedicado,EVOS
+10768,evos-c1085-p05,Unidade 05,1085,SD-WAN,EVOS
+10769,evos-c1085-p06,Unidade 06,1085,SD-WAN,EVOS
+10770,evos-c1085-p07,Unidade 07,1085,SD-WAN,EVOS
+10771,zaori-c1086-p01,Sede,1086,Plataforma,Zaori Data
+10772,zaori-c1086-p02,Unidade 02,1086,Plataforma,Zaori Data
+10773,zaori-c1086-p03,Unidade 03,1086,Plataforma,Zaori Data
+10774,evos-c1087-p01,Sede,1087,Link dedicado,EVOS
+10775,evos-c1087-p02,Unidade 02,1087,Link dedicado,EVOS
+10776,evos-c1087-p03,Unidade 03,1087,Link dedicado,EVOS
+10777,evos-c1087-p04,Unidade 04,1087,SD-WAN,EVOS
+10778,evos-c1088-p01,Sede,1088,Link dedicado,EVOS
+10779,evos-c1088-p02,Unidade 02,1088,SD-WAN,EVOS
+10780,evos-c1088-p03,Unidade 03,1088,SD-WAN,EVOS
+10781,evos-c1088-p04,Unidade 04,1088,Link dedicado,EVOS
+10782,evos-c1088-p05,Unidade 05,1088,Link dedicado,EVOS
+10783,evos-c1088-p06,Unidade 06,1088,Link dedicado,EVOS
+10784,evos-c1088-p07,Unidade 07,1088,Link dedicado,EVOS
+10785,evos-c1088-p08,Unidade 08,1088,SD-WAN,EVOS
+10786,evos-c1088-p09,Unidade 09,1088,SD-WAN,EVOS
+10787,evos-c1088-p10,Unidade 10,1088,Link dedicado,EVOS
+10788,evos-c1088-p11,Unidade 11,1088,Link dedicado,EVOS
+10789,evos-c1088-p12,Unidade 12,1088,SD-WAN,EVOS
+10790,mesotech-c1089-p01,Unidade 01,1089,Controle de acesso,Mesotech
+10791,mesotech-c1089-p02,Escola Municipal 02,1089,Câmera/NVR,Mesotech
+10792,mesotech-c1089-p03,Unidade 03,1089,Controle de acesso,Mesotech
+10793,mesotech-c1089-p04,Unidade 04,1089,Controle de acesso,Mesotech
+10794,mesotech-c1089-p05,Unidade 05,1089,Câmera/NVR,Mesotech
+10795,evos-c1090-p01,Sede,1090,SD-WAN,EVOS
+10796,evos-c1090-p02,Unidade 02,1090,Link dedicado,EVOS
+10797,evos-c1090-p03,Unidade 03,1090,Link dedicado,EVOS
+10798,evos-c1090-p04,Unidade 04,1090,SD-WAN,EVOS
+10799,evos-c1090-p05,Unidade 05,1090,SD-WAN,EVOS
+10800,evos-c1090-p06,Unidade 06,1090,Link dedicado,EVOS
+10801,evos-c1090-p07,Unidade 07,1090,SD-WAN,EVOS
+10802,mesotech-c1091-p01,Unidade 01,1091,Câmera/NVR,Mesotech
+10803,mesotech-c1091-p02,Unidade 02,1091,Câmera/NVR,Mesotech
+10804,mesotech-c1092-p01,Escola Municipal 01,1092,Controle de acesso,Mesotech
+10805,mesotech-c1092-p02,Escola Municipal 02,1092,Controle de acesso,Mesotech
+10806,mesotech-c1092-p03,Unidade 03,1092,Câmera/NVR,Mesotech
+10807,mesotech-c1092-p04,Unidade 04,1092,Controle de acesso,Mesotech
+10808,mesotech-c1092-p05,Unidade 05,1092,Controle de acesso,Mesotech
+10809,mesotech-c1092-p06,Unidade 06,1092,Controle de acesso,Mesotech
+10810,mesotech-c1092-p07,Escola Municipal 07,1092,Controle de acesso,Mesotech
+10811,mesotech-c1092-p08,Unidade 08,1092,Câmera/NVR,Mesotech
+10812,mesotech-c1092-p09,Unidade 09,1092,Câmera/NVR,Mesotech
+10813,mesotech-c1092-p10,Escola Municipal 10,1092,Controle de acesso,Mesotech
+10814,mesotech-c1092-p11,Unidade 11,1092,Câmera/NVR,Mesotech
+10815,mesotech-c1092-p12,Unidade 12,1092,Controle de acesso,Mesotech
+10816,evos-c1093-p01,Sede,1093,Link dedicado,EVOS
+10817,evos-c1093-p02,Unidade 02,1093,Link dedicado,EVOS
+10818,evos-c1093-p03,Unidade 03,1093,Link dedicado,EVOS
+10819,evos-c1094-p01,Sede,1094,SD-WAN,EVOS
+10820,evos-c1094-p02,Unidade 02,1094,Link dedicado,EVOS
+10821,evos-c1094-p03,Unidade 03,1094,Link dedicado,EVOS
+10822,gotiva-c1095-p01,Sede,1095,Plataforma,Gotiva
+10823,evos-c1096-p01,Sede,1096,Link dedicado,EVOS
+10824,evos-c1096-p02,Unidade 02,1096,Link dedicado,EVOS
+10825,evos-c1096-p03,Unidade 03,1096,SD-WAN,EVOS
+10826,evos-c1097-p01,Sede,1097,SD-WAN,EVOS
+10827,evos-c1097-p02,Unidade 02,1097,SD-WAN,EVOS
+10828,evos-c1098-p01,Sede,1098,SD-WAN,EVOS
+10829,evos-c1098-p02,Unidade 02,1098,Link dedicado,EVOS
+10830,evos-c1098-p03,Unidade 03,1098,SD-WAN,EVOS
+10831,evos-c1099-p01,Sede,1099,Link dedicado,EVOS
+10832,evos-c1099-p02,Unidade 02,1099,SD-WAN,EVOS
+10833,evos-c1099-p03,Unidade 03,1099,SD-WAN,EVOS
+10834,evos-c1099-p04,Unidade 04,1099,SD-WAN,EVOS
+10835,evos-c1099-p05,Unidade 05,1099,SD-WAN,EVOS
+10836,evos-c1099-p06,Unidade 06,1099,Link dedicado,EVOS
+10837,evos-c1099-p07,Unidade 07,1099,SD-WAN,EVOS
+10838,evos-c1099-p08,Unidade 08,1099,Link dedicado,EVOS
+10839,evos-c1099-p09,Unidade 09,1099,Link dedicado,EVOS
+10840,evos-c1099-p10,Unidade 10,1099,Link dedicado,EVOS
+10841,evos-c1099-p11,Unidade 11,1099,SD-WAN,EVOS
+10842,gotiva-c1100-p01,Sede,1100,Plataforma,Gotiva
+10843,gotiva-c1100-p02,Unidade 02,1100,Plataforma,Gotiva
+10844,mesotech-c1101-p01,Sede,1101,Controle de acesso,Mesotech
+10845,mesotech-c1101-p02,Unidade 02,1101,Câmera/NVR,Mesotech
+10846,mesotech-c1101-p03,Unidade 03,1101,Controle de acesso,Mesotech
+10847,mesotech-c1101-p04,Unidade 04,1101,Controle de acesso,Mesotech
+10848,mesotech-c1101-p05,Unidade 05,1101,Controle de acesso,Mesotech
+10849,mesotech-c1101-p06,Unidade 06,1101,Câmera/NVR,Mesotech
+10850,mesotech-c1101-p07,Unidade 07,1101,Câmera/NVR,Mesotech
+10851,evos-c1102-p01,Sede,1102,Link dedicado,EVOS
+10852,mesotech-c1103-p01,Unidade 01,1103,Câmera/NVR,Mesotech
+10853,mesotech-c1103-p02,Unidade 02,1103,Controle de acesso,Mesotech
+10854,mesotech-c1103-p03,Unidade 03,1103,Controle de acesso,Mesotech
+10855,mesotech-c1103-p04,Escola Municipal 04,1103,Câmera/NVR,Mesotech
+10856,evos-c1104-p01,Sede,1104,SD-WAN,EVOS
+10857,evos-c1104-p02,Unidade 02,1104,SD-WAN,EVOS
+10858,evos-c1104-p03,Unidade 03,1104,Link dedicado,EVOS
+10859,evos-c1104-p04,Unidade 04,1104,Link dedicado,EVOS
+10860,evos-c1104-p05,Unidade 05,1104,Link dedicado,EVOS
+10861,evos-c1105-p01,Sede,1105,SD-WAN,EVOS
+10862,evos-c1105-p02,Unidade 02,1105,SD-WAN,EVOS
+10863,evos-c1106-p01,Sede,1106,SD-WAN,EVOS
+10864,evos-c1106-p02,Unidade 02,1106,Link dedicado,EVOS
+10865,evos-c1106-p03,Unidade 03,1106,Link dedicado,EVOS
+10866,evos-c1106-p04,Unidade 04,1106,Link dedicado,EVOS
+10867,evos-c1106-p05,Unidade 05,1106,SD-WAN,EVOS
+10868,mesotech-c1107-p01,Sede,1107,Controle de acesso,Mesotech
+10869,mesotech-c1107-p02,Unidade 02,1107,Controle de acesso,Mesotech
+10870,evos-c1108-p01,Sede,1108,SD-WAN,EVOS
+10871,evos-c1108-p02,Unidade 02,1108,Link dedicado,EVOS
+10872,evos-c1108-p03,Unidade 03,1108,SD-WAN,EVOS
+10873,evos-c1108-p04,Unidade 04,1108,SD-WAN,EVOS
+10874,mesotech-c1109-p01,Escola Municipal 01,1109,Controle de acesso,Mesotech
+10875,mesotech-c1109-p02,Escola Municipal 02,1109,Controle de acesso,Mesotech
+10876,zaori-c1110-p01,Sede,1110,Plataforma,Zaori Data
+10877,evos-c1111-p01,Sede,1111,SD-WAN,EVOS
+10878,evos-c1111-p02,Unidade 02,1111,Link dedicado,EVOS
+10879,evos-c1111-p03,Unidade 03,1111,Link dedicado,EVOS
+10880,evos-c1111-p04,Unidade 04,1111,SD-WAN,EVOS
+10881,mesotech-c1112-p01,Escola Municipal 01,1112,Controle de acesso,Mesotech
+10882,mesotech-c1112-p02,Escola Municipal 02,1112,Câmera/NVR,Mesotech
+10883,mesotech-c1113-p01,Sede,1113,Câmera/NVR,Mesotech
+10884,mesotech-c1113-p02,Unidade 02,1113,Controle de acesso,Mesotech
+10885,mesotech-c1113-p03,Unidade 03,1113,Controle de acesso,Mesotech
+10886,mesotech-c1113-p04,Unidade 04,1113,Câmera/NVR,Mesotech
+10887,evos-c1114-p01,Sede,1114,Link dedicado,EVOS
+10888,gotiva-c1115-p01,Sede,1115,Plataforma,Gotiva
+10889,gotiva-c1115-p02,Unidade 02,1115,Plataforma,Gotiva
+10890,gotiva-c1116-p01,Sede,1116,Plataforma,Gotiva
+10891,mesotech-c1117-p01,Unidade 01,1117,Câmera/NVR,Mesotech
+10892,mesotech-c1117-p02,Escola Municipal 02,1117,Câmera/NVR,Mesotech
+10893,mesotech-c1117-p03,Escola Municipal 03,1117,Câmera/NVR,Mesotech
+10894,mesotech-c1117-p04,Unidade 04,1117,Controle de acesso,Mesotech
+10895,mesotech-c1117-p05,Unidade 05,1117,Controle de acesso,Mesotech
+10896,evos-c1118-p01,Sede,1118,SD-WAN,EVOS
+10897,mesotech-c1119-p01,Escola Municipal 01,1119,Controle de acesso,Mesotech
+10898,mesotech-c1119-p02,Escola Municipal 02,1119,Controle de acesso,Mesotech
+10899,mesotech-c1119-p03,Unidade 03,1119,Controle de acesso,Mesotech
+10900,mesotech-c1119-p04,Unidade 04,1119,Câmera/NVR,Mesotech
+10901,mesotech-c1119-p05,Unidade 05,1119,Controle de acesso,Mesotech
+10902,mesotech-c1119-p06,Unidade 06,1119,Controle de acesso,Mesotech
+10903,mesotech-c1119-p07,Unidade 07,1119,Câmera/NVR,Mesotech
+10904,mesotech-c1119-p08,Unidade 08,1119,Controle de acesso,Mesotech
+10905,mesotech-c1119-p09,Escola Municipal 09,1119,Controle de acesso,Mesotech
+10906,mesotech-c1119-p10,Unidade 10,1119,Câmera/NVR,Mesotech
+10907,evos-c1120-p01,Sede,1120,SD-WAN,EVOS
+10908,mesotech-c1121-p01,Sede,1121,Câmera/NVR,Mesotech
+10909,mesotech-c1121-p02,Unidade 02,1121,Câmera/NVR,Mesotech
+10910,mesotech-c1121-p03,Unidade 03,1121,Controle de acesso,Mesotech
+10911,zaori-c1122-p01,Sede,1122,Plataforma,Zaori Data
+10912,zaori-c1122-p02,Unidade 02,1122,Plataforma,Zaori Data
+10913,gotiva-c1123-p01,Sede,1123,Plataforma,Gotiva
+10914,gotiva-c1123-p02,Unidade 02,1123,Plataforma,Gotiva
+10915,mesotech-c1124-p01,Unidade 01,1124,Câmera/NVR,Mesotech
+10916,mesotech-c1124-p02,Escola Municipal 02,1124,Câmera/NVR,Mesotech
+10917,mesotech-c1124-p03,Unidade 03,1124,Controle de acesso,Mesotech
+10918,mesotech-c1124-p04,Unidade 04,1124,Câmera/NVR,Mesotech
+10919,mesotech-c1124-p05,Unidade 05,1124,Câmera/NVR,Mesotech
+10920,mesotech-c1124-p06,Escola Municipal 06,1124,Controle de acesso,Mesotech
+10921,mesotech-c1124-p07,Unidade 07,1124,Controle de acesso,Mesotech
+10922,mesotech-c1125-p01,Escola Municipal 01,1125,Câmera/NVR,Mesotech
+10923,mesotech-c1125-p02,Unidade 02,1125,Câmera/NVR,Mesotech
+10924,zaori-c1126-p01,Sede,1126,Plataforma,Zaori Data
+10925,evos-c1127-p01,Sede,1127,SD-WAN,EVOS
+10926,evos-c1127-p02,Unidade 02,1127,SD-WAN,EVOS
+10927,evos-c1127-p03,Unidade 03,1127,SD-WAN,EVOS
+10928,evos-c1127-p04,Unidade 04,1127,SD-WAN,EVOS
+10929,evos-c1127-p05,Unidade 05,1127,Link dedicado,EVOS
+10930,evos-c1127-p06,Unidade 06,1127,SD-WAN,EVOS
+10931,evos-c1127-p07,Unidade 07,1127,SD-WAN,EVOS
+10932,evos-c1127-p08,Unidade 08,1127,Link dedicado,EVOS
+10933,evos-c1127-p09,Unidade 09,1127,Link dedicado,EVOS
+10934,evos-c1127-p10,Unidade 10,1127,SD-WAN,EVOS
+10935,evos-c1127-p11,Unidade 11,1127,Link dedicado,EVOS
+10936,evos-c1127-p12,Unidade 12,1127,Link dedicado,EVOS
+10937,evos-c1127-p13,Unidade 13,1127,Link dedicado,EVOS
+10938,evos-c1127-p14,Unidade 14,1127,SD-WAN,EVOS
+10939,evos-c1127-p15,Unidade 15,1127,Link dedicado,EVOS
+10940,evos-c1127-p16,Unidade 16,1127,SD-WAN,EVOS
+10941,evos-c1127-p17,Unidade 17,1127,Link dedicado,EVOS
+10942,evos-c1127-p18,Unidade 18,1127,Link dedicado,EVOS
+10943,evos-c1127-p19,Unidade 19,1127,SD-WAN,EVOS
+10944,evos-c1128-p01,Sede,1128,Link dedicado,EVOS
+10945,evos-c1128-p02,Unidade 02,1128,Link dedicado,EVOS
+10946,evos-c1129-p01,Sede,1129,SD-WAN,EVOS
+10947,evos-c1129-p02,Unidade 02,1129,Link dedicado,EVOS
+10948,evos-c1129-p03,Unidade 03,1129,Link dedicado,EVOS
+10949,evos-c1129-p04,Unidade 04,1129,SD-WAN,EVOS
+10950,evos-c1130-p01,Sede,1130,Link dedicado,EVOS
+10951,evos-c1130-p02,Unidade 02,1130,SD-WAN,EVOS
+10952,evos-c1131-p01,Sede,1131,Link dedicado,EVOS
+10953,evos-c1131-p02,Unidade 02,1131,Link dedicado,EVOS
+10954,evos-c1131-p03,Unidade 03,1131,SD-WAN,EVOS
+10955,evos-c1132-p01,Sede,1132,SD-WAN,EVOS
+10956,evos-c1132-p02,Unidade 02,1132,SD-WAN,EVOS
+10957,evos-c1132-p03,Unidade 03,1132,Link dedicado,EVOS
+10958,evos-c1133-p01,Sede,1133,Link dedicado,EVOS
+10959,evos-c1133-p02,Unidade 02,1133,Link dedicado,EVOS
+10960,evos-c1133-p03,Unidade 03,1133,Link dedicado,EVOS
+10961,gotiva-c1134-p01,Sede,1134,Plataforma,Gotiva
+10962,gotiva-c1134-p02,Unidade 02,1134,Plataforma,Gotiva
+10963,evos-c1135-p01,Sede,1135,Link dedicado,EVOS
+10964,evos-c1135-p02,Unidade 02,1135,SD-WAN,EVOS
+10965,evos-c1135-p03,Unidade 03,1135,SD-WAN,EVOS
+10966,evos-c1136-p01,Sede,1136,Link dedicado,EVOS
+10967,evos-c1136-p02,Unidade 02,1136,SD-WAN,EVOS
+10968,evos-c1136-p03,Unidade 03,1136,Link dedicado,EVOS
+10969,evos-c1136-p04,Unidade 04,1136,SD-WAN,EVOS
+10970,evos-c1136-p05,Unidade 05,1136,Link dedicado,EVOS
+10971,evos-c1137-p01,Sede,1137,SD-WAN,EVOS
+10972,evos-c1137-p02,Unidade 02,1137,Link dedicado,EVOS
+10973,evos-c1137-p03,Unidade 03,1137,Link dedicado,EVOS
+10974,evos-c1137-p04,Unidade 04,1137,SD-WAN,EVOS
+10975,evos-c1137-p05,Unidade 05,1137,SD-WAN,EVOS
+10976,evos-c1137-p06,Unidade 06,1137,Link dedicado,EVOS
+10977,evos-c1137-p07,Unidade 07,1137,Link dedicado,EVOS
+10978,evos-c1137-p08,Unidade 08,1137,Link dedicado,EVOS
+10979,evos-c1137-p09,Unidade 09,1137,Link dedicado,EVOS
+10980,evos-c1137-p10,Unidade 10,1137,Link dedicado,EVOS
+10981,evos-c1137-p11,Unidade 11,1137,SD-WAN,EVOS
+10982,evos-c1137-p12,Unidade 12,1137,SD-WAN,EVOS
+10983,evos-c1138-p01,Sede,1138,SD-WAN,EVOS
+10984,evos-c1138-p02,Unidade 02,1138,SD-WAN,EVOS
+10985,evos-c1138-p03,Unidade 03,1138,SD-WAN,EVOS
+10986,evos-c1139-p01,Sede,1139,Link dedicado,EVOS
+10987,evos-c1139-p02,Unidade 02,1139,SD-WAN,EVOS
+10988,evos-c1139-p03,Unidade 03,1139,Link dedicado,EVOS
+10989,mesotech-c1140-p01,Sede,1140,Câmera/NVR,Mesotech
+10990,mesotech-c1140-p02,Unidade 02,1140,Câmera/NVR,Mesotech
+10991,mesotech-c1140-p03,Unidade 03,1140,Câmera/NVR,Mesotech
+10992,mesotech-c1140-p04,Unidade 04,1140,Controle de acesso,Mesotech
+10993,mesotech-c1140-p05,Unidade 05,1140,Câmera/NVR,Mesotech
+10994,mesotech-c1140-p06,Unidade 06,1140,Câmera/NVR,Mesotech
+10995,zaori-c1141-p01,Sede,1141,Plataforma,Zaori Data
+10996,zaori-c1141-p02,Unidade 02,1141,Plataforma,Zaori Data
+10997,mesotech-c1142-p01,Escola Municipal 01,1142,Câmera/NVR,Mesotech
+10998,mesotech-c1142-p02,Escola Municipal 02,1142,Câmera/NVR,Mesotech
+10999,mesotech-c1142-p03,Escola Municipal 03,1142,Controle de acesso,Mesotech
+11000,mesotech-c1142-p04,Unidade 04,1142,Câmera/NVR,Mesotech
+11001,mesotech-c1142-p05,Unidade 05,1142,Controle de acesso,Mesotech
+11002,mesotech-c1142-p06,Escola Municipal 06,1142,Controle de acesso,Mesotech
+11003,mesotech-c1142-p07,Unidade 07,1142,Câmera/NVR,Mesotech
+11004,mesotech-c1142-p08,Unidade 08,1142,Câmera/NVR,Mesotech
+11005,mesotech-c1142-p09,Escola Municipal 09,1142,Controle de acesso,Mesotech
+11006,gotiva-c1143-p01,Sede,1143,Plataforma,Gotiva
+11007,gotiva-c1143-p02,Unidade 02,1143,Plataforma,Gotiva
+11008,evos-c1144-p01,Sede,1144,SD-WAN,EVOS
+11009,evos-c1144-p02,Unidade 02,1144,Link dedicado,EVOS
+11010,zaori-c1145-p01,Sede,1145,Plataforma,Zaori Data
+11011,evos-c1146-p01,Sede,1146,Link dedicado,EVOS
+11012,evos-c1146-p02,Unidade 02,1146,SD-WAN,EVOS
+11013,evos-c1146-p03,Unidade 03,1146,Link dedicado,EVOS
+11014,evos-c1146-p04,Unidade 04,1146,SD-WAN,EVOS
+11015,evos-c1146-p05,Unidade 05,1146,Link dedicado,EVOS
+11016,evos-c1147-p01,Sede,1147,Link dedicado,EVOS
+11017,evos-c1148-p01,Sede,1148,SD-WAN,EVOS
+11018,evos-c1148-p02,Unidade 02,1148,Link dedicado,EVOS
+11019,mesotech-c1149-p01,Escola Municipal 01,1149,Controle de acesso,Mesotech
+11020,mesotech-c1149-p02,Escola Municipal 02,1149,Controle de acesso,Mesotech
+11021,mesotech-c1149-p03,Escola Municipal 03,1149,Controle de acesso,Mesotech
+11022,mesotech-c1150-p01,Unidade 01,1150,Câmera/NVR,Mesotech
+11023,mesotech-c1150-p02,Escola Municipal 02,1150,Controle de acesso,Mesotech
+11024,mesotech-c1150-p03,Escola Municipal 03,1150,Câmera/NVR,Mesotech
+11025,evos-c1151-p01,Sede,1151,SD-WAN,EVOS
+11026,evos-c1151-p02,Unidade 02,1151,SD-WAN,EVOS
+11027,evos-c1151-p03,Unidade 03,1151,SD-WAN,EVOS
+11028,evos-c1151-p04,Unidade 04,1151,SD-WAN,EVOS
+11029,evos-c1151-p05,Unidade 05,1151,SD-WAN,EVOS
+11030,evos-c1151-p06,Unidade 06,1151,SD-WAN,EVOS
+11031,evos-c1152-p01,Sede,1152,SD-WAN,EVOS
+11032,evos-c1152-p02,Unidade 02,1152,Link dedicado,EVOS
+11033,gotiva-c1153-p01,Sede,1153,Plataforma,Gotiva
+11034,gotiva-c1153-p02,Unidade 02,1153,Plataforma,Gotiva
+11035,evos-c1154-p01,Sede,1154,Link dedicado,EVOS
+11036,evos-c1154-p02,Unidade 02,1154,Link dedicado,EVOS
+11037,zaori-c1155-p01,Sede,1155,Plataforma,Zaori Data
+11038,zaori-c1155-p02,Unidade 02,1155,Plataforma,Zaori Data
+11039,zaori-c1155-p03,Unidade 03,1155,Plataforma,Zaori Data
+11040,evos-c1156-p01,Sede,1156,SD-WAN,EVOS
+11041,evos-c1156-p02,Unidade 02,1156,Link dedicado,EVOS
+11042,evos-c1156-p03,Unidade 03,1156,Link dedicado,EVOS
+11043,evos-c1156-p04,Unidade 04,1156,Link dedicado,EVOS
+11044,evos-c1156-p05,Unidade 05,1156,SD-WAN,EVOS
+11045,evos-c1156-p06,Unidade 06,1156,Link dedicado,EVOS
+11046,evos-c1157-p01,Sede,1157,SD-WAN,EVOS
+11047,mesotech-c1158-p01,Sede,1158,Controle de acesso,Mesotech
+11048,mesotech-c1158-p02,Unidade 02,1158,Controle de acesso,Mesotech
+11049,mesotech-c1158-p03,Unidade 03,1158,Controle de acesso,Mesotech
+11050,mesotech-c1158-p04,Unidade 04,1158,Controle de acesso,Mesotech
+11051,mesotech-c1158-p05,Unidade 05,1158,Controle de acesso,Mesotech
+11052,mesotech-c1158-p06,Unidade 06,1158,Controle de acesso,Mesotech
+11053,mesotech-c1158-p07,Unidade 07,1158,Câmera/NVR,Mesotech
+11054,mesotech-c1158-p08,Unidade 08,1158,Controle de acesso,Mesotech
+11055,mesotech-c1158-p09,Unidade 09,1158,Câmera/NVR,Mesotech
+11056,mesotech-c1158-p10,Unidade 10,1158,Câmera/NVR,Mesotech
+11057,evos-c1159-p01,Sede,1159,Link dedicado,EVOS
+11058,evos-c1160-p01,Sede,1160,SD-WAN,EVOS
+11059,evos-c1160-p02,Unidade 02,1160,Link dedicado,EVOS
+11060,evos-c1160-p03,Unidade 03,1160,SD-WAN,EVOS
+11061,evos-c1160-p04,Unidade 04,1160,Link dedicado,EVOS
+11062,evos-c1160-p05,Unidade 05,1160,Link dedicado,EVOS
+11063,evos-c1160-p06,Unidade 06,1160,SD-WAN,EVOS
+11064,evos-c1160-p07,Unidade 07,1160,Link dedicado,EVOS
+11065,evos-c1160-p08,Unidade 08,1160,SD-WAN,EVOS
+11066,evos-c1161-p01,Sede,1161,SD-WAN,EVOS
+11067,mesotech-c1162-p01,Sede,1162,Controle de acesso,Mesotech
+11068,mesotech-c1162-p02,Unidade 02,1162,Câmera/NVR,Mesotech
+11069,mesotech-c1162-p03,Unidade 03,1162,Câmera/NVR,Mesotech
+11070,mesotech-c1162-p04,Unidade 04,1162,Câmera/NVR,Mesotech
+11071,mesotech-c1162-p05,Unidade 05,1162,Câmera/NVR,Mesotech
+11072,mesotech-c1162-p06,Unidade 06,1162,Câmera/NVR,Mesotech
+11073,mesotech-c1162-p07,Unidade 07,1162,Câmera/NVR,Mesotech
+11074,mesotech-c1162-p08,Unidade 08,1162,Câmera/NVR,Mesotech
+11075,mesotech-c1162-p09,Unidade 09,1162,Controle de acesso,Mesotech
+11076,mesotech-c1162-p10,Unidade 10,1162,Câmera/NVR,Mesotech
+11077,mesotech-c1162-p11,Unidade 11,1162,Controle de acesso,Mesotech
+11078,zaori-c1163-p01,Sede,1163,Plataforma,Zaori Data
+11079,mesotech-c1164-p01,Escola Municipal 01,1164,Câmera/NVR,Mesotech
+11080,mesotech-c1164-p02,Unidade 02,1164,Controle de acesso,Mesotech
+11081,mesotech-c1164-p03,Unidade 03,1164,Controle de acesso,Mesotech
+11082,mesotech-c1164-p04,Unidade 04,1164,Câmera/NVR,Mesotech
+11083,mesotech-c1164-p05,Escola Municipal 05,1164,Câmera/NVR,Mesotech
+11084,evos-c1165-p01,Sede,1165,SD-WAN,EVOS
+11085,evos-c1165-p02,Unidade 02,1165,SD-WAN,EVOS
+11086,evos-c1166-p01,Sede,1166,Link dedicado,EVOS
+11087,evos-c1166-p02,Unidade 02,1166,Link dedicado,EVOS
+11088,evos-c1167-p01,Sede,1167,SD-WAN,EVOS
+11089,evos-c1167-p02,Unidade 02,1167,Link dedicado,EVOS
+11090,evos-c1167-p03,Unidade 03,1167,SD-WAN,EVOS
+11091,evos-c1168-p01,Sede,1168,SD-WAN,EVOS
+11092,zaori-c1169-p01,Sede,1169,Plataforma,Zaori Data
+11093,mesotech-c1170-p01,Sede,1170,Câmera/NVR,Mesotech
+11094,mesotech-c1170-p02,Unidade 02,1170,Controle de acesso,Mesotech
+11095,evos-c1171-p01,Sede,1171,SD-WAN,EVOS
+11096,evos-c1171-p02,Unidade 02,1171,Link dedicado,EVOS
+11097,evos-c1171-p03,Unidade 03,1171,Link dedicado,EVOS
+11098,evos-c1171-p04,Unidade 04,1171,Link dedicado,EVOS
+11099,evos-c1171-p05,Unidade 05,1171,SD-WAN,EVOS
+11100,evos-c1171-p06,Unidade 06,1171,SD-WAN,EVOS
+11101,zaori-c1172-p01,Sede,1172,Plataforma,Zaori Data
+11102,zaori-c1172-p02,Unidade 02,1172,Plataforma,Zaori Data
+11103,evos-c1173-p01,Sede,1173,Link dedicado,EVOS
+11104,evos-c1173-p02,Unidade 02,1173,Link dedicado,EVOS
+11105,evos-c1174-p01,Sede,1174,Link dedicado,EVOS
+11106,evos-c1174-p02,Unidade 02,1174,SD-WAN,EVOS
+11107,zaori-c1175-p01,Sede,1175,Plataforma,Zaori Data
+11108,zaori-c1175-p02,Unidade 02,1175,Plataforma,Zaori Data
+11109,zaori-c1176-p01,Sede,1176,Plataforma,Zaori Data
+11110,zaori-c1176-p02,Unidade 02,1176,Plataforma,Zaori Data
+11111,zaori-c1176-p03,Unidade 03,1176,Plataforma,Zaori Data
+11112,gotiva-c1177-p01,Sede,1177,Plataforma,Gotiva
+11113,gotiva-c1177-p02,Unidade 02,1177,Plataforma,Gotiva
+11114,evos-c1178-p01,Sede,1178,SD-WAN,EVOS
+11115,evos-c1178-p02,Unidade 02,1178,Link dedicado,EVOS
+11116,evos-c1178-p03,Unidade 03,1178,Link dedicado,EVOS
+11117,evos-c1178-p04,Unidade 04,1178,Link dedicado,EVOS
+11118,evos-c1178-p05,Unidade 05,1178,Link dedicado,EVOS
+11119,zaori-c1179-p01,Sede,1179,Plataforma,Zaori Data
+11120,zaori-c1179-p02,Unidade 02,1179,Plataforma,Zaori Data
+11121,evos-c1180-p01,Sede,1180,Link dedicado,EVOS
+11122,evos-c1180-p02,Unidade 02,1180,SD-WAN,EVOS
+11123,evos-c1180-p03,Unidade 03,1180,Link dedicado,EVOS
+11124,evos-c1180-p04,Unidade 04,1180,SD-WAN,EVOS
+11125,evos-c1180-p05,Unidade 05,1180,Link dedicado,EVOS
+11126,evos-c1180-p06,Unidade 06,1180,Link dedicado,EVOS
+11127,zaori-c1181-p01,Sede,1181,Plataforma,Zaori Data
+11128,zaori-c1181-p02,Unidade 02,1181,Plataforma,Zaori Data
+11129,zaori-c1181-p03,Unidade 03,1181,Plataforma,Zaori Data
+11130,mesotech-c1182-p01,Sede,1182,Controle de acesso,Mesotech
+11131,mesotech-c1182-p02,Unidade 02,1182,Controle de acesso,Mesotech
+11132,mesotech-c1182-p03,Unidade 03,1182,Câmera/NVR,Mesotech
+11133,mesotech-c1182-p04,Unidade 04,1182,Câmera/NVR,Mesotech
+11134,gotiva-c1183-p01,Sede,1183,Plataforma,Gotiva
+11135,evos-c1184-p01,Sede,1184,Link dedicado,EVOS
+11136,evos-c1184-p02,Unidade 02,1184,Link dedicado,EVOS
+11137,evos-c1185-p01,Sede,1185,Link dedicado,EVOS
+11138,evos-c1185-p02,Unidade 02,1185,SD-WAN,EVOS
+11139,evos-c1185-p03,Unidade 03,1185,SD-WAN,EVOS
+11140,evos-c1185-p04,Unidade 04,1185,Link dedicado,EVOS
+11141,evos-c1185-p05,Unidade 05,1185,Link dedicado,EVOS
+11142,evos-c1185-p06,Unidade 06,1185,Link dedicado,EVOS
+11143,evos-c1185-p07,Unidade 07,1185,Link dedicado,EVOS
+11144,evos-c1185-p08,Unidade 08,1185,Link dedicado,EVOS
+11145,evos-c1185-p09,Unidade 09,1185,Link dedicado,EVOS
+11146,evos-c1185-p10,Unidade 10,1185,SD-WAN,EVOS
+11147,evos-c1185-p11,Unidade 11,1185,SD-WAN,EVOS
+11148,evos-c1185-p12,Unidade 12,1185,SD-WAN,EVOS
+11149,evos-c1185-p13,Unidade 13,1185,Link dedicado,EVOS
+11150,evos-c1185-p14,Unidade 14,1185,SD-WAN,EVOS
+11151,evos-c1185-p15,Unidade 15,1185,SD-WAN,EVOS
+11152,evos-c1185-p16,Unidade 16,1185,SD-WAN,EVOS
+11153,evos-c1185-p17,Unidade 17,1185,SD-WAN,EVOS
+11154,instituto-c1186-p01,Sede,1186,Plataforma,Instituto Affare
+11155,mesotech-c1187-p01,Escola Municipal 01,1187,Controle de acesso,Mesotech
+11156,mesotech-c1187-p02,Unidade 02,1187,Controle de acesso,Mesotech
+11157,evos-c1188-p01,Sede,1188,Link dedicado,EVOS
+11158,evos-c1189-p01,Sede,1189,Link dedicado,EVOS
+11159,evos-c1189-p02,Unidade 02,1189,Link dedicado,EVOS
+11160,evos-c1189-p03,Unidade 03,1189,SD-WAN,EVOS
+11161,evos-c1189-p04,Unidade 04,1189,Link dedicado,EVOS
+11162,evos-c1189-p05,Unidade 05,1189,SD-WAN,EVOS
+11163,gotiva-c1190-p01,Sede,1190,Plataforma,Gotiva
+11164,mesotech-c1191-p01,Escola Municipal 01,1191,Câmera/NVR,Mesotech
+11165,mesotech-c1191-p02,Escola Municipal 02,1191,Câmera/NVR,Mesotech
+11166,evos-c1192-p01,Sede,1192,SD-WAN,EVOS
+11167,evos-c1192-p02,Unidade 02,1192,Link dedicado,EVOS
+11168,evos-c1192-p03,Unidade 03,1192,SD-WAN,EVOS
+11169,evos-c1192-p04,Unidade 04,1192,SD-WAN,EVOS
+11170,evos-c1192-p05,Unidade 05,1192,Link dedicado,EVOS
+11171,evos-c1192-p06,Unidade 06,1192,Link dedicado,EVOS
+11172,mesotech-c1193-p01,Sede,1193,Câmera/NVR,Mesotech
+11173,mesotech-c1193-p02,Unidade 02,1193,Controle de acesso,Mesotech
+11174,mesotech-c1193-p03,Unidade 03,1193,Câmera/NVR,Mesotech
+11175,mesotech-c1193-p04,Unidade 04,1193,Controle de acesso,Mesotech
+11176,evos-c1194-p01,Sede,1194,Link dedicado,EVOS
+11177,evos-c1194-p02,Unidade 02,1194,SD-WAN,EVOS
+11178,evos-c1194-p03,Unidade 03,1194,Link dedicado,EVOS
+11179,evos-c1194-p04,Unidade 04,1194,Link dedicado,EVOS
+11180,evos-c1194-p05,Unidade 05,1194,Link dedicado,EVOS
+11181,evos-c1194-p06,Unidade 06,1194,Link dedicado,EVOS
+11182,gotiva-c1195-p01,Sede,1195,Plataforma,Gotiva
+11183,gotiva-c1195-p02,Unidade 02,1195,Plataforma,Gotiva
+11184,mesotech-c1196-p01,Sede,1196,Câmera/NVR,Mesotech
+11185,mesotech-c1196-p02,Unidade 02,1196,Controle de acesso,Mesotech
+11186,mesotech-c1196-p03,Unidade 03,1196,Controle de acesso,Mesotech
+11187,mesotech-c1196-p04,Unidade 04,1196,Controle de acesso,Mesotech
+11188,mesotech-c1197-p01,Sede,1197,Câmera/NVR,Mesotech
+11189,mesotech-c1197-p02,Unidade 02,1197,Câmera/NVR,Mesotech
+11190,mesotech-c1197-p03,Unidade 03,1197,Controle de acesso,Mesotech
+11191,mesotech-c1197-p04,Unidade 04,1197,Câmera/NVR,Mesotech
+11192,mesotech-c1198-p01,Sede,1198,Câmera/NVR,Mesotech
+11193,mesotech-c1198-p02,Unidade 02,1198,Câmera/NVR,Mesotech
+11194,mesotech-c1198-p03,Unidade 03,1198,Câmera/NVR,Mesotech
+11195,mesotech-c1198-p04,Unidade 04,1198,Câmera/NVR,Mesotech
+11196,mesotech-c1198-p05,Unidade 05,1198,Controle de acesso,Mesotech
+11197,mesotech-c1198-p06,Unidade 06,1198,Controle de acesso,Mesotech
+11198,mesotech-c1198-p07,Unidade 07,1198,Controle de acesso,Mesotech
+11199,mesotech-c1198-p08,Unidade 08,1198,Câmera/NVR,Mesotech
+11200,mesotech-c1198-p09,Unidade 09,1198,Controle de acesso,Mesotech
+11201,mesotech-c1198-p10,Unidade 10,1198,Controle de acesso,Mesotech
+11202,mesotech-c1198-p11,Unidade 11,1198,Câmera/NVR,Mesotech
+11203,mesotech-c1198-p12,Unidade 12,1198,Câmera/NVR,Mesotech
+11204,mesotech-c1198-p13,Unidade 13,1198,Controle de acesso,Mesotech
+11205,mesotech-c1198-p14,Unidade 14,1198,Controle de acesso,Mesotech
+11206,evos-c1199-p01,Sede,1199,Link dedicado,EVOS
+11207,evos-c1199-p02,Unidade 02,1199,SD-WAN,EVOS
+11208,gotiva-c1200-p01,Sede,1200,Plataforma,Gotiva
+11209,evos-c1201-p01,Sede,1201,SD-WAN,EVOS
+11210,evos-c1201-p02,Unidade 02,1201,SD-WAN,EVOS
+11211,evos-c1201-p03,Unidade 03,1201,Link dedicado,EVOS
+11212,zaori-c1202-p01,Sede,1202,Plataforma,Zaori Data
+11213,zaori-c1202-p02,Unidade 02,1202,Plataforma,Zaori Data
+11214,zaori-c1202-p03,Unidade 03,1202,Plataforma,Zaori Data
+11215,gotiva-c1203-p01,Sede,1203,Plataforma,Gotiva
+11216,gotiva-c1203-p02,Unidade 02,1203,Plataforma,Gotiva
+11217,evos-c1204-p01,Sede,1204,SD-WAN,EVOS
+11218,evos-c1204-p02,Unidade 02,1204,SD-WAN,EVOS
+11219,evos-c1204-p03,Unidade 03,1204,SD-WAN,EVOS
+11220,evos-c1204-p04,Unidade 04,1204,SD-WAN,EVOS
+11221,mesotech-c1205-p01,Sede,1205,Câmera/NVR,Mesotech
+11222,mesotech-c1205-p02,Unidade 02,1205,Câmera/NVR,Mesotech
+11223,mesotech-c1205-p03,Unidade 03,1205,Câmera/NVR,Mesotech
+11224,mesotech-c1205-p04,Unidade 04,1205,Controle de acesso,Mesotech
+11225,mesotech-c1205-p05,Unidade 05,1205,Controle de acesso,Mesotech
+11226,mesotech-c1205-p06,Unidade 06,1205,Câmera/NVR,Mesotech
+11227,mesotech-c1206-p01,Unidade 01,1206,Câmera/NVR,Mesotech
+11228,mesotech-c1206-p02,Unidade 02,1206,Câmera/NVR,Mesotech
+11229,mesotech-c1207-p01,Unidade 01,1207,Controle de acesso,Mesotech
+11230,mesotech-c1207-p02,Escola Municipal 02,1207,Controle de acesso,Mesotech
+11231,mesotech-c1207-p03,Unidade 03,1207,Câmera/NVR,Mesotech
+11232,mesotech-c1207-p04,Escola Municipal 04,1207,Controle de acesso,Mesotech
+11233,mesotech-c1207-p05,Escola Municipal 05,1207,Câmera/NVR,Mesotech
+11234,gotiva-c1208-p01,Sede,1208,Plataforma,Gotiva
+11235,gotiva-c1208-p02,Unidade 02,1208,Plataforma,Gotiva
+11236,evos-c1209-p01,Sede,1209,Link dedicado,EVOS
+11237,mesotech-c1210-p01,Unidade 01,1210,Controle de acesso,Mesotech
+11238,mesotech-c1210-p02,Escola Municipal 02,1210,Câmera/NVR,Mesotech
+11239,evos-c1211-p01,Sede,1211,Link dedicado,EVOS
+11240,evos-c1211-p02,Unidade 02,1211,Link dedicado,EVOS
+11241,evos-c1211-p03,Unidade 03,1211,SD-WAN,EVOS
+11242,evos-c1211-p04,Unidade 04,1211,SD-WAN,EVOS
+11243,evos-c1212-p01,Sede,1212,SD-WAN,EVOS
+11244,evos-c1212-p02,Unidade 02,1212,Link dedicado,EVOS
+11245,evos-c1212-p03,Unidade 03,1212,SD-WAN,EVOS
+11246,evos-c1212-p04,Unidade 04,1212,Link dedicado,EVOS
+11247,evos-c1212-p05,Unidade 05,1212,SD-WAN,EVOS
+11248,evos-c1212-p06,Unidade 06,1212,Link dedicado,EVOS
+11249,evos-c1212-p07,Unidade 07,1212,Link dedicado,EVOS
+11250,evos-c1212-p08,Unidade 08,1212,SD-WAN,EVOS
+11251,evos-c1213-p01,Sede,1213,SD-WAN,EVOS
+11252,evos-c1213-p02,Unidade 02,1213,SD-WAN,EVOS
+11253,evos-c1214-p01,Sede,1214,SD-WAN,EVOS
+11254,mesotech-c1215-p01,Sede,1215,Câmera/NVR,Mesotech
+11255,mesotech-c1215-p02,Unidade 02,1215,Controle de acesso,Mesotech
+11256,mesotech-c1215-p03,Unidade 03,1215,Controle de acesso,Mesotech
+11257,mesotech-c1215-p04,Unidade 04,1215,Câmera/NVR,Mesotech
+11258,mesotech-c1215-p05,Unidade 05,1215,Câmera/NVR,Mesotech
+11259,mesotech-c1215-p06,Unidade 06,1215,Câmera/NVR,Mesotech
+11260,evos-c1216-p01,Sede,1216,Link dedicado,EVOS
+11261,evos-c1216-p02,Unidade 02,1216,SD-WAN,EVOS
+11262,gotiva-c1217-p01,Sede,1217,Plataforma,Gotiva
+11263,evos-c1218-p01,Sede,1218,SD-WAN,EVOS
+11264,evos-c1218-p02,Unidade 02,1218,SD-WAN,EVOS
+11265,evos-c1218-p03,Unidade 03,1218,SD-WAN,EVOS
+11266,evos-c1219-p01,Sede,1219,SD-WAN,EVOS
+11267,evos-c1219-p02,Unidade 02,1219,Link dedicado,EVOS
+11268,evos-c1220-p01,Sede,1220,SD-WAN,EVOS
+11269,evos-c1220-p02,Unidade 02,1220,SD-WAN,EVOS
+11270,evos-c1220-p03,Unidade 03,1220,SD-WAN,EVOS
+11271,evos-c1220-p04,Unidade 04,1220,Link dedicado,EVOS
+11272,evos-c1220-p05,Unidade 05,1220,SD-WAN,EVOS
+11273,evos-c1220-p06,Unidade 06,1220,SD-WAN,EVOS
+11274,evos-c1221-p01,Sede,1221,Link dedicado,EVOS
+11275,evos-c1221-p02,Unidade 02,1221,SD-WAN,EVOS
+11276,evos-c1221-p03,Unidade 03,1221,Link dedicado,EVOS
+11277,mesotech-c1222-p01,Unidade 01,1222,Controle de acesso,Mesotech
+11278,mesotech-c1222-p02,Escola Municipal 02,1222,Câmera/NVR,Mesotech
+11279,mesotech-c1222-p03,Escola Municipal 03,1222,Câmera/NVR,Mesotech
+11280,mesotech-c1222-p04,Unidade 04,1222,Câmera/NVR,Mesotech
+11281,mesotech-c1222-p05,Unidade 05,1222,Câmera/NVR,Mesotech
+11282,mesotech-c1222-p06,Unidade 06,1222,Controle de acesso,Mesotech
+11283,mesotech-c1222-p07,Escola Municipal 07,1222,Câmera/NVR,Mesotech
+11284,mesotech-c1222-p08,Escola Municipal 08,1222,Câmera/NVR,Mesotech
+11285,mesotech-c1222-p09,Escola Municipal 09,1222,Câmera/NVR,Mesotech
+11286,mesotech-c1222-p10,Escola Municipal 10,1222,Câmera/NVR,Mesotech
+11287,mesotech-c1222-p11,Escola Municipal 11,1222,Câmera/NVR,Mesotech
+11288,evos-c1223-p01,Sede,1223,SD-WAN,EVOS
+11289,zaori-c1224-p01,Sede,1224,Plataforma,Zaori Data
+11290,zaori-c1224-p02,Unidade 02,1224,Plataforma,Zaori Data
+11291,zaori-c1224-p03,Unidade 03,1224,Plataforma,Zaori Data
+11292,mesotech-c1225-p01,Escola Municipal 01,1225,Controle de acesso,Mesotech
+11293,mesotech-c1225-p02,Unidade 02,1225,Câmera/NVR,Mesotech
+11294,mesotech-c1225-p03,Escola Municipal 03,1225,Câmera/NVR,Mesotech
+11295,evos-c1226-p01,Sede,1226,SD-WAN,EVOS
+11296,evos-c1226-p02,Unidade 02,1226,SD-WAN,EVOS
+11297,evos-c1226-p03,Unidade 03,1226,Link dedicado,EVOS
+11298,mesotech-c1227-p01,Unidade 01,1227,Câmera/NVR,Mesotech
+11299,mesotech-c1227-p02,Escola Municipal 02,1227,Câmera/NVR,Mesotech
+11300,mesotech-c1227-p03,Unidade 03,1227,Controle de acesso,Mesotech
+11301,mesotech-c1227-p04,Escola Municipal 04,1227,Controle de acesso,Mesotech
+11302,mesotech-c1227-p05,Escola Municipal 05,1227,Controle de acesso,Mesotech
+11303,mesotech-c1227-p06,Unidade 06,1227,Câmera/NVR,Mesotech
+11304,zaori-c1228-p01,Sede,1228,Plataforma,Zaori Data
+11305,zaori-c1228-p02,Unidade 02,1228,Plataforma,Zaori Data
+11306,zaori-c1228-p03,Unidade 03,1228,Plataforma,Zaori Data
+11307,zaori-c1229-p01,Sede,1229,Plataforma,Zaori Data
+11308,zaori-c1229-p02,Unidade 02,1229,Plataforma,Zaori Data
+11309,mesotech-c1230-p01,Sede,1230,Câmera/NVR,Mesotech
+11310,mesotech-c1230-p02,Unidade 02,1230,Controle de acesso,Mesotech
+11311,mesotech-c1230-p03,Unidade 03,1230,Câmera/NVR,Mesotech
+11312,mesotech-c1230-p04,Unidade 04,1230,Controle de acesso,Mesotech
+11313,mesotech-c1230-p05,Unidade 05,1230,Câmera/NVR,Mesotech
+11314,mesotech-c1230-p06,Unidade 06,1230,Câmera/NVR,Mesotech
+11315,mesotech-c1230-p07,Unidade 07,1230,Câmera/NVR,Mesotech
+11316,mesotech-c1230-p08,Unidade 08,1230,Câmera/NVR,Mesotech
+11317,mesotech-c1230-p09,Unidade 09,1230,Controle de acesso,Mesotech
+11318,mesotech-c1230-p10,Unidade 10,1230,Câmera/NVR,Mesotech
+11319,instituto-c1231-p01,Sede,1231,Plataforma,Instituto Affare
+11320,instituto-c1231-p02,Unidade 02,1231,Plataforma,Instituto Affare
+11321,mesotech-c1232-p01,Unidade 01,1232,Câmera/NVR,Mesotech
+11322,mesotech-c1232-p02,Unidade 02,1232,Controle de acesso,Mesotech
+11323,mesotech-c1232-p03,Unidade 03,1232,Controle de acesso,Mesotech
+11324,mesotech-c1232-p04,Unidade 04,1232,Câmera/NVR,Mesotech
+11325,mesotech-c1232-p05,Escola Municipal 05,1232,Controle de acesso,Mesotech
+11326,mesotech-c1232-p06,Unidade 06,1232,Controle de acesso,Mesotech
+11327,mesotech-c1232-p07,Unidade 07,1232,Câmera/NVR,Mesotech
+11328,mesotech-c1232-p08,Escola Municipal 08,1232,Câmera/NVR,Mesotech
+11329,mesotech-c1232-p09,Unidade 09,1232,Câmera/NVR,Mesotech
+11330,zaori-c1233-p01,Sede,1233,Plataforma,Zaori Data
+11331,zaori-c1233-p02,Unidade 02,1233,Plataforma,Zaori Data
+11332,zaori-c1233-p03,Unidade 03,1233,Plataforma,Zaori Data
+11333,instituto-c1234-p01,Sede,1234,Plataforma,Instituto Affare
+11334,zaori-c1235-p01,Sede,1235,Plataforma,Zaori Data
+11335,zaori-c1235-p02,Unidade 02,1235,Plataforma,Zaori Data
+11336,zaori-c1235-p03,Unidade 03,1235,Plataforma,Zaori Data
+11337,mesotech-c1236-p01,Escola Municipal 01,1236,Controle de acesso,Mesotech
+11338,mesotech-c1236-p02,Escola Municipal 02,1236,Controle de acesso,Mesotech
+11339,mesotech-c1236-p03,Escola Municipal 03,1236,Controle de acesso,Mesotech
+11340,evos-c1237-p01,Sede,1237,Link dedicado,EVOS
+11341,evos-c1237-p02,Unidade 02,1237,SD-WAN,EVOS
+11342,evos-c1237-p03,Unidade 03,1237,Link dedicado,EVOS
+11343,mesotech-c1238-p01,Sede,1238,Controle de acesso,Mesotech
+11344,mesotech-c1238-p02,Unidade 02,1238,Controle de acesso,Mesotech
+11345,zaori-c1239-p01,Sede,1239,Plataforma,Zaori Data
+11346,zaori-c1239-p02,Unidade 02,1239,Plataforma,Zaori Data
+11347,evos-c1240-p01,Sede,1240,Link dedicado,EVOS
+11348,evos-c1240-p02,Unidade 02,1240,Link dedicado,EVOS
+11349,evos-c1240-p03,Unidade 03,1240,SD-WAN,EVOS
+11350,evos-c1240-p04,Unidade 04,1240,SD-WAN,EVOS
+11351,evos-c1241-p01,Sede,1241,Link dedicado,EVOS
+11352,evos-c1241-p02,Unidade 02,1241,Link dedicado,EVOS
+11353,evos-c1241-p03,Unidade 03,1241,Link dedicado,EVOS
+11354,evos-c1241-p04,Unidade 04,1241,SD-WAN,EVOS
+11355,evos-c1241-p05,Unidade 05,1241,Link dedicado,EVOS
+11356,evos-c1241-p06,Unidade 06,1241,SD-WAN,EVOS
+11357,evos-c1241-p07,Unidade 07,1241,Link dedicado,EVOS
+11358,evos-c1241-p08,Unidade 08,1241,Link dedicado,EVOS
+11359,evos-c1241-p09,Unidade 09,1241,SD-WAN,EVOS
+11360,evos-c1241-p10,Unidade 10,1241,SD-WAN,EVOS
+11361,evos-c1241-p11,Unidade 11,1241,Link dedicado,EVOS
+11362,zaori-c1242-p01,Sede,1242,Plataforma,Zaori Data
+11363,zaori-c1242-p02,Unidade 02,1242,Plataforma,Zaori Data
+11364,evos-c1243-p01,Sede,1243,Link dedicado,EVOS
+11365,evos-c1243-p02,Unidade 02,1243,SD-WAN,EVOS
+11366,evos-c1243-p03,Unidade 03,1243,SD-WAN,EVOS
+11367,evos-c1243-p04,Unidade 04,1243,SD-WAN,EVOS
+11368,evos-c1243-p05,Unidade 05,1243,SD-WAN,EVOS
+11369,evos-c1243-p06,Unidade 06,1243,SD-WAN,EVOS
+11370,zaori-c1244-p01,Sede,1244,Plataforma,Zaori Data
+11371,zaori-c1244-p02,Unidade 02,1244,Plataforma,Zaori Data
+11372,zaori-c1244-p03,Unidade 03,1244,Plataforma,Zaori Data
+11373,mesotech-c1245-p01,Unidade 01,1245,Câmera/NVR,Mesotech
+11374,mesotech-c1245-p02,Escola Municipal 02,1245,Controle de acesso,Mesotech
+11375,mesotech-c1245-p03,Escola Municipal 03,1245,Câmera/NVR,Mesotech
+11376,mesotech-c1245-p04,Escola Municipal 04,1245,Controle de acesso,Mesotech
+11377,mesotech-c1245-p05,Unidade 05,1245,Controle de acesso,Mesotech
+11378,mesotech-c1245-p06,Escola Municipal 06,1245,Controle de acesso,Mesotech
+11379,mesotech-c1245-p07,Escola Municipal 07,1245,Controle de acesso,Mesotech
+11380,mesotech-c1245-p08,Unidade 08,1245,Controle de acesso,Mesotech
+11381,mesotech-c1245-p09,Escola Municipal 09,1245,Câmera/NVR,Mesotech
+11382,mesotech-c1245-p10,Escola Municipal 10,1245,Controle de acesso,Mesotech
+11383,mesotech-c1245-p11,Escola Municipal 11,1245,Câmera/NVR,Mesotech
+11384,mesotech-c1245-p12,Escola Municipal 12,1245,Controle de acesso,Mesotech
+11385,mesotech-c1245-p13,Escola Municipal 13,1245,Câmera/NVR,Mesotech
+11386,mesotech-c1245-p14,Escola Municipal 14,1245,Controle de acesso,Mesotech
+11387,zaori-c1246-p01,Sede,1246,Plataforma,Zaori Data
+11388,zaori-c1246-p02,Unidade 02,1246,Plataforma,Zaori Data
+11389,zaori-c1246-p03,Unidade 03,1246,Plataforma,Zaori Data
+11390,zaori-c1247-p01,Sede,1247,Plataforma,Zaori Data
+11391,zaori-c1247-p02,Unidade 02,1247,Plataforma,Zaori Data
+11392,zaori-c1248-p01,Sede,1248,Plataforma,Zaori Data
+11393,zaori-c1248-p02,Unidade 02,1248,Plataforma,Zaori Data
+11394,instituto-c1249-p01,Sede,1249,Plataforma,Instituto Affare
+11395,instituto-c1249-p02,Unidade 02,1249,Plataforma,Instituto Affare
+11396,evos-c1250-p01,Sede,1250,Link dedicado,EVOS
+11397,evos-c1251-p01,Sede,1251,Link dedicado,EVOS
+11398,evos-c1251-p02,Unidade 02,1251,SD-WAN,EVOS
+11399,evos-c1251-p03,Unidade 03,1251,Link dedicado,EVOS
+11400,evos-c1251-p04,Unidade 04,1251,Link dedicado,EVOS
+11401,zaori-c1252-p01,Sede,1252,Plataforma,Zaori Data
+11402,gotiva-c1253-p01,Sede,1253,Plataforma,Gotiva
+11403,gotiva-c1253-p02,Unidade 02,1253,Plataforma,Gotiva
+11404,zaori-c1254-p01,Sede,1254,Plataforma,Zaori Data
+11405,zaori-c1254-p02,Unidade 02,1254,Plataforma,Zaori Data
+11406,zaori-c1254-p03,Unidade 03,1254,Plataforma,Zaori Data
+11407,evos-c1255-p01,Sede,1255,Link dedicado,EVOS
+11408,evos-c1255-p02,Unidade 02,1255,Link dedicado,EVOS
+11409,evos-c1255-p03,Unidade 03,1255,Link dedicado,EVOS
+11410,evos-c1255-p04,Unidade 04,1255,SD-WAN,EVOS
+11411,evos-c1255-p05,Unidade 05,1255,Link dedicado,EVOS
+11412,evos-c1256-p01,Sede,1256,Link dedicado,EVOS
+11413,evos-c1256-p02,Unidade 02,1256,Link dedicado,EVOS
+11414,evos-c1256-p03,Unidade 03,1256,SD-WAN,EVOS
+11415,zaori-c1257-p01,Sede,1257,Plataforma,Zaori Data
+11416,zaori-c1257-p02,Unidade 02,1257,Plataforma,Zaori Data
+11417,evos-c1258-p01,Sede,1258,Link dedicado,EVOS
+11418,evos-c1258-p02,Unidade 02,1258,SD-WAN,EVOS
+11419,evos-c1258-p03,Unidade 03,1258,Link dedicado,EVOS
+11420,evos-c1258-p04,Unidade 04,1258,SD-WAN,EVOS
+11421,evos-c1258-p05,Unidade 05,1258,SD-WAN,EVOS
+11422,evos-c1258-p06,Unidade 06,1258,SD-WAN,EVOS
+11423,evos-c1259-p01,Sede,1259,SD-WAN,EVOS
+11424,evos-c1259-p02,Unidade 02,1259,SD-WAN,EVOS
+11425,evos-c1259-p03,Unidade 03,1259,SD-WAN,EVOS
+11426,evos-c1259-p04,Unidade 04,1259,SD-WAN,EVOS
+11427,evos-c1259-p05,Unidade 05,1259,Link dedicado,EVOS
+11428,evos-c1259-p06,Unidade 06,1259,Link dedicado,EVOS
+11429,evos-c1259-p07,Unidade 07,1259,SD-WAN,EVOS
+11430,gotiva-c1260-p01,Sede,1260,Plataforma,Gotiva
+11431,gotiva-c1260-p02,Unidade 02,1260,Plataforma,Gotiva
+11432,mesotech-c1261-p01,Sede,1261,Controle de acesso,Mesotech
+11433,mesotech-c1261-p02,Unidade 02,1261,Controle de acesso,Mesotech
+11434,mesotech-c1261-p03,Unidade 03,1261,Câmera/NVR,Mesotech
+11435,mesotech-c1261-p04,Unidade 04,1261,Câmera/NVR,Mesotech
+11436,mesotech-c1261-p05,Unidade 05,1261,Câmera/NVR,Mesotech
+11437,mesotech-c1261-p06,Unidade 06,1261,Controle de acesso,Mesotech
+11438,mesotech-c1261-p07,Unidade 07,1261,Câmera/NVR,Mesotech
+11439,mesotech-c1261-p08,Unidade 08,1261,Câmera/NVR,Mesotech
+11440,mesotech-c1261-p09,Unidade 09,1261,Controle de acesso,Mesotech
+11441,mesotech-c1261-p10,Unidade 10,1261,Câmera/NVR,Mesotech
+11442,mesotech-c1261-p11,Unidade 11,1261,Câmera/NVR,Mesotech
+11443,mesotech-c1261-p12,Unidade 12,1261,Câmera/NVR,Mesotech
+11444,mesotech-c1261-p13,Unidade 13,1261,Controle de acesso,Mesotech
+11445,mesotech-c1261-p14,Unidade 14,1261,Controle de acesso,Mesotech
+11446,mesotech-c1261-p15,Unidade 15,1261,Câmera/NVR,Mesotech
+11447,mesotech-c1261-p16,Unidade 16,1261,Câmera/NVR,Mesotech
+11448,mesotech-c1261-p17,Unidade 17,1261,Câmera/NVR,Mesotech
+11449,mesotech-c1261-p18,Unidade 18,1261,Câmera/NVR,Mesotech
+11450,mesotech-c1261-p19,Unidade 19,1261,Câmera/NVR,Mesotech
+11451,mesotech-c1261-p20,Unidade 20,1261,Controle de acesso,Mesotech
+11452,mesotech-c1261-p21,Unidade 21,1261,Câmera/NVR,Mesotech
+11453,mesotech-c1261-p22,Unidade 22,1261,Controle de acesso,Mesotech
+11454,mesotech-c1261-p23,Unidade 23,1261,Câmera/NVR,Mesotech
+11455,mesotech-c1261-p24,Unidade 24,1261,Controle de acesso,Mesotech
+11456,mesotech-c1262-p01,Sede,1262,Câmera/NVR,Mesotech
+11457,mesotech-c1262-p02,Unidade 02,1262,Controle de acesso,Mesotech
+11458,mesotech-c1262-p03,Unidade 03,1262,Câmera/NVR,Mesotech
+11459,evos-c1263-p01,Sede,1263,Link dedicado,EVOS
+11460,evos-c1263-p02,Unidade 02,1263,Link dedicado,EVOS
+11461,evos-c1263-p03,Unidade 03,1263,SD-WAN,EVOS
+11462,evos-c1263-p04,Unidade 04,1263,SD-WAN,EVOS
+11463,mesotech-c1264-p01,Sede,1264,Controle de acesso,Mesotech
+11464,mesotech-c1264-p02,Unidade 02,1264,Controle de acesso,Mesotech
+11465,mesotech-c1264-p03,Unidade 03,1264,Controle de acesso,Mesotech
+11466,mesotech-c1264-p04,Unidade 04,1264,Câmera/NVR,Mesotech
+11467,mesotech-c1264-p05,Unidade 05,1264,Controle de acesso,Mesotech
+11468,zaori-c1265-p01,Sede,1265,Plataforma,Zaori Data
+11469,zaori-c1265-p02,Unidade 02,1265,Plataforma,Zaori Data
+11470,zaori-c1265-p03,Unidade 03,1265,Plataforma,Zaori Data
+11471,evos-c1266-p01,Sede,1266,SD-WAN,EVOS
+11472,evos-c1266-p02,Unidade 02,1266,Link dedicado,EVOS
+11473,evos-c1266-p03,Unidade 03,1266,SD-WAN,EVOS
+11474,evos-c1266-p04,Unidade 04,1266,Link dedicado,EVOS
+11475,evos-c1267-p01,Sede,1267,Link dedicado,EVOS
+11476,evos-c1267-p02,Unidade 02,1267,SD-WAN,EVOS
+11477,evos-c1267-p03,Unidade 03,1267,Link dedicado,EVOS
+11478,evos-c1267-p04,Unidade 04,1267,SD-WAN,EVOS
+11479,mesotech-c1268-p01,Sede,1268,Controle de acesso,Mesotech
+11480,mesotech-c1268-p02,Unidade 02,1268,Controle de acesso,Mesotech
+11481,mesotech-c1268-p03,Unidade 03,1268,Câmera/NVR,Mesotech
+11482,mesotech-c1268-p04,Unidade 04,1268,Câmera/NVR,Mesotech
+11483,mesotech-c1268-p05,Unidade 05,1268,Câmera/NVR,Mesotech
+11484,mesotech-c1268-p06,Unidade 06,1268,Câmera/NVR,Mesotech
+11485,mesotech-c1268-p07,Unidade 07,1268,Controle de acesso,Mesotech
+11486,mesotech-c1268-p08,Unidade 08,1268,Câmera/NVR,Mesotech
+11487,mesotech-c1268-p09,Unidade 09,1268,Controle de acesso,Mesotech
+11488,mesotech-c1268-p10,Unidade 10,1268,Câmera/NVR,Mesotech
+11489,mesotech-c1268-p11,Unidade 11,1268,Controle de acesso,Mesotech
+11490,mesotech-c1268-p12,Unidade 12,1268,Controle de acesso,Mesotech
+11491,mesotech-c1269-p01,Sede,1269,Câmera/NVR,Mesotech
+11492,mesotech-c1269-p02,Unidade 02,1269,Controle de acesso,Mesotech
+11493,mesotech-c1269-p03,Unidade 03,1269,Câmera/NVR,Mesotech
+11494,mesotech-c1269-p04,Unidade 04,1269,Controle de acesso,Mesotech
+11495,mesotech-c1269-p05,Unidade 05,1269,Câmera/NVR,Mesotech
+11496,mesotech-c1269-p06,Unidade 06,1269,Câmera/NVR,Mesotech
+11497,gotiva-c1270-p01,Sede,1270,Plataforma,Gotiva
+11498,gotiva-c1270-p02,Unidade 02,1270,Plataforma,Gotiva
+11499,evos-c1271-p01,Sede,1271,Link dedicado,EVOS
+11500,evos-c1271-p02,Unidade 02,1271,Link dedicado,EVOS
+11501,evos-c1271-p03,Unidade 03,1271,Link dedicado,EVOS
+11502,evos-c1271-p04,Unidade 04,1271,SD-WAN,EVOS
+11503,evos-c1272-p01,Sede,1272,SD-WAN,EVOS
+11504,evos-c1272-p02,Unidade 02,1272,Link dedicado,EVOS
+11505,evos-c1272-p03,Unidade 03,1272,SD-WAN,EVOS
+11506,evos-c1272-p04,Unidade 04,1272,Link dedicado,EVOS
+11507,evos-c1272-p05,Unidade 05,1272,SD-WAN,EVOS
+11508,evos-c1272-p06,Unidade 06,1272,SD-WAN,EVOS
+11509,evos-c1272-p07,Unidade 07,1272,SD-WAN,EVOS
+11510,evos-c1272-p08,Unidade 08,1272,Link dedicado,EVOS
+11511,evos-c1272-p09,Unidade 09,1272,Link dedicado,EVOS
+11512,evos-c1272-p10,Unidade 10,1272,Link dedicado,EVOS
+11513,evos-c1272-p11,Unidade 11,1272,Link dedicado,EVOS
+11514,evos-c1272-p12,Unidade 12,1272,Link dedicado,EVOS
+11515,evos-c1272-p13,Unidade 13,1272,Link dedicado,EVOS
+11516,evos-c1272-p14,Unidade 14,1272,SD-WAN,EVOS
+11517,evos-c1272-p15,Unidade 15,1272,Link dedicado,EVOS
+11518,evos-c1272-p16,Unidade 16,1272,SD-WAN,EVOS
+11519,evos-c1272-p17,Unidade 17,1272,Link dedicado,EVOS
+11520,evos-c1272-p18,Unidade 18,1272,Link dedicado,EVOS
+11521,evos-c1272-p19,Unidade 19,1272,Link dedicado,EVOS
+11522,evos-c1272-p20,Unidade 20,1272,Link dedicado,EVOS
+11523,evos-c1272-p21,Unidade 21,1272,SD-WAN,EVOS
+11524,evos-c1272-p22,Unidade 22,1272,Link dedicado,EVOS
+11525,evos-c1272-p23,Unidade 23,1272,Link dedicado,EVOS
+11526,evos-c1272-p24,Unidade 24,1272,Link dedicado,EVOS
+11527,evos-c1272-p25,Unidade 25,1272,SD-WAN,EVOS
+11528,evos-c1273-p01,Sede,1273,SD-WAN,EVOS
+11529,evos-c1273-p02,Unidade 02,1273,Link dedicado,EVOS
+11530,evos-c1273-p03,Unidade 03,1273,Link dedicado,EVOS
+11531,evos-c1273-p04,Unidade 04,1273,Link dedicado,EVOS
+11532,evos-c1273-p05,Unidade 05,1273,Link dedicado,EVOS
+11533,evos-c1273-p06,Unidade 06,1273,SD-WAN,EVOS
+11534,gotiva-c1274-p01,Sede,1274,Plataforma,Gotiva
+11535,gotiva-c1274-p02,Unidade 02,1274,Plataforma,Gotiva
+11536,zaori-c1275-p01,Sede,1275,Plataforma,Zaori Data
+11537,zaori-c1275-p02,Unidade 02,1275,Plataforma,Zaori Data
+11538,evos-c1276-p01,Sede,1276,SD-WAN,EVOS
+11539,evos-c1276-p02,Unidade 02,1276,Link dedicado,EVOS
+11540,evos-c1276-p03,Unidade 03,1276,SD-WAN,EVOS
+11541,evos-c1276-p04,Unidade 04,1276,Link dedicado,EVOS
+11542,evos-c1277-p01,Sede,1277,SD-WAN,EVOS
+11543,zaori-c1278-p01,Sede,1278,Plataforma,Zaori Data
+11544,zaori-c1278-p02,Unidade 02,1278,Plataforma,Zaori Data
+11545,zaori-c1278-p03,Unidade 03,1278,Plataforma,Zaori Data
+11546,mesotech-c1279-p01,Escola Municipal 01,1279,Controle de acesso,Mesotech
+11547,mesotech-c1279-p02,Escola Municipal 02,1279,Controle de acesso,Mesotech
+11548,mesotech-c1279-p03,Unidade 03,1279,Câmera/NVR,Mesotech
+11549,evos-c1280-p01,Sede,1280,Link dedicado,EVOS
+11550,evos-c1280-p02,Unidade 02,1280,Link dedicado,EVOS
+11551,evos-c1280-p03,Unidade 03,1280,SD-WAN,EVOS
+11552,evos-c1280-p04,Unidade 04,1280,SD-WAN,EVOS
+11553,evos-c1280-p05,Unidade 05,1280,SD-WAN,EVOS
+11554,evos-c1280-p06,Unidade 06,1280,Link dedicado,EVOS
+11555,evos-c1281-p01,Sede,1281,SD-WAN,EVOS
+11556,evos-c1281-p02,Unidade 02,1281,Link dedicado,EVOS
+11557,evos-c1281-p03,Unidade 03,1281,Link dedicado,EVOS
+11558,evos-c1281-p04,Unidade 04,1281,SD-WAN,EVOS
+11559,evos-c1281-p05,Unidade 05,1281,Link dedicado,EVOS
+11560,evos-c1281-p06,Unidade 06,1281,Link dedicado,EVOS
+11561,gotiva-c1282-p01,Sede,1282,Plataforma,Gotiva
+11562,gotiva-c1282-p02,Unidade 02,1282,Plataforma,Gotiva
+11563,instituto-c1283-p01,Sede,1283,Plataforma,Instituto Affare
+11564,instituto-c1283-p02,Unidade 02,1283,Plataforma,Instituto Affare
+11565,mesotech-c1284-p01,Sede,1284,Controle de acesso,Mesotech
+11566,mesotech-c1284-p02,Unidade 02,1284,Câmera/NVR,Mesotech
+11567,mesotech-c1284-p03,Unidade 03,1284,Câmera/NVR,Mesotech
+11568,mesotech-c1285-p01,Sede,1285,Controle de acesso,Mesotech
+11569,mesotech-c1285-p02,Unidade 02,1285,Controle de acesso,Mesotech
+11570,mesotech-c1285-p03,Unidade 03,1285,Controle de acesso,Mesotech
+11571,mesotech-c1285-p04,Unidade 04,1285,Câmera/NVR,Mesotech
+11572,mesotech-c1286-p01,Sede,1286,Câmera/NVR,Mesotech
+11573,mesotech-c1286-p02,Unidade 02,1286,Câmera/NVR,Mesotech
+11574,mesotech-c1287-p01,Sede,1287,Controle de acesso,Mesotech
+11575,mesotech-c1287-p02,Unidade 02,1287,Câmera/NVR,Mesotech
+11576,evos-c1288-p01,Sede,1288,Link dedicado,EVOS
+11577,evos-c1288-p02,Unidade 02,1288,SD-WAN,EVOS
+11578,evos-c1288-p03,Unidade 03,1288,Link dedicado,EVOS
+11579,evos-c1288-p04,Unidade 04,1288,SD-WAN,EVOS
+11580,evos-c1288-p05,Unidade 05,1288,SD-WAN,EVOS
+11581,instituto-c1289-p01,Sede,1289,Plataforma,Instituto Affare
+11582,instituto-c1289-p02,Unidade 02,1289,Plataforma,Instituto Affare
+11583,mesotech-c1290-p01,Escola Municipal 01,1290,Câmera/NVR,Mesotech
+11584,mesotech-c1290-p02,Unidade 02,1290,Câmera/NVR,Mesotech
+11585,mesotech-c1290-p03,Escola Municipal 03,1290,Controle de acesso,Mesotech
+11586,gotiva-c1291-p01,Sede,1291,Plataforma,Gotiva
+11587,gotiva-c1291-p02,Unidade 02,1291,Plataforma,Gotiva
+11588,evos-c1292-p01,Sede,1292,Link dedicado,EVOS
+11589,evos-c1292-p02,Unidade 02,1292,SD-WAN,EVOS
+11590,evos-c1292-p03,Unidade 03,1292,Link dedicado,EVOS
+11591,evos-c1292-p04,Unidade 04,1292,Link dedicado,EVOS
+11592,evos-c1292-p05,Unidade 05,1292,SD-WAN,EVOS
+11593,evos-c1292-p06,Unidade 06,1292,SD-WAN,EVOS
+11594,evos-c1292-p07,Unidade 07,1292,Link dedicado,EVOS
+11595,evos-c1293-p01,Sede,1293,Link dedicado,EVOS
+11596,evos-c1293-p02,Unidade 02,1293,Link dedicado,EVOS
+11597,evos-c1293-p03,Unidade 03,1293,Link dedicado,EVOS
+11598,evos-c1293-p04,Unidade 04,1293,Link dedicado,EVOS
+11599,evos-c1293-p05,Unidade 05,1293,SD-WAN,EVOS
+11600,evos-c1293-p06,Unidade 06,1293,SD-WAN,EVOS
+11601,evos-c1293-p07,Unidade 07,1293,SD-WAN,EVOS
+11602,evos-c1293-p08,Unidade 08,1293,SD-WAN,EVOS
+11603,evos-c1293-p09,Unidade 09,1293,SD-WAN,EVOS
+11604,evos-c1293-p10,Unidade 10,1293,Link dedicado,EVOS
+11605,evos-c1293-p11,Unidade 11,1293,Link dedicado,EVOS
+11606,evos-c1293-p12,Unidade 12,1293,Link dedicado,EVOS
+11607,evos-c1293-p13,Unidade 13,1293,SD-WAN,EVOS
+11608,evos-c1293-p14,Unidade 14,1293,Link dedicado,EVOS
+11609,evos-c1293-p15,Unidade 15,1293,SD-WAN,EVOS
+11610,evos-c1293-p16,Unidade 16,1293,SD-WAN,EVOS
+11611,evos-c1293-p17,Unidade 17,1293,SD-WAN,EVOS
+11612,evos-c1293-p18,Unidade 18,1293,Link dedicado,EVOS
+11613,evos-c1293-p19,Unidade 19,1293,Link dedicado,EVOS
+11614,evos-c1294-p01,Sede,1294,SD-WAN,EVOS
+11615,evos-c1294-p02,Unidade 02,1294,Link dedicado,EVOS
+11616,evos-c1295-p01,Sede,1295,SD-WAN,EVOS
+11617,evos-c1295-p02,Unidade 02,1295,SD-WAN,EVOS
+11618,evos-c1295-p03,Unidade 03,1295,SD-WAN,EVOS
+11619,evos-c1295-p04,Unidade 04,1295,Link dedicado,EVOS
+11620,mesotech-c1296-p01,Sede,1296,Câmera/NVR,Mesotech
+11621,mesotech-c1296-p02,Unidade 02,1296,Câmera/NVR,Mesotech
+11622,mesotech-c1296-p03,Unidade 03,1296,Câmera/NVR,Mesotech
+11623,gotiva-c1297-p01,Sede,1297,Plataforma,Gotiva
+11624,instituto-c1298-p01,Sede,1298,Plataforma,Instituto Affare
+11625,instituto-c1298-p02,Unidade 02,1298,Plataforma,Instituto Affare
+11626,evos-c1299-p01,Sede,1299,SD-WAN,EVOS
+11627,evos-c1299-p02,Unidade 02,1299,SD-WAN,EVOS
+11628,evos-c1299-p03,Unidade 03,1299,Link dedicado,EVOS
+11629,mesotech-c1300-p01,Unidade 01,1300,Câmera/NVR,Mesotech
+11630,mesotech-c1300-p02,Escola Municipal 02,1300,Controle de acesso,Mesotech
+11631,mesotech-c1301-p01,Escola Municipal 01,1301,Controle de acesso,Mesotech
+11632,mesotech-c1301-p02,Escola Municipal 02,1301,Controle de acesso,Mesotech
+11633,mesotech-c1301-p03,Escola Municipal 03,1301,Câmera/NVR,Mesotech
+11634,zaori-c1302-p01,Sede,1302,Plataforma,Zaori Data
+11635,zaori-c1302-p02,Unidade 02,1302,Plataforma,Zaori Data
+11636,zaori-c1302-p03,Unidade 03,1302,Plataforma,Zaori Data
+11637,zaori-c1303-p01,Sede,1303,Plataforma,Zaori Data
+11638,zaori-c1303-p02,Unidade 02,1303,Plataforma,Zaori Data
+11639,zaori-c1303-p03,Unidade 03,1303,Plataforma,Zaori Data
+11640,evos-c1304-p01,Sede,1304,SD-WAN,EVOS
+11641,evos-c1304-p02,Unidade 02,1304,Link dedicado,EVOS
+11642,instituto-c1305-p01,Sede,1305,Plataforma,Instituto Affare
+11643,instituto-c1305-p02,Unidade 02,1305,Plataforma,Instituto Affare
+11644,mesotech-c1306-p01,Escola Municipal 01,1306,Câmera/NVR,Mesotech
+11645,mesotech-c1306-p02,Escola Municipal 02,1306,Câmera/NVR,Mesotech
+11646,mesotech-c1306-p03,Escola Municipal 03,1306,Câmera/NVR,Mesotech
+11647,mesotech-c1306-p04,Escola Municipal 04,1306,Câmera/NVR,Mesotech
+11648,mesotech-c1306-p05,Escola Municipal 05,1306,Câmera/NVR,Mesotech
+11649,mesotech-c1306-p06,Escola Municipal 06,1306,Controle de acesso,Mesotech
+11650,mesotech-c1306-p07,Escola Municipal 07,1306,Controle de acesso,Mesotech
+11651,mesotech-c1306-p08,Escola Municipal 08,1306,Controle de acesso,Mesotech
+11652,mesotech-c1306-p09,Unidade 09,1306,Câmera/NVR,Mesotech
+11653,mesotech-c1306-p10,Unidade 10,1306,Câmera/NVR,Mesotech
+11654,gotiva-c1307-p01,Sede,1307,Plataforma,Gotiva
+11655,gotiva-c1307-p02,Unidade 02,1307,Plataforma,Gotiva
+11656,mesotech-c1308-p01,Sede,1308,Controle de acesso,Mesotech
+11657,mesotech-c1308-p02,Unidade 02,1308,Câmera/NVR,Mesotech
+11658,mesotech-c1308-p03,Unidade 03,1308,Câmera/NVR,Mesotech
+11659,mesotech-c1308-p04,Unidade 04,1308,Câmera/NVR,Mesotech
+11660,instituto-c1309-p01,Sede,1309,Plataforma,Instituto Affare
+11661,instituto-c1309-p02,Unidade 02,1309,Plataforma,Instituto Affare
+11662,instituto-c1310-p01,Sede,1310,Plataforma,Instituto Affare
+11663,evos-c1311-p01,Sede,1311,SD-WAN,EVOS
+11664,evos-c1311-p02,Unidade 02,1311,SD-WAN,EVOS
+11665,mesotech-c1312-p01,Unidade 01,1312,Controle de acesso,Mesotech
+11666,mesotech-c1312-p02,Unidade 02,1312,Controle de acesso,Mesotech
+11667,mesotech-c1312-p03,Unidade 03,1312,Controle de acesso,Mesotech
+11668,mesotech-c1312-p04,Unidade 04,1312,Câmera/NVR,Mesotech
+11669,evos-c1313-p01,Sede,1313,Link dedicado,EVOS
+11670,evos-c1313-p02,Unidade 02,1313,Link dedicado,EVOS
+11671,mesotech-c1314-p01,Escola Municipal 01,1314,Controle de acesso,Mesotech
+11672,mesotech-c1314-p02,Escola Municipal 02,1314,Câmera/NVR,Mesotech
+11673,mesotech-c1314-p03,Escola Municipal 03,1314,Câmera/NVR,Mesotech
+11674,mesotech-c1314-p04,Escola Municipal 04,1314,Controle de acesso,Mesotech
+11675,mesotech-c1314-p05,Escola Municipal 05,1314,Câmera/NVR,Mesotech
+11676,mesotech-c1314-p06,Escola Municipal 06,1314,Câmera/NVR,Mesotech
+11677,mesotech-c1314-p07,Unidade 07,1314,Controle de acesso,Mesotech
+11678,mesotech-c1314-p08,Escola Municipal 08,1314,Câmera/NVR,Mesotech
+11679,mesotech-c1314-p09,Unidade 09,1314,Câmera/NVR,Mesotech
+11680,mesotech-c1314-p10,Escola Municipal 10,1314,Controle de acesso,Mesotech
+11681,mesotech-c1314-p11,Unidade 11,1314,Câmera/NVR,Mesotech
+11682,mesotech-c1314-p12,Escola Municipal 12,1314,Câmera/NVR,Mesotech
+11683,mesotech-c1314-p13,Unidade 13,1314,Controle de acesso,Mesotech
+11684,mesotech-c1314-p14,Unidade 14,1314,Câmera/NVR,Mesotech
+11685,mesotech-c1314-p15,Unidade 15,1314,Câmera/NVR,Mesotech
+11686,mesotech-c1314-p16,Escola Municipal 16,1314,Câmera/NVR,Mesotech
+11687,instituto-c1315-p01,Sede,1315,Plataforma,Instituto Affare
+11688,instituto-c1315-p02,Unidade 02,1315,Plataforma,Instituto Affare
+11689,mesotech-c1316-p01,Escola Municipal 01,1316,Câmera/NVR,Mesotech
+11690,mesotech-c1316-p02,Escola Municipal 02,1316,Controle de acesso,Mesotech
+11691,mesotech-c1317-p01,Sede,1317,Controle de acesso,Mesotech
+11692,mesotech-c1317-p02,Unidade 02,1317,Câmera/NVR,Mesotech
+11693,mesotech-c1317-p03,Unidade 03,1317,Controle de acesso,Mesotech
+11694,mesotech-c1317-p04,Unidade 04,1317,Câmera/NVR,Mesotech
+11695,mesotech-c1317-p05,Unidade 05,1317,Controle de acesso,Mesotech
+11696,mesotech-c1317-p06,Unidade 06,1317,Controle de acesso,Mesotech
+11697,mesotech-c1317-p07,Unidade 07,1317,Controle de acesso,Mesotech
+11698,mesotech-c1317-p08,Unidade 08,1317,Câmera/NVR,Mesotech
+11699,mesotech-c1317-p09,Unidade 09,1317,Controle de acesso,Mesotech
+11700,mesotech-c1317-p10,Unidade 10,1317,Controle de acesso,Mesotech
+11701,mesotech-c1317-p11,Unidade 11,1317,Controle de acesso,Mesotech
+11702,mesotech-c1317-p12,Unidade 12,1317,Câmera/NVR,Mesotech
+11703,mesotech-c1317-p13,Unidade 13,1317,Câmera/NVR,Mesotech
+11704,mesotech-c1317-p14,Unidade 14,1317,Controle de acesso,Mesotech
+11705,mesotech-c1317-p15,Unidade 15,1317,Câmera/NVR,Mesotech
+11706,mesotech-c1317-p16,Unidade 16,1317,Câmera/NVR,Mesotech
+11707,mesotech-c1317-p17,Unidade 17,1317,Câmera/NVR,Mesotech
+11708,mesotech-c1317-p18,Unidade 18,1317,Câmera/NVR,Mesotech
+11709,mesotech-c1317-p19,Unidade 19,1317,Câmera/NVR,Mesotech
+11710,mesotech-c1318-p01,Escola Municipal 01,1318,Controle de acesso,Mesotech
+11711,mesotech-c1318-p02,Unidade 02,1318,Controle de acesso,Mesotech
+11712,mesotech-c1318-p03,Escola Municipal 03,1318,Câmera/NVR,Mesotech
+11713,evos-c1319-p01,Sede,1319,Link dedicado,EVOS
+11714,evos-c1319-p02,Unidade 02,1319,SD-WAN,EVOS
+11715,evos-c1319-p03,Unidade 03,1319,SD-WAN,EVOS
+11716,evos-c1319-p04,Unidade 04,1319,SD-WAN,EVOS
+11717,evos-c1319-p05,Unidade 05,1319,Link dedicado,EVOS
+11718,evos-c1319-p06,Unidade 06,1319,Link dedicado,EVOS
+11719,evos-c1319-p07,Unidade 07,1319,SD-WAN,EVOS
+11720,mesotech-c1320-p01,Unidade 01,1320,Câmera/NVR,Mesotech
+11721,mesotech-c1320-p02,Unidade 02,1320,Controle de acesso,Mesotech
+11722,mesotech-c1321-p01,Sede,1321,Câmera/NVR,Mesotech
+11723,mesotech-c1321-p02,Unidade 02,1321,Controle de acesso,Mesotech
+11724,mesotech-c1321-p03,Unidade 03,1321,Câmera/NVR,Mesotech
+11725,mesotech-c1321-p04,Unidade 04,1321,Câmera/NVR,Mesotech
+11726,evos-c1322-p01,Sede,1322,Link dedicado,EVOS
+11727,evos-c1322-p02,Unidade 02,1322,SD-WAN,EVOS
+11728,evos-c1322-p03,Unidade 03,1322,Link dedicado,EVOS
+11729,evos-c1322-p04,Unidade 04,1322,SD-WAN,EVOS
+11730,mesotech-c1323-p01,Sede,1323,Câmera/NVR,Mesotech
+11731,mesotech-c1323-p02,Unidade 02,1323,Controle de acesso,Mesotech
+11732,mesotech-c1323-p03,Unidade 03,1323,Câmera/NVR,Mesotech
+11733,mesotech-c1323-p04,Unidade 04,1323,Controle de acesso,Mesotech
+11734,mesotech-c1323-p05,Unidade 05,1323,Câmera/NVR,Mesotech
+11735,mesotech-c1323-p06,Unidade 06,1323,Câmera/NVR,Mesotech
+11736,mesotech-c1323-p07,Unidade 07,1323,Controle de acesso,Mesotech
+11737,mesotech-c1324-p01,Unidade 01,1324,Câmera/NVR,Mesotech
+11738,mesotech-c1324-p02,Escola Municipal 02,1324,Controle de acesso,Mesotech
+11739,mesotech-c1324-p03,Unidade 03,1324,Controle de acesso,Mesotech
+11740,mesotech-c1325-p01,Sede,1325,Controle de acesso,Mesotech
+11741,mesotech-c1325-p02,Unidade 02,1325,Controle de acesso,Mesotech
+11742,zaori-c1326-p01,Sede,1326,Plataforma,Zaori Data
+11743,zaori-c1326-p02,Unidade 02,1326,Plataforma,Zaori Data
+11744,evos-c1327-p01,Sede,1327,SD-WAN,EVOS
+11745,evos-c1327-p02,Unidade 02,1327,Link dedicado,EVOS
+11746,evos-c1327-p03,Unidade 03,1327,Link dedicado,EVOS
+11747,evos-c1327-p04,Unidade 04,1327,Link dedicado,EVOS
+11748,evos-c1327-p05,Unidade 05,1327,Link dedicado,EVOS
+11749,evos-c1327-p06,Unidade 06,1327,Link dedicado,EVOS
+11750,zaori-c1328-p01,Sede,1328,Plataforma,Zaori Data
+11751,zaori-c1328-p02,Unidade 02,1328,Plataforma,Zaori Data
+11752,zaori-c1328-p03,Unidade 03,1328,Plataforma,Zaori Data
+11753,mesotech-c1329-p01,Sede,1329,Controle de acesso,Mesotech
+11754,mesotech-c1329-p02,Unidade 02,1329,Controle de acesso,Mesotech
+11755,mesotech-c1329-p03,Unidade 03,1329,Controle de acesso,Mesotech
+11756,mesotech-c1329-p04,Unidade 04,1329,Controle de acesso,Mesotech
+11757,mesotech-c1330-p01,Escola Municipal 01,1330,Câmera/NVR,Mesotech
+11758,mesotech-c1330-p02,Unidade 02,1330,Câmera/NVR,Mesotech
+11759,mesotech-c1330-p03,Unidade 03,1330,Controle de acesso,Mesotech
+11760,mesotech-c1330-p04,Escola Municipal 04,1330,Câmera/NVR,Mesotech
+11761,mesotech-c1330-p05,Escola Municipal 05,1330,Controle de acesso,Mesotech
+11762,mesotech-c1330-p06,Unidade 06,1330,Controle de acesso,Mesotech
+11763,evos-c1331-p01,Sede,1331,Link dedicado,EVOS
+11764,evos-c1331-p02,Unidade 02,1331,SD-WAN,EVOS
+11765,evos-c1331-p03,Unidade 03,1331,SD-WAN,EVOS
+11766,evos-c1331-p04,Unidade 04,1331,Link dedicado,EVOS
+11767,evos-c1331-p05,Unidade 05,1331,SD-WAN,EVOS
+11768,evos-c1331-p06,Unidade 06,1331,Link dedicado,EVOS
+11769,evos-c1331-p07,Unidade 07,1331,SD-WAN,EVOS
+11770,evos-c1331-p08,Unidade 08,1331,SD-WAN,EVOS
+11771,evos-c1331-p09,Unidade 09,1331,SD-WAN,EVOS
+11772,evos-c1331-p10,Unidade 10,1331,SD-WAN,EVOS
+11773,evos-c1331-p11,Unidade 11,1331,SD-WAN,EVOS
+11774,evos-c1331-p12,Unidade 12,1331,Link dedicado,EVOS
+11775,evos-c1332-p01,Sede,1332,Link dedicado,EVOS
+11776,evos-c1332-p02,Unidade 02,1332,SD-WAN,EVOS
+11777,evos-c1332-p03,Unidade 03,1332,SD-WAN,EVOS
+11778,evos-c1333-p01,Sede,1333,Link dedicado,EVOS
+11779,evos-c1333-p02,Unidade 02,1333,Link dedicado,EVOS
+11780,evos-c1333-p03,Unidade 03,1333,Link dedicado,EVOS
+11781,evos-c1333-p04,Unidade 04,1333,Link dedicado,EVOS
+11782,evos-c1333-p05,Unidade 05,1333,SD-WAN,EVOS
+11783,evos-c1333-p06,Unidade 06,1333,SD-WAN,EVOS
+11784,evos-c1333-p07,Unidade 07,1333,SD-WAN,EVOS
+11785,evos-c1333-p08,Unidade 08,1333,SD-WAN,EVOS
+11786,evos-c1334-p01,Sede,1334,SD-WAN,EVOS
+11787,evos-c1334-p02,Unidade 02,1334,Link dedicado,EVOS
+11788,evos-c1334-p03,Unidade 03,1334,SD-WAN,EVOS
+11789,evos-c1334-p04,Unidade 04,1334,Link dedicado,EVOS
+11790,evos-c1335-p01,Sede,1335,Link dedicado,EVOS
+11791,evos-c1335-p02,Unidade 02,1335,SD-WAN,EVOS
+11792,evos-c1336-p01,Sede,1336,Link dedicado,EVOS
+11793,evos-c1336-p02,Unidade 02,1336,SD-WAN,EVOS
+11794,evos-c1336-p03,Unidade 03,1336,Link dedicado,EVOS
+11795,evos-c1336-p04,Unidade 04,1336,Link dedicado,EVOS
+11796,mesotech-c1337-p01,Escola Municipal 01,1337,Controle de acesso,Mesotech
+11797,mesotech-c1337-p02,Unidade 02,1337,Câmera/NVR,Mesotech
+11798,mesotech-c1337-p03,Escola Municipal 03,1337,Controle de acesso,Mesotech
+11799,mesotech-c1337-p04,Unidade 04,1337,Câmera/NVR,Mesotech
+11800,mesotech-c1337-p05,Escola Municipal 05,1337,Câmera/NVR,Mesotech
+11801,zaori-c1338-p01,Sede,1338,Plataforma,Zaori Data
+11802,zaori-c1338-p02,Unidade 02,1338,Plataforma,Zaori Data
+11803,zaori-c1338-p03,Unidade 03,1338,Plataforma,Zaori Data
+11804,mesotech-c1339-p01,Escola Municipal 01,1339,Controle de acesso,Mesotech
+11805,mesotech-c1339-p02,Unidade 02,1339,Controle de acesso,Mesotech
+11806,mesotech-c1339-p03,Unidade 03,1339,Controle de acesso,Mesotech
+11807,mesotech-c1339-p04,Unidade 04,1339,Câmera/NVR,Mesotech
+11808,mesotech-c1339-p05,Escola Municipal 05,1339,Controle de acesso,Mesotech
+11809,evos-c1340-p01,Sede,1340,Link dedicado,EVOS
+11810,evos-c1340-p02,Unidade 02,1340,SD-WAN,EVOS
+11811,evos-c1340-p03,Unidade 03,1340,Link dedicado,EVOS
+11812,evos-c1341-p01,Sede,1341,Link dedicado,EVOS
+11813,evos-c1341-p02,Unidade 02,1341,SD-WAN,EVOS
+11814,evos-c1341-p03,Unidade 03,1341,Link dedicado,EVOS
+11815,evos-c1341-p04,Unidade 04,1341,Link dedicado,EVOS
+11816,evos-c1341-p05,Unidade 05,1341,SD-WAN,EVOS
+11817,zaori-c1342-p01,Sede,1342,Plataforma,Zaori Data
+11818,zaori-c1342-p02,Unidade 02,1342,Plataforma,Zaori Data
+11819,zaori-c1342-p03,Unidade 03,1342,Plataforma,Zaori Data
+11820,evos-c1343-p01,Sede,1343,Link dedicado,EVOS
+11821,evos-c1343-p02,Unidade 02,1343,SD-WAN,EVOS
+11822,evos-c1343-p03,Unidade 03,1343,SD-WAN,EVOS
+11823,evos-c1344-p01,Sede,1344,SD-WAN,EVOS
+11824,evos-c1344-p02,Unidade 02,1344,Link dedicado,EVOS
+11825,evos-c1344-p03,Unidade 03,1344,SD-WAN,EVOS
+11826,evos-c1344-p04,Unidade 04,1344,Link dedicado,EVOS
+11827,evos-c1344-p05,Unidade 05,1344,SD-WAN,EVOS
+11828,evos-c1344-p06,Unidade 06,1344,SD-WAN,EVOS
+11829,evos-c1344-p07,Unidade 07,1344,Link dedicado,EVOS
+11830,evos-c1344-p08,Unidade 08,1344,Link dedicado,EVOS
+11831,evos-c1344-p09,Unidade 09,1344,SD-WAN,EVOS
+11832,evos-c1344-p10,Unidade 10,1344,Link dedicado,EVOS
+11833,evos-c1345-p01,Sede,1345,SD-WAN,EVOS
+11834,evos-c1345-p02,Unidade 02,1345,SD-WAN,EVOS
+11835,evos-c1345-p03,Unidade 03,1345,Link dedicado,EVOS
+11836,evos-c1346-p01,Sede,1346,SD-WAN,EVOS
+11837,evos-c1347-p01,Sede,1347,Link dedicado,EVOS
+11838,evos-c1347-p02,Unidade 02,1347,Link dedicado,EVOS
+11839,evos-c1347-p03,Unidade 03,1347,SD-WAN,EVOS
+11840,evos-c1347-p04,Unidade 04,1347,SD-WAN,EVOS
+11841,evos-c1348-p01,Sede,1348,Link dedicado,EVOS
+11842,evos-c1348-p02,Unidade 02,1348,SD-WAN,EVOS
+11843,gotiva-c1349-p01,Sede,1349,Plataforma,Gotiva
+11844,gotiva-c1349-p02,Unidade 02,1349,Plataforma,Gotiva
+11845,zaori-c1350-p01,Sede,1350,Plataforma,Zaori Data
+11846,evos-c1351-p01,Sede,1351,Link dedicado,EVOS
+11847,evos-c1351-p02,Unidade 02,1351,SD-WAN,EVOS
+11848,evos-c1352-p01,Sede,1352,Link dedicado,EVOS
+11849,evos-c1352-p02,Unidade 02,1352,SD-WAN,EVOS
+11850,evos-c1352-p03,Unidade 03,1352,SD-WAN,EVOS
+11851,evos-c1352-p04,Unidade 04,1352,SD-WAN,EVOS
+11852,instituto-c1353-p01,Sede,1353,Plataforma,Instituto Affare
+11853,instituto-c1353-p02,Unidade 02,1353,Plataforma,Instituto Affare
+11854,evos-c1354-p01,Sede,1354,SD-WAN,EVOS
+11855,evos-c1354-p02,Unidade 02,1354,Link dedicado,EVOS
+11856,evos-c1354-p03,Unidade 03,1354,Link dedicado,EVOS
+11857,evos-c1354-p04,Unidade 04,1354,Link dedicado,EVOS
+11858,evos-c1354-p05,Unidade 05,1354,SD-WAN,EVOS
+11859,evos-c1354-p06,Unidade 06,1354,SD-WAN,EVOS
+11860,evos-c1355-p01,Sede,1355,SD-WAN,EVOS
+11861,evos-c1356-p01,Sede,1356,Link dedicado,EVOS
+11862,evos-c1356-p02,Unidade 02,1356,Link dedicado,EVOS
+11863,evos-c1356-p03,Unidade 03,1356,Link dedicado,EVOS
+11864,evos-c1356-p04,Unidade 04,1356,Link dedicado,EVOS
+11865,evos-c1356-p05,Unidade 05,1356,SD-WAN,EVOS
+11866,evos-c1356-p06,Unidade 06,1356,Link dedicado,EVOS
+11867,evos-c1356-p07,Unidade 07,1356,Link dedicado,EVOS
+11868,evos-c1356-p08,Unidade 08,1356,Link dedicado,EVOS
+11869,evos-c1356-p09,Unidade 09,1356,SD-WAN,EVOS
+11870,mesotech-c1357-p01,Escola Municipal 01,1357,Câmera/NVR,Mesotech
+11871,mesotech-c1357-p02,Unidade 02,1357,Câmera/NVR,Mesotech
+11872,mesotech-c1357-p03,Escola Municipal 03,1357,Controle de acesso,Mesotech
+11873,mesotech-c1357-p04,Unidade 04,1357,Controle de acesso,Mesotech
+11874,mesotech-c1357-p05,Escola Municipal 05,1357,Câmera/NVR,Mesotech
+11875,mesotech-c1357-p06,Unidade 06,1357,Controle de acesso,Mesotech
+11876,evos-c1358-p01,Sede,1358,SD-WAN,EVOS
+11877,evos-c1358-p02,Unidade 02,1358,SD-WAN,EVOS
+11878,evos-c1358-p03,Unidade 03,1358,SD-WAN,EVOS
+11879,zaori-c1359-p01,Sede,1359,Plataforma,Zaori Data
+11880,zaori-c1359-p02,Unidade 02,1359,Plataforma,Zaori Data
+11881,zaori-c1359-p03,Unidade 03,1359,Plataforma,Zaori Data
+11882,zaori-c1360-p01,Sede,1360,Plataforma,Zaori Data
+11883,zaori-c1360-p02,Unidade 02,1360,Plataforma,Zaori Data
+11884,zaori-c1360-p03,Unidade 03,1360,Plataforma,Zaori Data
+11885,instituto-c1361-p01,Sede,1361,Plataforma,Instituto Affare
+11886,instituto-c1361-p02,Unidade 02,1361,Plataforma,Instituto Affare
+11887,evos-c1362-p01,Sede,1362,Link dedicado,EVOS
+11888,evos-c1362-p02,Unidade 02,1362,Link dedicado,EVOS
+11889,evos-c1362-p03,Unidade 03,1362,Link dedicado,EVOS
+11890,zaori-c1363-p01,Sede,1363,Plataforma,Zaori Data
+11891,zaori-c1363-p02,Unidade 02,1363,Plataforma,Zaori Data
+11892,zaori-c1363-p03,Unidade 03,1363,Plataforma,Zaori Data
+11893,evos-c1364-p01,Sede,1364,Link dedicado,EVOS
+11894,evos-c1365-p01,Sede,1365,Link dedicado,EVOS
+11895,evos-c1365-p02,Unidade 02,1365,SD-WAN,EVOS
+11896,evos-c1365-p03,Unidade 03,1365,SD-WAN,EVOS
+11897,mesotech-c1366-p01,Sede,1366,Controle de acesso,Mesotech
+11898,mesotech-c1366-p02,Unidade 02,1366,Controle de acesso,Mesotech
+11899,mesotech-c1366-p03,Unidade 03,1366,Câmera/NVR,Mesotech
+11900,mesotech-c1366-p04,Unidade 04,1366,Controle de acesso,Mesotech
+11901,mesotech-c1366-p05,Unidade 05,1366,Controle de acesso,Mesotech
+11902,mesotech-c1366-p06,Unidade 06,1366,Câmera/NVR,Mesotech
+11903,mesotech-c1366-p07,Unidade 07,1366,Controle de acesso,Mesotech
+11904,mesotech-c1366-p08,Unidade 08,1366,Câmera/NVR,Mesotech
+11905,evos-c1367-p01,Sede,1367,SD-WAN,EVOS
+11906,evos-c1367-p02,Unidade 02,1367,Link dedicado,EVOS
+11907,evos-c1367-p03,Unidade 03,1367,SD-WAN,EVOS
+11908,mesotech-c1368-p01,Sede,1368,Controle de acesso,Mesotech
+11909,mesotech-c1368-p02,Unidade 02,1368,Câmera/NVR,Mesotech
+11910,mesotech-c1368-p03,Unidade 03,1368,Controle de acesso,Mesotech
+11911,mesotech-c1368-p04,Unidade 04,1368,Câmera/NVR,Mesotech
+11912,evos-c1369-p01,Sede,1369,Link dedicado,EVOS
+11913,evos-c1370-p01,Sede,1370,Link dedicado,EVOS
+11914,evos-c1370-p02,Unidade 02,1370,SD-WAN,EVOS
+11915,evos-c1371-p01,Sede,1371,SD-WAN,EVOS
+11916,evos-c1371-p02,Unidade 02,1371,Link dedicado,EVOS
+11917,evos-c1371-p03,Unidade 03,1371,Link dedicado,EVOS
+11918,evos-c1371-p04,Unidade 04,1371,Link dedicado,EVOS
+11919,mesotech-c1372-p01,Sede,1372,Controle de acesso,Mesotech
+11920,mesotech-c1372-p02,Unidade 02,1372,Câmera/NVR,Mesotech
+11921,mesotech-c1372-p03,Unidade 03,1372,Câmera/NVR,Mesotech
+11922,evos-c1373-p01,Sede,1373,Link dedicado,EVOS
+11923,evos-c1373-p02,Unidade 02,1373,SD-WAN,EVOS
+11924,evos-c1374-p01,Sede,1374,SD-WAN,EVOS
+11925,zaori-c1375-p01,Sede,1375,Plataforma,Zaori Data
+11926,evos-c1376-p01,Sede,1376,SD-WAN,EVOS
+11927,evos-c1376-p02,Unidade 02,1376,SD-WAN,EVOS
+11928,evos-c1376-p03,Unidade 03,1376,Link dedicado,EVOS
+11929,evos-c1377-p01,Sede,1377,SD-WAN,EVOS
+11930,evos-c1377-p02,Unidade 02,1377,Link dedicado,EVOS
+11931,evos-c1377-p03,Unidade 03,1377,SD-WAN,EVOS
+11932,evos-c1377-p04,Unidade 04,1377,Link dedicado,EVOS
+11933,evos-c1377-p05,Unidade 05,1377,Link dedicado,EVOS
+11934,evos-c1378-p01,Sede,1378,Link dedicado,EVOS
+11935,evos-c1378-p02,Unidade 02,1378,Link dedicado,EVOS
+11936,evos-c1378-p03,Unidade 03,1378,Link dedicado,EVOS
+11937,evos-c1378-p04,Unidade 04,1378,Link dedicado,EVOS
+11938,zaori-c1379-p01,Sede,1379,Plataforma,Zaori Data
+11939,zaori-c1379-p02,Unidade 02,1379,Plataforma,Zaori Data
+11940,zaori-c1379-p03,Unidade 03,1379,Plataforma,Zaori Data
+11941,evos-c1380-p01,Sede,1380,SD-WAN,EVOS
+11942,evos-c1380-p02,Unidade 02,1380,Link dedicado,EVOS
+11943,evos-c1380-p03,Unidade 03,1380,SD-WAN,EVOS
+11944,evos-c1380-p04,Unidade 04,1380,SD-WAN,EVOS
+11945,evos-c1381-p01,Sede,1381,SD-WAN,EVOS
+11946,evos-c1381-p02,Unidade 02,1381,Link dedicado,EVOS
+11947,mesotech-c1382-p01,Unidade 01,1382,Câmera/NVR,Mesotech
+11948,mesotech-c1382-p02,Escola Municipal 02,1382,Controle de acesso,Mesotech
+11949,mesotech-c1382-p03,Escola Municipal 03,1382,Câmera/NVR,Mesotech
+11950,mesotech-c1382-p04,Escola Municipal 04,1382,Câmera/NVR,Mesotech
+11951,mesotech-c1382-p05,Escola Municipal 05,1382,Câmera/NVR,Mesotech
+11952,mesotech-c1382-p06,Unidade 06,1382,Câmera/NVR,Mesotech
+11953,evos-c1383-p01,Sede,1383,Link dedicado,EVOS
+11954,evos-c1383-p02,Unidade 02,1383,Link dedicado,EVOS
+11955,evos-c1383-p03,Unidade 03,1383,Link dedicado,EVOS
+11956,evos-c1383-p04,Unidade 04,1383,Link dedicado,EVOS
+11957,mesotech-c1384-p01,Unidade 01,1384,Câmera/NVR,Mesotech
+11958,mesotech-c1384-p02,Escola Municipal 02,1384,Câmera/NVR,Mesotech
+11959,mesotech-c1384-p03,Escola Municipal 03,1384,Câmera/NVR,Mesotech
+11960,mesotech-c1384-p04,Escola Municipal 04,1384,Controle de acesso,Mesotech
+11961,mesotech-c1385-p01,Sede,1385,Controle de acesso,Mesotech
+11962,mesotech-c1385-p02,Unidade 02,1385,Controle de acesso,Mesotech
+11963,mesotech-c1385-p03,Unidade 03,1385,Controle de acesso,Mesotech
+11964,mesotech-c1385-p04,Unidade 04,1385,Controle de acesso,Mesotech
+11965,mesotech-c1385-p05,Unidade 05,1385,Controle de acesso,Mesotech
+11966,mesotech-c1385-p06,Unidade 06,1385,Câmera/NVR,Mesotech
+11967,mesotech-c1385-p07,Unidade 07,1385,Câmera/NVR,Mesotech
+11968,instituto-c1386-p01,Sede,1386,Plataforma,Instituto Affare
+11969,instituto-c1386-p02,Unidade 02,1386,Plataforma,Instituto Affare
+11970,evos-c1387-p01,Sede,1387,SD-WAN,EVOS
+11971,evos-c1387-p02,Unidade 02,1387,SD-WAN,EVOS
+11972,evos-c1387-p03,Unidade 03,1387,Link dedicado,EVOS
+11973,gotiva-c1388-p01,Sede,1388,Plataforma,Gotiva
+11974,gotiva-c1388-p02,Unidade 02,1388,Plataforma,Gotiva
+11975,evos-c1389-p01,Sede,1389,SD-WAN,EVOS
+11976,evos-c1389-p02,Unidade 02,1389,Link dedicado,EVOS
+11977,evos-c1389-p03,Unidade 03,1389,Link dedicado,EVOS
+11978,evos-c1389-p04,Unidade 04,1389,SD-WAN,EVOS
+11979,evos-c1389-p05,Unidade 05,1389,SD-WAN,EVOS
+11980,evos-c1389-p06,Unidade 06,1389,Link dedicado,EVOS
+11981,evos-c1389-p07,Unidade 07,1389,Link dedicado,EVOS
+11982,evos-c1389-p08,Unidade 08,1389,SD-WAN,EVOS
+11983,evos-c1389-p09,Unidade 09,1389,Link dedicado,EVOS
+11984,evos-c1389-p10,Unidade 10,1389,SD-WAN,EVOS
+11985,evos-c1389-p11,Unidade 11,1389,Link dedicado,EVOS
+11986,evos-c1389-p12,Unidade 12,1389,SD-WAN,EVOS
+11987,evos-c1389-p13,Unidade 13,1389,SD-WAN,EVOS
+11988,evos-c1389-p14,Unidade 14,1389,Link dedicado,EVOS
+11989,evos-c1389-p15,Unidade 15,1389,SD-WAN,EVOS
+11990,evos-c1389-p16,Unidade 16,1389,SD-WAN,EVOS
+11991,evos-c1390-p01,Sede,1390,Link dedicado,EVOS
+11992,evos-c1390-p02,Unidade 02,1390,Link dedicado,EVOS
+11993,evos-c1390-p03,Unidade 03,1390,Link dedicado,EVOS
+11994,evos-c1390-p04,Unidade 04,1390,SD-WAN,EVOS
+11995,evos-c1390-p05,Unidade 05,1390,Link dedicado,EVOS
+11996,evos-c1390-p06,Unidade 06,1390,SD-WAN,EVOS
+11997,evos-c1390-p07,Unidade 07,1390,SD-WAN,EVOS
+11998,evos-c1391-p01,Sede,1391,Link dedicado,EVOS
+11999,evos-c1391-p02,Unidade 02,1391,Link dedicado,EVOS
+12000,evos-c1391-p03,Unidade 03,1391,Link dedicado,EVOS
+12001,zaori-c1392-p01,Sede,1392,Plataforma,Zaori Data
+12002,zaori-c1392-p02,Unidade 02,1392,Plataforma,Zaori Data
+12003,zaori-c1392-p03,Unidade 03,1392,Plataforma,Zaori Data
+12004,mesotech-c1393-p01,Escola Municipal 01,1393,Câmera/NVR,Mesotech
+12005,mesotech-c1393-p02,Unidade 02,1393,Controle de acesso,Mesotech
+12006,mesotech-c1393-p03,Unidade 03,1393,Controle de acesso,Mesotech
+12007,mesotech-c1393-p04,Unidade 04,1393,Câmera/NVR,Mesotech
+12008,mesotech-c1393-p05,Escola Municipal 05,1393,Controle de acesso,Mesotech
+12009,gotiva-c1394-p01,Sede,1394,Plataforma,Gotiva
+12010,evos-c1395-p01,Sede,1395,Link dedicado,EVOS
+12011,evos-c1395-p02,Unidade 02,1395,SD-WAN,EVOS
+12012,mesotech-c1396-p01,Unidade 01,1396,Câmera/NVR,Mesotech
+12013,mesotech-c1396-p02,Escola Municipal 02,1396,Controle de acesso,Mesotech
+12014,mesotech-c1396-p03,Unidade 03,1396,Câmera/NVR,Mesotech
+12015,instituto-c1397-p01,Sede,1397,Plataforma,Instituto Affare
+12016,instituto-c1397-p02,Unidade 02,1397,Plataforma,Instituto Affare
+12017,evos-c1398-p01,Sede,1398,SD-WAN,EVOS
+12018,evos-c1398-p02,Unidade 02,1398,SD-WAN,EVOS
+12019,evos-c1398-p03,Unidade 03,1398,SD-WAN,EVOS
+12020,zaori-c1399-p01,Sede,1399,Plataforma,Zaori Data
+12021,zaori-c1399-p02,Unidade 02,1399,Plataforma,Zaori Data
+12022,zaori-c1399-p03,Unidade 03,1399,Plataforma,Zaori Data
+12023,evos-c1400-p01,Sede,1400,SD-WAN,EVOS
+12024,evos-c1400-p02,Unidade 02,1400,SD-WAN,EVOS
+12025,evos-c1400-p03,Unidade 03,1400,Link dedicado,EVOS
+12026,evos-c1401-p01,Sede,1401,Link dedicado,EVOS
+12027,gotiva-c1402-p01,Sede,1402,Plataforma,Gotiva
+12028,gotiva-c1402-p02,Unidade 02,1402,Plataforma,Gotiva
+12029,instituto-c1403-p01,Sede,1403,Plataforma,Instituto Affare
+12030,instituto-c1403-p02,Unidade 02,1403,Plataforma,Instituto Affare
+12031,evos-c1404-p01,Sede,1404,SD-WAN,EVOS
+12032,evos-c1404-p02,Unidade 02,1404,SD-WAN,EVOS
+12033,evos-c1404-p03,Unidade 03,1404,SD-WAN,EVOS
+12034,gotiva-c1405-p01,Sede,1405,Plataforma,Gotiva
+12035,gotiva-c1405-p02,Unidade 02,1405,Plataforma,Gotiva
+12036,evos-c1406-p01,Sede,1406,SD-WAN,EVOS
+12037,evos-c1406-p02,Unidade 02,1406,SD-WAN,EVOS
+12038,evos-c1406-p03,Unidade 03,1406,SD-WAN,EVOS
+12039,mesotech-c1407-p01,Sede,1407,Câmera/NVR,Mesotech
+12040,mesotech-c1407-p02,Unidade 02,1407,Câmera/NVR,Mesotech
+12041,mesotech-c1407-p03,Unidade 03,1407,Controle de acesso,Mesotech
+12042,mesotech-c1407-p04,Unidade 04,1407,Controle de acesso,Mesotech
+12043,mesotech-c1407-p05,Unidade 05,1407,Câmera/NVR,Mesotech
+12044,mesotech-c1407-p06,Unidade 06,1407,Controle de acesso,Mesotech
+12045,mesotech-c1407-p07,Unidade 07,1407,Câmera/NVR,Mesotech
+12046,mesotech-c1407-p08,Unidade 08,1407,Câmera/NVR,Mesotech
+12047,evos-c1408-p01,Sede,1408,Link dedicado,EVOS
+12048,evos-c1408-p02,Unidade 02,1408,SD-WAN,EVOS
+12049,evos-c1408-p03,Unidade 03,1408,Link dedicado,EVOS
+12050,evos-c1408-p04,Unidade 04,1408,SD-WAN,EVOS
+12051,evos-c1408-p05,Unidade 05,1408,Link dedicado,EVOS
+12052,instituto-c1409-p01,Sede,1409,Plataforma,Instituto Affare
+12053,instituto-c1409-p02,Unidade 02,1409,Plataforma,Instituto Affare
+12054,evos-c1410-p01,Sede,1410,Link dedicado,EVOS
+12055,evos-c1411-p01,Sede,1411,Link dedicado,EVOS
+12056,evos-c1411-p02,Unidade 02,1411,SD-WAN,EVOS
+12057,evos-c1411-p03,Unidade 03,1411,SD-WAN,EVOS
+12058,evos-c1411-p04,Unidade 04,1411,SD-WAN,EVOS
+12059,evos-c1412-p01,Sede,1412,SD-WAN,EVOS
+12060,evos-c1412-p02,Unidade 02,1412,SD-WAN,EVOS
+12061,evos-c1412-p03,Unidade 03,1412,Link dedicado,EVOS
+12062,evos-c1413-p01,Sede,1413,SD-WAN,EVOS
+12063,evos-c1413-p02,Unidade 02,1413,SD-WAN,EVOS
+12064,evos-c1413-p03,Unidade 03,1413,Link dedicado,EVOS
+12065,evos-c1414-p01,Sede,1414,Link dedicado,EVOS
+12066,evos-c1414-p02,Unidade 02,1414,Link dedicado,EVOS
+12067,evos-c1414-p03,Unidade 03,1414,Link dedicado,EVOS
+12068,evos-c1414-p04,Unidade 04,1414,Link dedicado,EVOS
+12069,mesotech-c1415-p01,Unidade 01,1415,Câmera/NVR,Mesotech
+12070,mesotech-c1415-p02,Escola Municipal 02,1415,Câmera/NVR,Mesotech
+12071,mesotech-c1415-p03,Unidade 03,1415,Câmera/NVR,Mesotech
+12072,mesotech-c1415-p04,Unidade 04,1415,Controle de acesso,Mesotech
+12073,mesotech-c1415-p05,Escola Municipal 05,1415,Controle de acesso,Mesotech
+12074,mesotech-c1415-p06,Escola Municipal 06,1415,Controle de acesso,Mesotech
+12075,mesotech-c1415-p07,Escola Municipal 07,1415,Câmera/NVR,Mesotech
+12076,mesotech-c1415-p08,Escola Municipal 08,1415,Câmera/NVR,Mesotech
+12077,mesotech-c1415-p09,Escola Municipal 09,1415,Controle de acesso,Mesotech
+12078,mesotech-c1415-p10,Unidade 10,1415,Controle de acesso,Mesotech
+12079,evos-c1416-p01,Sede,1416,SD-WAN,EVOS
+12080,evos-c1416-p02,Unidade 02,1416,Link dedicado,EVOS
+12081,evos-c1416-p03,Unidade 03,1416,SD-WAN,EVOS
+12082,evos-c1416-p04,Unidade 04,1416,Link dedicado,EVOS
+12083,evos-c1416-p05,Unidade 05,1416,SD-WAN,EVOS
+12084,evos-c1416-p06,Unidade 06,1416,SD-WAN,EVOS
+12085,evos-c1416-p07,Unidade 07,1416,Link dedicado,EVOS
+12086,zaori-c1417-p01,Sede,1417,Plataforma,Zaori Data
+12087,zaori-c1417-p02,Unidade 02,1417,Plataforma,Zaori Data
+12088,zaori-c1417-p03,Unidade 03,1417,Plataforma,Zaori Data
+12089,mesotech-c1418-p01,Sede,1418,Câmera/NVR,Mesotech
+12090,mesotech-c1418-p02,Unidade 02,1418,Câmera/NVR,Mesotech
+12091,mesotech-c1418-p03,Unidade 03,1418,Câmera/NVR,Mesotech
+12092,mesotech-c1418-p04,Unidade 04,1418,Câmera/NVR,Mesotech
+12093,mesotech-c1418-p05,Unidade 05,1418,Câmera/NVR,Mesotech
+12094,mesotech-c1418-p06,Unidade 06,1418,Câmera/NVR,Mesotech
+12095,mesotech-c1418-p07,Unidade 07,1418,Controle de acesso,Mesotech
+12096,mesotech-c1418-p08,Unidade 08,1418,Controle de acesso,Mesotech
+12097,mesotech-c1418-p09,Unidade 09,1418,Câmera/NVR,Mesotech
+12098,mesotech-c1418-p10,Unidade 10,1418,Controle de acesso,Mesotech
+12099,mesotech-c1418-p11,Unidade 11,1418,Controle de acesso,Mesotech
+12100,mesotech-c1418-p12,Unidade 12,1418,Controle de acesso,Mesotech
+12101,mesotech-c1418-p13,Unidade 13,1418,Controle de acesso,Mesotech
+12102,mesotech-c1418-p14,Unidade 14,1418,Câmera/NVR,Mesotech
+12103,mesotech-c1418-p15,Unidade 15,1418,Câmera/NVR,Mesotech
+12104,mesotech-c1418-p16,Unidade 16,1418,Controle de acesso,Mesotech
+12105,mesotech-c1418-p17,Unidade 17,1418,Controle de acesso,Mesotech
+12106,mesotech-c1418-p18,Unidade 18,1418,Controle de acesso,Mesotech
+12107,mesotech-c1418-p19,Unidade 19,1418,Câmera/NVR,Mesotech
+12108,mesotech-c1418-p20,Unidade 20,1418,Câmera/NVR,Mesotech
+12109,mesotech-c1418-p21,Unidade 21,1418,Câmera/NVR,Mesotech
+12110,mesotech-c1418-p22,Unidade 22,1418,Controle de acesso,Mesotech
+12111,mesotech-c1418-p23,Unidade 23,1418,Controle de acesso,Mesotech
+12112,mesotech-c1418-p24,Unidade 24,1418,Controle de acesso,Mesotech
+12113,mesotech-c1418-p25,Unidade 25,1418,Controle de acesso,Mesotech
+12114,mesotech-c1418-p26,Unidade 26,1418,Câmera/NVR,Mesotech
+12115,gotiva-c1419-p01,Sede,1419,Plataforma,Gotiva
+12116,evos-c1420-p01,Sede,1420,SD-WAN,EVOS
+12117,evos-c1420-p02,Unidade 02,1420,Link dedicado,EVOS
+12118,gotiva-c1421-p01,Sede,1421,Plataforma,Gotiva
+12119,gotiva-c1421-p02,Unidade 02,1421,Plataforma,Gotiva
+12120,evos-c1422-p01,Sede,1422,SD-WAN,EVOS
+12121,evos-c1422-p02,Unidade 02,1422,SD-WAN,EVOS
+12122,evos-c1422-p03,Unidade 03,1422,SD-WAN,EVOS
+12123,zaori-c1423-p01,Sede,1423,Plataforma,Zaori Data
+12124,zaori-c1423-p02,Unidade 02,1423,Plataforma,Zaori Data
+12125,zaori-c1423-p03,Unidade 03,1423,Plataforma,Zaori Data
+12126,mesotech-c1424-p01,Sede,1424,Câmera/NVR,Mesotech
+12127,mesotech-c1424-p02,Unidade 02,1424,Controle de acesso,Mesotech
+12128,zaori-c1425-p01,Sede,1425,Plataforma,Zaori Data
+12129,zaori-c1425-p02,Unidade 02,1425,Plataforma,Zaori Data
+12130,zaori-c1425-p03,Unidade 03,1425,Plataforma,Zaori Data
+12131,evos-c1426-p01,Sede,1426,SD-WAN,EVOS
+12132,evos-c1426-p02,Unidade 02,1426,SD-WAN,EVOS
+12133,evos-c1426-p03,Unidade 03,1426,SD-WAN,EVOS
+12134,evos-c1426-p04,Unidade 04,1426,Link dedicado,EVOS
+12135,evos-c1427-p01,Sede,1427,Link dedicado,EVOS
+12136,evos-c1427-p02,Unidade 02,1427,SD-WAN,EVOS
+12137,evos-c1427-p03,Unidade 03,1427,Link dedicado,EVOS
+12138,evos-c1428-p01,Sede,1428,Link dedicado,EVOS
+12139,evos-c1428-p02,Unidade 02,1428,SD-WAN,EVOS
+12140,evos-c1428-p03,Unidade 03,1428,Link dedicado,EVOS
+12141,evos-c1428-p04,Unidade 04,1428,SD-WAN,EVOS
+12142,evos-c1429-p01,Sede,1429,SD-WAN,EVOS
+12143,evos-c1429-p02,Unidade 02,1429,SD-WAN,EVOS
+12144,evos-c1429-p03,Unidade 03,1429,Link dedicado,EVOS
+12145,evos-c1429-p04,Unidade 04,1429,Link dedicado,EVOS
+12146,evos-c1429-p05,Unidade 05,1429,SD-WAN,EVOS
+12147,evos-c1429-p06,Unidade 06,1429,SD-WAN,EVOS
+12148,evos-c1429-p07,Unidade 07,1429,Link dedicado,EVOS
+12149,zaori-c1430-p01,Sede,1430,Plataforma,Zaori Data
+12150,zaori-c1430-p02,Unidade 02,1430,Plataforma,Zaori Data
+12151,zaori-c1430-p03,Unidade 03,1430,Plataforma,Zaori Data
+12152,gotiva-c1431-p01,Sede,1431,Plataforma,Gotiva
+12153,gotiva-c1431-p02,Unidade 02,1431,Plataforma,Gotiva
+12154,evos-c1432-p01,Sede,1432,Link dedicado,EVOS
+12155,evos-c1432-p02,Unidade 02,1432,Link dedicado,EVOS
+12156,evos-c1433-p01,Sede,1433,Link dedicado,EVOS
+12157,evos-c1433-p02,Unidade 02,1433,SD-WAN,EVOS
+12158,mesotech-c1434-p01,Sede,1434,Câmera/NVR,Mesotech
+12159,mesotech-c1434-p02,Unidade 02,1434,Câmera/NVR,Mesotech
+12160,mesotech-c1434-p03,Unidade 03,1434,Controle de acesso,Mesotech
+12161,evos-c1435-p01,Sede,1435,SD-WAN,EVOS
+12162,evos-c1435-p02,Unidade 02,1435,Link dedicado,EVOS
+12163,evos-c1435-p03,Unidade 03,1435,Link dedicado,EVOS
+12164,evos-c1435-p04,Unidade 04,1435,SD-WAN,EVOS
+12165,evos-c1436-p01,Sede,1436,SD-WAN,EVOS
+12166,instituto-c1437-p01,Sede,1437,Plataforma,Instituto Affare
+12167,instituto-c1437-p02,Unidade 02,1437,Plataforma,Instituto Affare
+12168,gotiva-c1438-p01,Sede,1438,Plataforma,Gotiva
+12169,gotiva-c1438-p02,Unidade 02,1438,Plataforma,Gotiva
+12170,zaori-c1439-p01,Sede,1439,Plataforma,Zaori Data
+12171,zaori-c1439-p02,Unidade 02,1439,Plataforma,Zaori Data
+12172,zaori-c1439-p03,Unidade 03,1439,Plataforma,Zaori Data
+12173,evos-c1440-p01,Sede,1440,SD-WAN,EVOS
+12174,mesotech-c1441-p01,Sede,1441,Controle de acesso,Mesotech
+12175,mesotech-c1441-p02,Unidade 02,1441,Controle de acesso,Mesotech
+12176,mesotech-c1441-p03,Unidade 03,1441,Câmera/NVR,Mesotech
+12177,mesotech-c1441-p04,Unidade 04,1441,Controle de acesso,Mesotech
+12178,mesotech-c1441-p05,Unidade 05,1441,Controle de acesso,Mesotech
+12179,mesotech-c1441-p06,Unidade 06,1441,Câmera/NVR,Mesotech
+12180,mesotech-c1441-p07,Unidade 07,1441,Controle de acesso,Mesotech
+12181,mesotech-c1441-p08,Unidade 08,1441,Câmera/NVR,Mesotech
+12182,mesotech-c1441-p09,Unidade 09,1441,Câmera/NVR,Mesotech
+12183,mesotech-c1441-p10,Unidade 10,1441,Câmera/NVR,Mesotech
+12184,mesotech-c1441-p11,Unidade 11,1441,Câmera/NVR,Mesotech
+12185,mesotech-c1441-p12,Unidade 12,1441,Câmera/NVR,Mesotech
+12186,mesotech-c1441-p13,Unidade 13,1441,Controle de acesso,Mesotech
+12187,mesotech-c1441-p14,Unidade 14,1441,Controle de acesso,Mesotech
+12188,mesotech-c1441-p15,Unidade 15,1441,Câmera/NVR,Mesotech
+12189,mesotech-c1441-p16,Unidade 16,1441,Câmera/NVR,Mesotech
+12190,evos-c1442-p01,Sede,1442,SD-WAN,EVOS
+12191,evos-c1443-p01,Sede,1443,Link dedicado,EVOS
+12192,mesotech-c1444-p01,Unidade 01,1444,Câmera/NVR,Mesotech
+12193,mesotech-c1444-p02,Unidade 02,1444,Câmera/NVR,Mesotech
+12194,mesotech-c1444-p03,Unidade 03,1444,Câmera/NVR,Mesotech
+12195,evos-c1445-p01,Sede,1445,Link dedicado,EVOS
+12196,evos-c1445-p02,Unidade 02,1445,SD-WAN,EVOS
+12197,evos-c1445-p03,Unidade 03,1445,Link dedicado,EVOS
+12198,mesotech-c1446-p01,Escola Municipal 01,1446,Câmera/NVR,Mesotech
+12199,mesotech-c1446-p02,Unidade 02,1446,Controle de acesso,Mesotech
+12200,mesotech-c1446-p03,Escola Municipal 03,1446,Controle de acesso,Mesotech
+12201,evos-c1447-p01,Sede,1447,Link dedicado,EVOS
+12202,evos-c1447-p02,Unidade 02,1447,Link dedicado,EVOS
+12203,evos-c1447-p03,Unidade 03,1447,SD-WAN,EVOS
+12204,evos-c1447-p04,Unidade 04,1447,SD-WAN,EVOS
+12205,evos-c1447-p05,Unidade 05,1447,SD-WAN,EVOS
+12206,evos-c1447-p06,Unidade 06,1447,SD-WAN,EVOS
+12207,evos-c1447-p07,Unidade 07,1447,Link dedicado,EVOS
+12208,evos-c1447-p08,Unidade 08,1447,Link dedicado,EVOS
+12209,evos-c1447-p09,Unidade 09,1447,SD-WAN,EVOS
+12210,evos-c1447-p10,Unidade 10,1447,Link dedicado,EVOS
+12211,evos-c1447-p11,Unidade 11,1447,SD-WAN,EVOS
+12212,mesotech-c1448-p01,Escola Municipal 01,1448,Controle de acesso,Mesotech
+12213,mesotech-c1448-p02,Escola Municipal 02,1448,Câmera/NVR,Mesotech
+12214,mesotech-c1448-p03,Escola Municipal 03,1448,Controle de acesso,Mesotech
+12215,mesotech-c1448-p04,Escola Municipal 04,1448,Câmera/NVR,Mesotech
+12216,mesotech-c1448-p05,Unidade 05,1448,Câmera/NVR,Mesotech
+12217,mesotech-c1448-p06,Escola Municipal 06,1448,Controle de acesso,Mesotech
+12218,mesotech-c1448-p07,Unidade 07,1448,Câmera/NVR,Mesotech
+12219,mesotech-c1448-p08,Unidade 08,1448,Câmera/NVR,Mesotech
+12220,mesotech-c1448-p09,Unidade 09,1448,Controle de acesso,Mesotech
+12221,evos-c1449-p01,Sede,1449,Link dedicado,EVOS
+12222,mesotech-c1450-p01,Sede,1450,Controle de acesso,Mesotech
+12223,mesotech-c1450-p02,Unidade 02,1450,Controle de acesso,Mesotech
+12224,mesotech-c1450-p03,Unidade 03,1450,Câmera/NVR,Mesotech
+12225,mesotech-c1450-p04,Unidade 04,1450,Câmera/NVR,Mesotech
+12226,mesotech-c1450-p05,Unidade 05,1450,Controle de acesso,Mesotech
+12227,mesotech-c1450-p06,Unidade 06,1450,Câmera/NVR,Mesotech
+12228,mesotech-c1450-p07,Unidade 07,1450,Controle de acesso,Mesotech
+12229,mesotech-c1450-p08,Unidade 08,1450,Câmera/NVR,Mesotech
+12230,mesotech-c1450-p09,Unidade 09,1450,Câmera/NVR,Mesotech
+12231,evos-c1451-p01,Sede,1451,Link dedicado,EVOS
+12232,evos-c1452-p01,Sede,1452,SD-WAN,EVOS
+12233,evos-c1452-p02,Unidade 02,1452,Link dedicado,EVOS
+12234,evos-c1452-p03,Unidade 03,1452,Link dedicado,EVOS
+12235,instituto-c1453-p01,Sede,1453,Plataforma,Instituto Affare
+12236,evos-c1454-p01,Sede,1454,SD-WAN,EVOS
+12237,evos-c1455-p01,Sede,1455,SD-WAN,EVOS
+12238,evos-c1455-p02,Unidade 02,1455,SD-WAN,EVOS
+12239,evos-c1455-p03,Unidade 03,1455,Link dedicado,EVOS
+12240,evos-c1455-p04,Unidade 04,1455,Link dedicado,EVOS
+12241,evos-c1455-p05,Unidade 05,1455,SD-WAN,EVOS
+12242,evos-c1455-p06,Unidade 06,1455,Link dedicado,EVOS
+12243,evos-c1455-p07,Unidade 07,1455,Link dedicado,EVOS
+12244,evos-c1455-p08,Unidade 08,1455,Link dedicado,EVOS
+12245,evos-c1455-p09,Unidade 09,1455,SD-WAN,EVOS
+12246,evos-c1456-p01,Sede,1456,Link dedicado,EVOS
+12247,evos-c1456-p02,Unidade 02,1456,SD-WAN,EVOS
+12248,zaori-c1457-p01,Sede,1457,Plataforma,Zaori Data
+12249,zaori-c1457-p02,Unidade 02,1457,Plataforma,Zaori Data
+12250,zaori-c1457-p03,Unidade 03,1457,Plataforma,Zaori Data
+12251,gotiva-c1458-p01,Sede,1458,Plataforma,Gotiva
+12252,gotiva-c1458-p02,Unidade 02,1458,Plataforma,Gotiva
+12253,mesotech-c1459-p01,Sede,1459,Câmera/NVR,Mesotech
+12254,mesotech-c1459-p02,Unidade 02,1459,Controle de acesso,Mesotech
+12255,evos-c1460-p01,Sede,1460,SD-WAN,EVOS
+12256,evos-c1460-p02,Unidade 02,1460,SD-WAN,EVOS
+12257,evos-c1460-p03,Unidade 03,1460,Link dedicado,EVOS
+12258,zaori-c1461-p01,Sede,1461,Plataforma,Zaori Data
+12259,zaori-c1461-p02,Unidade 02,1461,Plataforma,Zaori Data
+12260,zaori-c1461-p03,Unidade 03,1461,Plataforma,Zaori Data
+12261,evos-c1462-p01,Sede,1462,Link dedicado,EVOS
+12262,mesotech-c1463-p01,Escola Municipal 01,1463,Controle de acesso,Mesotech
+12263,mesotech-c1463-p02,Escola Municipal 02,1463,Controle de acesso,Mesotech
+12264,mesotech-c1463-p03,Unidade 03,1463,Câmera/NVR,Mesotech
+12265,mesotech-c1463-p04,Escola Municipal 04,1463,Controle de acesso,Mesotech
+12266,mesotech-c1463-p05,Escola Municipal 05,1463,Controle de acesso,Mesotech
+12267,mesotech-c1463-p06,Escola Municipal 06,1463,Controle de acesso,Mesotech
+12268,mesotech-c1463-p07,Unidade 07,1463,Câmera/NVR,Mesotech
+12269,mesotech-c1463-p08,Escola Municipal 08,1463,Controle de acesso,Mesotech
+12270,mesotech-c1463-p09,Unidade 09,1463,Câmera/NVR,Mesotech
+12271,evos-c1464-p01,Sede,1464,Link dedicado,EVOS
+12272,evos-c1464-p02,Unidade 02,1464,Link dedicado,EVOS
+12273,evos-c1464-p03,Unidade 03,1464,SD-WAN,EVOS
+12274,evos-c1465-p01,Sede,1465,Link dedicado,EVOS
+12275,evos-c1465-p02,Unidade 02,1465,Link dedicado,EVOS
+12276,evos-c1465-p03,Unidade 03,1465,Link dedicado,EVOS
+12277,evos-c1465-p04,Unidade 04,1465,SD-WAN,EVOS
+12278,evos-c1465-p05,Unidade 05,1465,SD-WAN,EVOS
+12279,evos-c1465-p06,Unidade 06,1465,SD-WAN,EVOS
+12280,gotiva-c1466-p01,Sede,1466,Plataforma,Gotiva
+12281,zaori-c1467-p01,Sede,1467,Plataforma,Zaori Data
+12282,zaori-c1467-p02,Unidade 02,1467,Plataforma,Zaori Data
+12283,zaori-c1467-p03,Unidade 03,1467,Plataforma,Zaori Data
+12284,evos-c1468-p01,Sede,1468,Link dedicado,EVOS
+12285,evos-c1468-p02,Unidade 02,1468,Link dedicado,EVOS
+12286,evos-c1468-p03,Unidade 03,1468,Link dedicado,EVOS
+12287,gotiva-c1469-p01,Sede,1469,Plataforma,Gotiva
+12288,gotiva-c1469-p02,Unidade 02,1469,Plataforma,Gotiva
+12289,evos-c1470-p01,Sede,1470,SD-WAN,EVOS
+12290,evos-c1470-p02,Unidade 02,1470,SD-WAN,EVOS
+12291,evos-c1470-p03,Unidade 03,1470,SD-WAN,EVOS
+12292,mesotech-c1471-p01,Escola Municipal 01,1471,Controle de acesso,Mesotech
+12293,mesotech-c1471-p02,Unidade 02,1471,Controle de acesso,Mesotech
+12294,mesotech-c1471-p03,Escola Municipal 03,1471,Controle de acesso,Mesotech
+12295,mesotech-c1471-p04,Unidade 04,1471,Câmera/NVR,Mesotech
+12296,mesotech-c1471-p05,Unidade 05,1471,Controle de acesso,Mesotech
+12297,evos-c1472-p01,Sede,1472,SD-WAN,EVOS
+12298,evos-c1473-p01,Sede,1473,Link dedicado,EVOS
+12299,evos-c1473-p02,Unidade 02,1473,Link dedicado,EVOS
+12300,mesotech-c1474-p01,Escola Municipal 01,1474,Câmera/NVR,Mesotech
+12301,mesotech-c1474-p02,Unidade 02,1474,Controle de acesso,Mesotech
+12302,mesotech-c1474-p03,Escola Municipal 03,1474,Câmera/NVR,Mesotech
+12303,mesotech-c1474-p04,Unidade 04,1474,Controle de acesso,Mesotech
+12304,mesotech-c1474-p05,Unidade 05,1474,Controle de acesso,Mesotech
+12305,mesotech-c1474-p06,Escola Municipal 06,1474,Controle de acesso,Mesotech
+12306,mesotech-c1474-p07,Unidade 07,1474,Câmera/NVR,Mesotech
+12307,mesotech-c1474-p08,Unidade 08,1474,Controle de acesso,Mesotech
+12308,evos-c1475-p01,Sede,1475,Link dedicado,EVOS
+12309,evos-c1475-p02,Unidade 02,1475,SD-WAN,EVOS
+12310,evos-c1475-p03,Unidade 03,1475,Link dedicado,EVOS
+12311,evos-c1475-p04,Unidade 04,1475,Link dedicado,EVOS
+12312,evos-c1475-p05,Unidade 05,1475,Link dedicado,EVOS
+12313,evos-c1475-p06,Unidade 06,1475,Link dedicado,EVOS
+12314,evos-c1475-p07,Unidade 07,1475,Link dedicado,EVOS
+12315,evos-c1476-p01,Sede,1476,Link dedicado,EVOS
+12316,evos-c1476-p02,Unidade 02,1476,Link dedicado,EVOS
+12317,evos-c1476-p03,Unidade 03,1476,Link dedicado,EVOS
+12318,evos-c1476-p04,Unidade 04,1476,Link dedicado,EVOS
+12319,evos-c1476-p05,Unidade 05,1476,SD-WAN,EVOS
+12320,evos-c1477-p01,Sede,1477,SD-WAN,EVOS
+12321,evos-c1477-p02,Unidade 02,1477,Link dedicado,EVOS
+12322,evos-c1477-p03,Unidade 03,1477,Link dedicado,EVOS
+12323,zaori-c1478-p01,Sede,1478,Plataforma,Zaori Data
+12324,zaori-c1478-p02,Unidade 02,1478,Plataforma,Zaori Data
+12325,evos-c1479-p01,Sede,1479,SD-WAN,EVOS
+12326,evos-c1479-p02,Unidade 02,1479,SD-WAN,EVOS
+12327,evos-c1479-p03,Unidade 03,1479,SD-WAN,EVOS
+12328,evos-c1479-p04,Unidade 04,1479,Link dedicado,EVOS
+12329,evos-c1479-p05,Unidade 05,1479,Link dedicado,EVOS
+12330,evos-c1479-p06,Unidade 06,1479,Link dedicado,EVOS
+12331,evos-c1479-p07,Unidade 07,1479,Link dedicado,EVOS
+12332,evos-c1480-p01,Sede,1480,Link dedicado,EVOS
+12333,evos-c1480-p02,Unidade 02,1480,SD-WAN,EVOS
+12334,evos-c1480-p03,Unidade 03,1480,SD-WAN,EVOS
+12335,evos-c1480-p04,Unidade 04,1480,SD-WAN,EVOS
+12336,gotiva-c1481-p01,Sede,1481,Plataforma,Gotiva
+12337,evos-c1482-p01,Sede,1482,SD-WAN,EVOS
+12338,evos-c1482-p02,Unidade 02,1482,SD-WAN,EVOS
+12339,evos-c1482-p03,Unidade 03,1482,Link dedicado,EVOS
+12340,evos-c1483-p01,Sede,1483,Link dedicado,EVOS
+12341,evos-c1483-p02,Unidade 02,1483,Link dedicado,EVOS
+12342,evos-c1483-p03,Unidade 03,1483,SD-WAN,EVOS
+12343,gotiva-c1484-p01,Sede,1484,Plataforma,Gotiva
+12344,gotiva-c1484-p02,Unidade 02,1484,Plataforma,Gotiva
+12345,zaori-c1485-p01,Sede,1485,Plataforma,Zaori Data
+12346,zaori-c1485-p02,Unidade 02,1485,Plataforma,Zaori Data
+12347,zaori-c1485-p03,Unidade 03,1485,Plataforma,Zaori Data
+12348,mesotech-c1486-p01,Escola Municipal 01,1486,Câmera/NVR,Mesotech
+12349,mesotech-c1486-p02,Escola Municipal 02,1486,Câmera/NVR,Mesotech
+12350,mesotech-c1486-p03,Escola Municipal 03,1486,Controle de acesso,Mesotech
+12351,mesotech-c1486-p04,Escola Municipal 04,1486,Câmera/NVR,Mesotech
+12352,mesotech-c1486-p05,Unidade 05,1486,Controle de acesso,Mesotech
+12353,mesotech-c1486-p06,Escola Municipal 06,1486,Câmera/NVR,Mesotech
+12354,mesotech-c1486-p07,Unidade 07,1486,Controle de acesso,Mesotech
+12355,evos-c1487-p01,Sede,1487,SD-WAN,EVOS
+12356,evos-c1487-p02,Unidade 02,1487,SD-WAN,EVOS
+12357,evos-c1487-p03,Unidade 03,1487,SD-WAN,EVOS
+12358,mesotech-c1488-p01,Unidade 01,1488,Controle de acesso,Mesotech
+12359,mesotech-c1488-p02,Escola Municipal 02,1488,Câmera/NVR,Mesotech
+12360,mesotech-c1488-p03,Escola Municipal 03,1488,Câmera/NVR,Mesotech
+12361,mesotech-c1489-p01,Unidade 01,1489,Câmera/NVR,Mesotech
+12362,mesotech-c1489-p02,Unidade 02,1489,Controle de acesso,Mesotech
+12363,mesotech-c1489-p03,Unidade 03,1489,Controle de acesso,Mesotech
+12364,mesotech-c1489-p04,Escola Municipal 04,1489,Câmera/NVR,Mesotech
+12365,mesotech-c1489-p05,Escola Municipal 05,1489,Controle de acesso,Mesotech
+12366,mesotech-c1489-p06,Unidade 06,1489,Controle de acesso,Mesotech
+12367,mesotech-c1489-p07,Unidade 07,1489,Câmera/NVR,Mesotech
+12368,mesotech-c1489-p08,Unidade 08,1489,Controle de acesso,Mesotech
+12369,mesotech-c1489-p09,Unidade 09,1489,Câmera/NVR,Mesotech
+12370,mesotech-c1489-p10,Unidade 10,1489,Câmera/NVR,Mesotech
+12371,evos-c1490-p01,Sede,1490,SD-WAN,EVOS
+12372,evos-c1490-p02,Unidade 02,1490,SD-WAN,EVOS
+12373,evos-c1490-p03,Unidade 03,1490,SD-WAN,EVOS
+12374,mesotech-c1491-p01,Unidade 01,1491,Controle de acesso,Mesotech
+12375,mesotech-c1491-p02,Unidade 02,1491,Câmera/NVR,Mesotech
+12376,mesotech-c1491-p03,Escola Municipal 03,1491,Câmera/NVR,Mesotech
+12377,mesotech-c1492-p01,Unidade 01,1492,Controle de acesso,Mesotech
+12378,mesotech-c1492-p02,Unidade 02,1492,Câmera/NVR,Mesotech
+12379,evos-c1493-p01,Sede,1493,SD-WAN,EVOS
+12380,mesotech-c1494-p01,Escola Municipal 01,1494,Câmera/NVR,Mesotech
+12381,mesotech-c1494-p02,Unidade 02,1494,Controle de acesso,Mesotech
+12382,mesotech-c1494-p03,Unidade 03,1494,Controle de acesso,Mesotech
+12383,mesotech-c1494-p04,Escola Municipal 04,1494,Câmera/NVR,Mesotech
+12384,gotiva-c1495-p01,Sede,1495,Plataforma,Gotiva
+12385,gotiva-c1495-p02,Unidade 02,1495,Plataforma,Gotiva
+12386,mesotech-c1496-p01,Unidade 01,1496,Controle de acesso,Mesotech
+12387,mesotech-c1496-p02,Unidade 02,1496,Câmera/NVR,Mesotech
+12388,mesotech-c1496-p03,Unidade 03,1496,Controle de acesso,Mesotech
+12389,evos-c1497-p01,Sede,1497,SD-WAN,EVOS
+12390,evos-c1497-p02,Unidade 02,1497,SD-WAN,EVOS
+12391,evos-c1497-p03,Unidade 03,1497,Link dedicado,EVOS
+12392,evos-c1497-p04,Unidade 04,1497,Link dedicado,EVOS
+12393,zaori-c1498-p01,Sede,1498,Plataforma,Zaori Data
+12394,zaori-c1498-p02,Unidade 02,1498,Plataforma,Zaori Data
+12395,zaori-c1498-p03,Unidade 03,1498,Plataforma,Zaori Data
+12396,gotiva-c1499-p01,Sede,1499,Plataforma,Gotiva
+12397,gotiva-c1499-p02,Unidade 02,1499,Plataforma,Gotiva
+12398,mesotech-c1500-p01,Escola Municipal 01,1500,Controle de acesso,Mesotech
+12399,mesotech-c1500-p02,Unidade 02,1500,Câmera/NVR,Mesotech
+12400,gotiva-c1501-p01,Sede,1501,Plataforma,Gotiva
+12401,gotiva-c1501-p02,Unidade 02,1501,Plataforma,Gotiva
+12402,gotiva-c1502-p01,Sede,1502,Plataforma,Gotiva
+12403,gotiva-c1502-p02,Unidade 02,1502,Plataforma,Gotiva
+12404,evos-c1503-p01,Sede,1503,SD-WAN,EVOS
+12405,evos-c1503-p02,Unidade 02,1503,Link dedicado,EVOS
+12406,evos-c1503-p03,Unidade 03,1503,Link dedicado,EVOS
+12407,evos-c1504-p01,Sede,1504,Link dedicado,EVOS
+12408,evos-c1504-p02,Unidade 02,1504,Link dedicado,EVOS
+12409,evos-c1504-p03,Unidade 03,1504,SD-WAN,EVOS
+12410,mesotech-c1505-p01,Sede,1505,Câmera/NVR,Mesotech
+12411,mesotech-c1505-p02,Unidade 02,1505,Controle de acesso,Mesotech
+12412,evos-c1506-p01,Sede,1506,SD-WAN,EVOS
+12413,evos-c1506-p02,Unidade 02,1506,SD-WAN,EVOS
+12414,evos-c1506-p03,Unidade 03,1506,SD-WAN,EVOS
+12415,evos-c1507-p01,Sede,1507,SD-WAN,EVOS
+12416,evos-c1508-p01,Sede,1508,SD-WAN,EVOS
+12417,evos-c1508-p02,Unidade 02,1508,Link dedicado,EVOS
+12418,mesotech-c1509-p01,Sede,1509,Controle de acesso,Mesotech
+12419,mesotech-c1509-p02,Unidade 02,1509,Controle de acesso,Mesotech
+12420,mesotech-c1509-p03,Unidade 03,1509,Câmera/NVR,Mesotech
+12421,evos-c1510-p01,Sede,1510,Link dedicado,EVOS
+12422,evos-c1510-p02,Unidade 02,1510,SD-WAN,EVOS
+12423,evos-c1510-p03,Unidade 03,1510,SD-WAN,EVOS
+12424,gotiva-c1511-p01,Sede,1511,Plataforma,Gotiva
+12425,gotiva-c1511-p02,Unidade 02,1511,Plataforma,Gotiva
+12426,evos-c1512-p01,Sede,1512,SD-WAN,EVOS
+12427,mesotech-c1513-p01,Sede,1513,Controle de acesso,Mesotech
+12428,mesotech-c1513-p02,Unidade 02,1513,Controle de acesso,Mesotech
+12429,instituto-c1514-p01,Sede,1514,Plataforma,Instituto Affare
+12430,instituto-c1514-p02,Unidade 02,1514,Plataforma,Instituto Affare
+12431,evos-c1515-p01,Sede,1515,SD-WAN,EVOS
+12432,evos-c1515-p02,Unidade 02,1515,Link dedicado,EVOS
+12433,evos-c1515-p03,Unidade 03,1515,SD-WAN,EVOS
+12434,evos-c1516-p01,Sede,1516,SD-WAN,EVOS
+12435,evos-c1516-p02,Unidade 02,1516,Link dedicado,EVOS
+12436,evos-c1516-p03,Unidade 03,1516,SD-WAN,EVOS
+12437,evos-c1516-p04,Unidade 04,1516,Link dedicado,EVOS
+12438,evos-c1516-p05,Unidade 05,1516,SD-WAN,EVOS
+12439,evos-c1516-p06,Unidade 06,1516,SD-WAN,EVOS
+12440,evos-c1517-p01,Sede,1517,Link dedicado,EVOS
+12441,evos-c1517-p02,Unidade 02,1517,SD-WAN,EVOS
+12442,mesotech-c1518-p01,Sede,1518,Câmera/NVR,Mesotech
+12443,mesotech-c1518-p02,Unidade 02,1518,Câmera/NVR,Mesotech
+12444,mesotech-c1519-p01,Escola Municipal 01,1519,Câmera/NVR,Mesotech
+12445,mesotech-c1519-p02,Escola Municipal 02,1519,Câmera/NVR,Mesotech
+12446,evos-c1520-p01,Sede,1520,SD-WAN,EVOS
+12447,evos-c1520-p02,Unidade 02,1520,Link dedicado,EVOS
+12448,evos-c1520-p03,Unidade 03,1520,SD-WAN,EVOS
+12449,evos-c1520-p04,Unidade 04,1520,Link dedicado,EVOS
+12450,evos-c1520-p05,Unidade 05,1520,Link dedicado,EVOS
+12451,evos-c1520-p06,Unidade 06,1520,SD-WAN,EVOS
+12452,evos-c1520-p07,Unidade 07,1520,SD-WAN,EVOS
+12453,evos-c1520-p08,Unidade 08,1520,Link dedicado,EVOS
+12454,evos-c1520-p09,Unidade 09,1520,SD-WAN,EVOS
+12455,zaori-c1521-p01,Sede,1521,Plataforma,Zaori Data
+12456,zaori-c1521-p02,Unidade 02,1521,Plataforma,Zaori Data
+12457,zaori-c1521-p03,Unidade 03,1521,Plataforma,Zaori Data
+12458,evos-c1522-p01,Sede,1522,SD-WAN,EVOS
+12459,mesotech-c1523-p01,Sede,1523,Controle de acesso,Mesotech
+12460,mesotech-c1523-p02,Unidade 02,1523,Controle de acesso,Mesotech
+12461,gotiva-c1524-p01,Sede,1524,Plataforma,Gotiva
+12462,gotiva-c1524-p02,Unidade 02,1524,Plataforma,Gotiva
+12463,evos-c1525-p01,Sede,1525,Link dedicado,EVOS
+12464,mesotech-c1526-p01,Escola Municipal 01,1526,Controle de acesso,Mesotech
+12465,mesotech-c1526-p02,Unidade 02,1526,Câmera/NVR,Mesotech
+12466,gotiva-c1527-p01,Sede,1527,Plataforma,Gotiva
+12467,gotiva-c1527-p02,Unidade 02,1527,Plataforma,Gotiva
+12468,evos-c1528-p01,Sede,1528,SD-WAN,EVOS
+12469,evos-c1528-p02,Unidade 02,1528,Link dedicado,EVOS
+12470,evos-c1529-p01,Sede,1529,SD-WAN,EVOS
+12471,evos-c1529-p02,Unidade 02,1529,Link dedicado,EVOS
+12472,evos-c1529-p03,Unidade 03,1529,Link dedicado,EVOS
+12473,evos-c1529-p04,Unidade 04,1529,SD-WAN,EVOS
+12474,evos-c1529-p05,Unidade 05,1529,SD-WAN,EVOS
+12475,evos-c1529-p06,Unidade 06,1529,Link dedicado,EVOS
+12476,evos-c1529-p07,Unidade 07,1529,Link dedicado,EVOS
+12477,evos-c1530-p01,Sede,1530,SD-WAN,EVOS
+12478,evos-c1530-p02,Unidade 02,1530,Link dedicado,EVOS
+12479,evos-c1530-p03,Unidade 03,1530,SD-WAN,EVOS
+12480,evos-c1530-p04,Unidade 04,1530,SD-WAN,EVOS
+12481,mesotech-c1531-p01,Sede,1531,Controle de acesso,Mesotech
+12482,mesotech-c1531-p02,Unidade 02,1531,Câmera/NVR,Mesotech
+12483,mesotech-c1531-p03,Unidade 03,1531,Câmera/NVR,Mesotech
+12484,mesotech-c1532-p01,Escola Municipal 01,1532,Câmera/NVR,Mesotech
+12485,mesotech-c1532-p02,Escola Municipal 02,1532,Câmera/NVR,Mesotech
+12486,mesotech-c1532-p03,Unidade 03,1532,Controle de acesso,Mesotech
+12487,mesotech-c1532-p04,Escola Municipal 04,1532,Controle de acesso,Mesotech
+12488,mesotech-c1532-p05,Escola Municipal 05,1532,Controle de acesso,Mesotech
+12489,mesotech-c1532-p06,Escola Municipal 06,1532,Controle de acesso,Mesotech
+12490,mesotech-c1532-p07,Escola Municipal 07,1532,Câmera/NVR,Mesotech
+12491,mesotech-c1532-p08,Escola Municipal 08,1532,Controle de acesso,Mesotech
+12492,mesotech-c1532-p09,Unidade 09,1532,Controle de acesso,Mesotech
+12493,mesotech-c1532-p10,Unidade 10,1532,Câmera/NVR,Mesotech
+12494,mesotech-c1532-p11,Unidade 11,1532,Câmera/NVR,Mesotech
+12495,zaori-c1533-p01,Sede,1533,Plataforma,Zaori Data
+12496,zaori-c1533-p02,Unidade 02,1533,Plataforma,Zaori Data
+12497,zaori-c1534-p01,Sede,1534,Plataforma,Zaori Data
+12498,zaori-c1535-p01,Sede,1535,Plataforma,Zaori Data
+12499,zaori-c1535-p02,Unidade 02,1535,Plataforma,Zaori Data
+12500,zaori-c1535-p03,Unidade 03,1535,Plataforma,Zaori Data
+12501,evos-c1536-p01,Sede,1536,Link dedicado,EVOS
+12502,evos-c1536-p02,Unidade 02,1536,SD-WAN,EVOS
+12503,evos-c1537-p01,Sede,1537,SD-WAN,EVOS
+12504,evos-c1537-p02,Unidade 02,1537,Link dedicado,EVOS
+12505,evos-c1538-p01,Sede,1538,SD-WAN,EVOS
+12506,evos-c1538-p02,Unidade 02,1538,SD-WAN,EVOS
+12507,evos-c1538-p03,Unidade 03,1538,Link dedicado,EVOS
+12508,evos-c1538-p04,Unidade 04,1538,SD-WAN,EVOS
+12509,zaori-c1539-p01,Sede,1539,Plataforma,Zaori Data
+12510,zaori-c1539-p02,Unidade 02,1539,Plataforma,Zaori Data
+12511,zaori-c1539-p03,Unidade 03,1539,Plataforma,Zaori Data
+12512,evos-c1540-p01,Sede,1540,Link dedicado,EVOS
+12513,evos-c1540-p02,Unidade 02,1540,Link dedicado,EVOS
+12514,evos-c1540-p03,Unidade 03,1540,Link dedicado,EVOS
+12515,evos-c1540-p04,Unidade 04,1540,Link dedicado,EVOS
+12516,mesotech-c1541-p01,Sede,1541,Câmera/NVR,Mesotech
+12517,mesotech-c1541-p02,Unidade 02,1541,Controle de acesso,Mesotech
+12518,mesotech-c1542-p01,Sede,1542,Controle de acesso,Mesotech
+12519,mesotech-c1542-p02,Unidade 02,1542,Câmera/NVR,Mesotech
+12520,mesotech-c1542-p03,Unidade 03,1542,Controle de acesso,Mesotech
+12521,mesotech-c1542-p04,Unidade 04,1542,Câmera/NVR,Mesotech
+12522,evos-c1543-p01,Sede,1543,SD-WAN,EVOS
+12523,evos-c1544-p01,Sede,1544,SD-WAN,EVOS
+12524,mesotech-c1545-p01,Sede,1545,Câmera/NVR,Mesotech
+12525,mesotech-c1545-p02,Unidade 02,1545,Controle de acesso,Mesotech
+12526,mesotech-c1545-p03,Unidade 03,1545,Câmera/NVR,Mesotech
+12527,gotiva-c1546-p01,Sede,1546,Plataforma,Gotiva
+12528,gotiva-c1546-p02,Unidade 02,1546,Plataforma,Gotiva
+12529,evos-c1547-p01,Sede,1547,Link dedicado,EVOS
+12530,evos-c1547-p02,Unidade 02,1547,Link dedicado,EVOS
+12531,zaori-c1548-p01,Sede,1548,Plataforma,Zaori Data
+12532,zaori-c1548-p02,Unidade 02,1548,Plataforma,Zaori Data
+12533,mesotech-c1549-p01,Sede,1549,Câmera/NVR,Mesotech
+12534,mesotech-c1549-p02,Unidade 02,1549,Controle de acesso,Mesotech
+12535,mesotech-c1549-p03,Unidade 03,1549,Controle de acesso,Mesotech
+12536,mesotech-c1549-p04,Unidade 04,1549,Controle de acesso,Mesotech
+12537,mesotech-c1549-p05,Unidade 05,1549,Controle de acesso,Mesotech
+12538,mesotech-c1549-p06,Unidade 06,1549,Controle de acesso,Mesotech
+12539,evos-c1550-p01,Sede,1550,Link dedicado,EVOS
+12540,evos-c1550-p02,Unidade 02,1550,Link dedicado,EVOS
+12541,evos-c1550-p03,Unidade 03,1550,Link dedicado,EVOS
+12542,evos-c1550-p04,Unidade 04,1550,SD-WAN,EVOS
+12543,evos-c1550-p05,Unidade 05,1550,SD-WAN,EVOS
+12544,evos-c1550-p06,Unidade 06,1550,Link dedicado,EVOS
+12545,evos-c1550-p07,Unidade 07,1550,SD-WAN,EVOS
+12546,evos-c1550-p08,Unidade 08,1550,Link dedicado,EVOS
+12547,evos-c1550-p09,Unidade 09,1550,SD-WAN,EVOS
+12548,evos-c1550-p10,Unidade 10,1550,Link dedicado,EVOS
+12549,evos-c1550-p11,Unidade 11,1550,SD-WAN,EVOS
+12550,evos-c1551-p01,Sede,1551,SD-WAN,EVOS
+12551,evos-c1551-p02,Unidade 02,1551,SD-WAN,EVOS
+12552,zaori-c1552-p01,Sede,1552,Plataforma,Zaori Data
+12553,gotiva-c1553-p01,Sede,1553,Plataforma,Gotiva
+12554,gotiva-c1553-p02,Unidade 02,1553,Plataforma,Gotiva
+12555,zaori-c1554-p01,Sede,1554,Plataforma,Zaori Data
+12556,zaori-c1554-p02,Unidade 02,1554,Plataforma,Zaori Data
+12557,zaori-c1554-p03,Unidade 03,1554,Plataforma,Zaori Data
+12558,evos-c1555-p01,Sede,1555,SD-WAN,EVOS
+12559,evos-c1555-p02,Unidade 02,1555,Link dedicado,EVOS
+12560,evos-c1555-p03,Unidade 03,1555,SD-WAN,EVOS
+12561,evos-c1555-p04,Unidade 04,1555,Link dedicado,EVOS
+12562,zaori-c1556-p01,Sede,1556,Plataforma,Zaori Data
+12563,zaori-c1556-p02,Unidade 02,1556,Plataforma,Zaori Data
+12564,zaori-c1556-p03,Unidade 03,1556,Plataforma,Zaori Data
+12565,evos-c1557-p01,Sede,1557,SD-WAN,EVOS
+12566,evos-c1557-p02,Unidade 02,1557,Link dedicado,EVOS
+12567,evos-c1558-p01,Sede,1558,Link dedicado,EVOS
+12568,evos-c1558-p02,Unidade 02,1558,SD-WAN,EVOS
+12569,evos-c1558-p03,Unidade 03,1558,Link dedicado,EVOS
+12570,evos-c1558-p04,Unidade 04,1558,SD-WAN,EVOS
+12571,evos-c1558-p05,Unidade 05,1558,SD-WAN,EVOS
+12572,zaori-c1559-p01,Sede,1559,Plataforma,Zaori Data
+12573,zaori-c1559-p02,Unidade 02,1559,Plataforma,Zaori Data
+12574,zaori-c1559-p03,Unidade 03,1559,Plataforma,Zaori Data
+12575,mesotech-c1560-p01,Sede,1560,Câmera/NVR,Mesotech
+12576,mesotech-c1560-p02,Unidade 02,1560,Controle de acesso,Mesotech
+12577,mesotech-c1560-p03,Unidade 03,1560,Controle de acesso,Mesotech
+12578,mesotech-c1560-p04,Unidade 04,1560,Controle de acesso,Mesotech
+12579,mesotech-c1560-p05,Unidade 05,1560,Controle de acesso,Mesotech
+12580,instituto-c1561-p01,Sede,1561,Plataforma,Instituto Affare
+12581,instituto-c1561-p02,Unidade 02,1561,Plataforma,Instituto Affare
+12582,instituto-c1562-p01,Sede,1562,Plataforma,Instituto Affare
+12583,instituto-c1562-p02,Unidade 02,1562,Plataforma,Instituto Affare
+12584,evos-c1563-p01,Sede,1563,Link dedicado,EVOS
+12585,evos-c1563-p02,Unidade 02,1563,SD-WAN,EVOS
+12586,evos-c1563-p03,Unidade 03,1563,SD-WAN,EVOS
+12587,evos-c1563-p04,Unidade 04,1563,SD-WAN,EVOS
+12588,evos-c1563-p05,Unidade 05,1563,Link dedicado,EVOS
+12589,evos-c1564-p01,Sede,1564,Link dedicado,EVOS
+12590,evos-c1564-p02,Unidade 02,1564,Link dedicado,EVOS
+12591,evos-c1564-p03,Unidade 03,1564,Link dedicado,EVOS
+12592,evos-c1564-p04,Unidade 04,1564,SD-WAN,EVOS
+12593,evos-c1565-p01,Sede,1565,Link dedicado,EVOS
+12594,evos-c1565-p02,Unidade 02,1565,SD-WAN,EVOS
+12595,evos-c1565-p03,Unidade 03,1565,SD-WAN,EVOS
+12596,evos-c1565-p04,Unidade 04,1565,Link dedicado,EVOS
+12597,evos-c1565-p05,Unidade 05,1565,SD-WAN,EVOS
+12598,evos-c1566-p01,Sede,1566,SD-WAN,EVOS
+12599,evos-c1566-p02,Unidade 02,1566,Link dedicado,EVOS
+12600,evos-c1566-p03,Unidade 03,1566,SD-WAN,EVOS
+12601,gotiva-c1567-p01,Sede,1567,Plataforma,Gotiva
+12602,gotiva-c1567-p02,Unidade 02,1567,Plataforma,Gotiva
+12603,zaori-c1568-p01,Sede,1568,Plataforma,Zaori Data
+12604,zaori-c1568-p02,Unidade 02,1568,Plataforma,Zaori Data
+12605,zaori-c1568-p03,Unidade 03,1568,Plataforma,Zaori Data
+12606,evos-c1569-p01,Sede,1569,SD-WAN,EVOS
+12607,evos-c1569-p02,Unidade 02,1569,Link dedicado,EVOS
+12608,zaori-c1570-p01,Sede,1570,Plataforma,Zaori Data
+12609,zaori-c1570-p02,Unidade 02,1570,Plataforma,Zaori Data
+12610,zaori-c1570-p03,Unidade 03,1570,Plataforma,Zaori Data
+12611,evos-c1571-p01,Sede,1571,Link dedicado,EVOS
+12612,evos-c1571-p02,Unidade 02,1571,SD-WAN,EVOS
+12613,evos-c1571-p03,Unidade 03,1571,SD-WAN,EVOS
+12614,gotiva-c1572-p01,Sede,1572,Plataforma,Gotiva
+12615,gotiva-c1572-p02,Unidade 02,1572,Plataforma,Gotiva
+12616,mesotech-c1573-p01,Unidade 01,1573,Câmera/NVR,Mesotech
+12617,mesotech-c1573-p02,Escola Municipal 02,1573,Câmera/NVR,Mesotech
+12618,evos-c1574-p01,Sede,1574,Link dedicado,EVOS
+12619,evos-c1574-p02,Unidade 02,1574,SD-WAN,EVOS
+12620,evos-c1574-p03,Unidade 03,1574,Link dedicado,EVOS
+12621,evos-c1574-p04,Unidade 04,1574,Link dedicado,EVOS
+12622,evos-c1574-p05,Unidade 05,1574,Link dedicado,EVOS
+12623,evos-c1574-p06,Unidade 06,1574,SD-WAN,EVOS
+12624,zaori-c1575-p01,Sede,1575,Plataforma,Zaori Data
+12625,zaori-c1575-p02,Unidade 02,1575,Plataforma,Zaori Data
+12626,evos-c1576-p01,Sede,1576,SD-WAN,EVOS
+12627,evos-c1576-p02,Unidade 02,1576,Link dedicado,EVOS
+12628,evos-c1576-p03,Unidade 03,1576,SD-WAN,EVOS
+12629,evos-c1576-p04,Unidade 04,1576,Link dedicado,EVOS
+12630,evos-c1576-p05,Unidade 05,1576,SD-WAN,EVOS
+12631,evos-c1576-p06,Unidade 06,1576,SD-WAN,EVOS
+12632,evos-c1577-p01,Sede,1577,Link dedicado,EVOS
+12633,evos-c1577-p02,Unidade 02,1577,Link dedicado,EVOS
+12634,evos-c1577-p03,Unidade 03,1577,Link dedicado,EVOS
+12635,evos-c1577-p04,Unidade 04,1577,Link dedicado,EVOS
+12636,evos-c1577-p05,Unidade 05,1577,SD-WAN,EVOS
+12637,evos-c1577-p06,Unidade 06,1577,Link dedicado,EVOS
+12638,zaori-c1578-p01,Sede,1578,Plataforma,Zaori Data
+12639,zaori-c1578-p02,Unidade 02,1578,Plataforma,Zaori Data
+12640,zaori-c1578-p03,Unidade 03,1578,Plataforma,Zaori Data
+12641,evos-c1579-p01,Sede,1579,SD-WAN,EVOS
+12642,evos-c1579-p02,Unidade 02,1579,Link dedicado,EVOS
+12643,evos-c1580-p01,Sede,1580,SD-WAN,EVOS
+12644,evos-c1580-p02,Unidade 02,1580,Link dedicado,EVOS
+12645,evos-c1580-p03,Unidade 03,1580,SD-WAN,EVOS
+12646,evos-c1580-p04,Unidade 04,1580,SD-WAN,EVOS
+12647,evos-c1580-p05,Unidade 05,1580,SD-WAN,EVOS
+12648,evos-c1580-p06,Unidade 06,1580,SD-WAN,EVOS
+12649,evos-c1580-p07,Unidade 07,1580,SD-WAN,EVOS
+12650,evos-c1580-p08,Unidade 08,1580,Link dedicado,EVOS
+12651,evos-c1581-p01,Sede,1581,SD-WAN,EVOS
+12652,evos-c1581-p02,Unidade 02,1581,Link dedicado,EVOS
+12653,evos-c1582-p01,Sede,1582,SD-WAN,EVOS
+12654,evos-c1582-p02,Unidade 02,1582,Link dedicado,EVOS
+12655,evos-c1583-p01,Sede,1583,SD-WAN,EVOS
+12656,gotiva-c1584-p01,Sede,1584,Plataforma,Gotiva
+12657,gotiva-c1584-p02,Unidade 02,1584,Plataforma,Gotiva
+12658,mesotech-c1585-p01,Sede,1585,Controle de acesso,Mesotech
+12659,mesotech-c1585-p02,Unidade 02,1585,Câmera/NVR,Mesotech
+12660,zaori-c1586-p01,Sede,1586,Plataforma,Zaori Data
+12661,zaori-c1586-p02,Unidade 02,1586,Plataforma,Zaori Data
+12662,zaori-c1586-p03,Unidade 03,1586,Plataforma,Zaori Data
+12663,evos-c1587-p01,Sede,1587,SD-WAN,EVOS
+12664,zaori-c1588-p01,Sede,1588,Plataforma,Zaori Data
+12665,zaori-c1588-p02,Unidade 02,1588,Plataforma,Zaori Data
+12666,gotiva-c1589-p01,Sede,1589,Plataforma,Gotiva
+12667,gotiva-c1589-p02,Unidade 02,1589,Plataforma,Gotiva
+12668,mesotech-c1590-p01,Unidade 01,1590,Controle de acesso,Mesotech
+12669,mesotech-c1590-p02,Escola Municipal 02,1590,Controle de acesso,Mesotech
+12670,mesotech-c1590-p03,Unidade 03,1590,Controle de acesso,Mesotech
+12671,mesotech-c1590-p04,Escola Municipal 04,1590,Câmera/NVR,Mesotech
+12672,mesotech-c1590-p05,Escola Municipal 05,1590,Controle de acesso,Mesotech
+12673,mesotech-c1590-p06,Escola Municipal 06,1590,Controle de acesso,Mesotech
+12674,mesotech-c1590-p07,Escola Municipal 07,1590,Câmera/NVR,Mesotech
+12675,mesotech-c1590-p08,Unidade 08,1590,Câmera/NVR,Mesotech
+12676,mesotech-c1590-p09,Escola Municipal 09,1590,Câmera/NVR,Mesotech
+12677,mesotech-c1590-p10,Escola Municipal 10,1590,Câmera/NVR,Mesotech
+12678,mesotech-c1590-p11,Unidade 11,1590,Câmera/NVR,Mesotech
+12679,mesotech-c1590-p12,Escola Municipal 12,1590,Controle de acesso,Mesotech
+12680,mesotech-c1591-p01,Unidade 01,1591,Controle de acesso,Mesotech
+12681,mesotech-c1591-p02,Escola Municipal 02,1591,Câmera/NVR,Mesotech
+12682,mesotech-c1591-p03,Unidade 03,1591,Controle de acesso,Mesotech
+12683,mesotech-c1591-p04,Escola Municipal 04,1591,Câmera/NVR,Mesotech
+12684,mesotech-c1591-p05,Unidade 05,1591,Câmera/NVR,Mesotech
+12685,evos-c1592-p01,Sede,1592,Link dedicado,EVOS
+12686,evos-c1592-p02,Unidade 02,1592,Link dedicado,EVOS
+12687,evos-c1592-p03,Unidade 03,1592,Link dedicado,EVOS
+12688,evos-c1592-p04,Unidade 04,1592,SD-WAN,EVOS
+12689,gotiva-c1593-p01,Sede,1593,Plataforma,Gotiva
+12690,gotiva-c1593-p02,Unidade 02,1593,Plataforma,Gotiva
+12691,mesotech-c1594-p01,Unidade 01,1594,Câmera/NVR,Mesotech
+12692,mesotech-c1594-p02,Escola Municipal 02,1594,Controle de acesso,Mesotech
+12693,mesotech-c1594-p03,Escola Municipal 03,1594,Câmera/NVR,Mesotech
+12694,evos-c1595-p01,Sede,1595,Link dedicado,EVOS
+12695,evos-c1595-p02,Unidade 02,1595,Link dedicado,EVOS
+12696,evos-c1595-p03,Unidade 03,1595,SD-WAN,EVOS
+12697,evos-c1595-p04,Unidade 04,1595,Link dedicado,EVOS
+12698,evos-c1595-p05,Unidade 05,1595,SD-WAN,EVOS
+12699,evos-c1596-p01,Sede,1596,SD-WAN,EVOS
+12700,evos-c1597-p01,Sede,1597,Link dedicado,EVOS
+12701,evos-c1597-p02,Unidade 02,1597,SD-WAN,EVOS
+12702,evos-c1597-p03,Unidade 03,1597,SD-WAN,EVOS
+12703,evos-c1597-p04,Unidade 04,1597,SD-WAN,EVOS
+12704,evos-c1597-p05,Unidade 05,1597,SD-WAN,EVOS
+12705,evos-c1597-p06,Unidade 06,1597,Link dedicado,EVOS
+12706,evos-c1597-p07,Unidade 07,1597,Link dedicado,EVOS
+12707,evos-c1598-p01,Sede,1598,Link dedicado,EVOS
+12708,evos-c1598-p02,Unidade 02,1598,Link dedicado,EVOS
+12709,evos-c1598-p03,Unidade 03,1598,SD-WAN,EVOS
+12710,evos-c1598-p04,Unidade 04,1598,SD-WAN,EVOS
+12711,evos-c1599-p01,Sede,1599,SD-WAN,EVOS
+12712,evos-c1599-p02,Unidade 02,1599,Link dedicado,EVOS
+12713,evos-c1600-p01,Sede,1600,Link dedicado,EVOS
+12714,evos-c1600-p02,Unidade 02,1600,Link dedicado,EVOS

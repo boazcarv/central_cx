@@ -1,0 +1,601 @@
+ID,TITLE,COMPANY_TYPE,INDUSTRY,ADDRESS_CITY,UF_CRM_EMPRESA_GRUPO,UF_CRM_TIPO_CLIENTE,UF_CRM_INICIO_CONTRATO,UF_CRM_PRAZO_MESES,UF_CRM_MENSALIDADE
+1001,CardeiroLog Varejo Ltda,CUSTOMER,Dados e monitoramento,Macaíba,Zaori Data,Privado,2022-02-26T00:00:00-03:00,24,1949.10|BRL
+1002,VentoNorte Engenharia Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2019-03-21T00:00:00-03:00,12,755.11|BRL
+1003,Câmara Municipal de Alto da Brisa,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Público,2021-06-12T00:00:00-03:00,36,1004.93|BRL
+1004,Secretaria de Educação de Boqueirão Azul,CUSTOMER,Conectividade,Assú,EVOS,Público,2020-04-23T00:00:00-03:00,36,457.56|BRL
+1005,RecifeVida Logística Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2023-04-08T00:00:00-03:00,12,480.91|BRL
+1006,BrisaTec Engenharia Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2026-07-07T00:00:00-03:00,12,789.89|BRL
+1007,PotengiSul Varejo Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2019-03-19T00:00:00-03:00,24,1180.99|BRL
+1008,LagoaMar Educação Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2021-09-06T00:00:00-03:00,12,1161.41|BRL
+1009,FarolPrime Engenharia Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2025-10-24T00:00:00-03:00,12,2360.59|BRL
+1010,Secretaria de Saúde de Barra Nova,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Público,2024-02-27T00:00:00-03:00,24,399.24|BRL
+1011,Secretaria de Saúde de Boa Ventura,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2024-03-17T00:00:00-03:00,12,1843.32|BRL
+1012,Secretaria de Educação de Baixio Grande,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2022-11-12T00:00:00-03:00,12,953.90|BRL
+1013,PotengiLog Educação Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2021-04-18T00:00:00-03:00,36,2465.97|BRL
+1014,Secretaria de Educação de Vila Serena,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Público,2025-06-23T00:00:00-03:00,36,1354.31|BRL
+1015,BrisaAgro Educação Ltda,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Privado,2026-06-04T00:00:00-03:00,12,1189.30|BRL
+1016,MaréSul Engenharia Ltda,CUSTOMER,Pesquisas,Pau dos Ferros,Instituto Affare,Privado,2020-05-12T00:00:00-03:00,36,1213.37|BRL
+1017,PotengiMar Comércio Ltda,CUSTOMER,Videomonitoramento,Natal,Mesotech,Privado,2021-06-17T00:00:00-03:00,12,2444.85|BRL
+1018,OiticicaLog Energia Ltda,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Privado,2023-05-06T00:00:00-03:00,36,1191.96|BRL
+1019,Ministério Público Fictício 24,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2026-07-17T00:00:00-03:00,24,2657.56|BRL
+1020,Procuradoria Fictícia 18,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2025-03-07T00:00:00-03:00,24,6031.66|BRL
+1021,Tribunal Regional Fictício 14,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2025-11-10T00:00:00-03:00,24,6221.51|BRL
+1022,OiticicaMed Saúde Ltda,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Privado,2020-08-11T00:00:00-03:00,24,3421.58|BRL
+1023,Instituto de Previdência de Riacho Verde,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2021-11-30T00:00:00-03:00,12,549.88|BRL
+1024,Secretaria de Saúde de Cruzeta Nova,CUSTOMER,Conectividade,Natal,EVOS,Público,2023-10-01T00:00:00-03:00,12,1373.30|BRL
+1025,Defensoria Fictícia 4,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2023-12-06T00:00:00-03:00,24,6022.92|BRL
+1026,MaréLog Saúde Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2025-09-12T00:00:00-03:00,12,1456.20|BRL
+1027,Secretaria de Educação de Riacho Verde,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2025-08-14T00:00:00-03:00,24,523.09|BRL
+1028,CardeiroTec Varejo Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2019-03-16T00:00:00-03:00,12,1416.00|BRL
+1029,RecifeMar Varejo Ltda,CUSTOMER,Videomonitoramento,Assú,Mesotech,Privado,2021-06-27T00:00:00-03:00,12,1572.75|BRL
+1030,Secretaria de Educação de Barra Nova,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2025-06-02T00:00:00-03:00,12,2556.45|BRL
+1031,AreiaPrime Varejo Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2019-05-11T00:00:00-03:00,24,1966.90|BRL
+1032,Procuradoria Fictícia 11,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2020-08-01T00:00:00-03:00,12,559.35|BRL
+1033,Prefeitura Municipal de Baixio Grande,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Público,2022-09-19T00:00:00-03:00,12,1693.24|BRL
+1034,Autarquia de Trânsito de Cruzeta Nova,CUSTOMER,Videomonitoramento,Natal,Mesotech,Público,2022-06-30T00:00:00-03:00,24,616.80|BRL
+1035,PotengiPrime Comércio Ltda,CUSTOMER,Pesquisas,Assú,Instituto Affare,Privado,2025-05-09T00:00:00-03:00,24,698.06|BRL
+1036,FarolLab Engenharia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2025-08-20T00:00:00-03:00,24,765.50|BRL
+1037,Secretaria de Saúde de Lagoa Funda,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2024-05-09T00:00:00-03:00,24,1047.12|BRL
+1038,Autarquia de Trânsito de Serra do Vento,CUSTOMER,Conectividade,Caicó,EVOS,Público,2024-04-16T00:00:00-03:00,12,3480.15|BRL
+1039,LagoaPrime Comércio Ltda,CUSTOMER,Videomonitoramento,Natal,Mesotech,Privado,2020-03-11T00:00:00-03:00,36,587.94|BRL
+1040,Autarquia de Trânsito de Várzea Bonita,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2023-08-07T00:00:00-03:00,24,609.43|BRL
+1041,AreiaMed Comércio Ltda,CUSTOMER,Dados e monitoramento,Mossoró,Zaori Data,Privado,2025-06-20T00:00:00-03:00,12,4837.15|BRL
+1042,Ministério Público Fictício 23,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2024-01-05T00:00:00-03:00,36,7772.46|BRL
+1043,JangadaTec Engenharia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2022-05-02T00:00:00-03:00,24,3777.02|BRL
+1044,VentoLab Logística Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2020-08-08T00:00:00-03:00,12,1005.55|BRL
+1045,OiticicaSul Saúde Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2025-11-06T00:00:00-03:00,12,2059.80|BRL
+1046,Câmara Municipal de Poço Doce,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2020-05-27T00:00:00-03:00,24,2055.86|BRL
+1047,VentoMed Educação Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2024-02-16T00:00:00-03:00,24,1571.77|BRL
+1048,JangadaLab Logística Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2025-07-18T00:00:00-03:00,24,2183.12|BRL
+1049,Secretaria de Educação de Monte Alvo,CUSTOMER,Pesquisas,Caicó,Instituto Affare,Público,2022-01-22T00:00:00-03:00,12,3388.27|BRL
+1050,Procuradoria Fictícia 20,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2024-06-22T00:00:00-03:00,12,3609.61|BRL
+1051,Câmara Municipal de Porto Calmo,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Público,2022-10-19T00:00:00-03:00,24,2213.09|BRL
+1052,JangadaNet Logística Ltda,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Privado,2024-05-12T00:00:00-03:00,12,4773.66|BRL
+1053,Defensoria Fictícia 25,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2024-08-03T00:00:00-03:00,12,5255.77|BRL
+1054,Defensoria Fictícia 6,CUSTOMER,IA para setor público,São Gonçalo do Amarante,Gotiva,Público,2024-07-13T00:00:00-03:00,24,3716.18|BRL
+1055,MandacaruNorte Indústria Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2023-11-20T00:00:00-03:00,24,2184.17|BRL
+1056,AreiaAgro Logística Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2020-12-21T00:00:00-03:00,24,2065.73|BRL
+1057,SolAgro Logística Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2022-03-14T00:00:00-03:00,12,753.36|BRL
+1058,SalinaTec Engenharia Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2025-08-13T00:00:00-03:00,24,1886.26|BRL
+1059,AreiaNorte Indústria Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2020-02-16T00:00:00-03:00,12,1517.41|BRL
+1060,PotengiPrime Engenharia Ltda,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Privado,2019-03-06T00:00:00-03:00,12,973.74|BRL
+1061,CoralMed Logística Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2026-02-13T00:00:00-03:00,12,1821.76|BRL
+1062,LagoaMax Saúde Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2026-05-22T00:00:00-03:00,12,1395.49|BRL
+1063,Instituto de Previdência de Serra do Vento,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2019-11-01T00:00:00-03:00,36,1214.30|BRL
+1064,JangadaMar Comércio Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2019-05-31T00:00:00-03:00,12,1783.80|BRL
+1065,AreiaSul Saúde Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2023-10-28T00:00:00-03:00,36,2438.56|BRL
+1066,FarolMed Varejo Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2022-12-09T00:00:00-03:00,36,2751.14|BRL
+1067,Procuradoria Fictícia 22,CUSTOMER,Dados e monitoramento,Mossoró,Zaori Data,Público,2021-08-26T00:00:00-03:00,24,2904.12|BRL
+1068,FarolTec Educação Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2022-09-27T00:00:00-03:00,12,2332.86|BRL
+1069,CardeiroNorte Saúde Ltda,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Privado,2021-10-27T00:00:00-03:00,12,5275.14|BRL
+1070,AreiaNorte Educação Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2021-03-04T00:00:00-03:00,12,828.06|BRL
+1071,Secretaria de Educação de Serra do Vento,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Público,2024-05-16T00:00:00-03:00,12,1141.16|BRL
+1072,JangadaNorte Logística Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2025-11-08T00:00:00-03:00,24,529.27|BRL
+1073,OiticicaLog Engenharia Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2020-09-07T00:00:00-03:00,36,1736.51|BRL
+1074,SalinaPrime Logística Ltda,CUSTOMER,Videomonitoramento,Assú,Mesotech,Privado,2020-12-11T00:00:00-03:00,12,801.06|BRL
+1075,Instituto de Previdência de Baixio Grande,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2025-05-20T00:00:00-03:00,12,2899.08|BRL
+1076,SolVida Educação Ltda,CUSTOMER,Pesquisas,Assú,Instituto Affare,Privado,2025-05-10T00:00:00-03:00,24,2919.37|BRL
+1077,Ministério Público Fictício 29,CUSTOMER,IA para setor público,Pau dos Ferros,Gotiva,Público,2021-03-24T00:00:00-03:00,36,3397.67|BRL
+1078,RecifeAgro Indústria Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2021-05-09T00:00:00-03:00,12,2072.72|BRL
+1079,Secretaria de Educação de Lajedo Manso,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2025-12-19T00:00:00-03:00,24,874.15|BRL
+1080,Instituto de Previdência de Cruzeta Nova,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2020-11-20T00:00:00-03:00,24,5181.86|BRL
+1081,SolLab Logística Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2023-10-31T00:00:00-03:00,24,1562.10|BRL
+1082,Ministério Público Fictício 22,CUSTOMER,IA para setor público,Assú,Gotiva,Público,2021-04-21T00:00:00-03:00,12,4667.14|BRL
+1083,MandacaruMax Indústria Ltda,CUSTOMER,Pesquisas,São Gonçalo do Amarante,Instituto Affare,Privado,2019-11-15T00:00:00-03:00,12,1420.62|BRL
+1084,RecifeMar Educação Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2020-07-08T00:00:00-03:00,24,2141.19|BRL
+1085,VentoNet Comércio Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2024-09-06T00:00:00-03:00,12,2506.82|BRL
+1086,Câmara Municipal de Boa Ventura,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Público,2021-11-12T00:00:00-03:00,12,4689.82|BRL
+1087,VentoVida Educação Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2026-06-25T00:00:00-03:00,24,2749.35|BRL
+1088,Autarquia de Trânsito de Pedra Clara,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2019-07-14T00:00:00-03:00,24,4568.43|BRL
+1089,Tribunal Regional Fictício 11,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2026-01-30T00:00:00-03:00,36,988.86|BRL
+1090,Secretaria de Saúde de Pedra Clara,CUSTOMER,Conectividade,Assú,EVOS,Público,2021-09-09T00:00:00-03:00,12,2790.63|BRL
+1091,Procuradoria Fictícia 28,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2021-12-21T00:00:00-03:00,12,482.56|BRL
+1092,Prefeitura Municipal de Boqueirão Azul,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Público,2025-01-19T00:00:00-03:00,12,3327.22|BRL
+1093,Secretaria de Educação de Areal do Oeste,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2020-09-25T00:00:00-03:00,24,1549.90|BRL
+1094,MaréMar Comércio Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2025-01-31T00:00:00-03:00,12,2131.25|BRL
+1095,Ministério Público Fictício 21,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2024-10-08T00:00:00-03:00,24,2797.29|BRL
+1096,CoralMed Varejo Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2023-05-27T00:00:00-03:00,24,1989.85|BRL
+1097,OiticicaLab Comércio Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2020-09-14T00:00:00-03:00,12,1505.93|BRL
+1098,SalinaMed Logística Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2025-10-17T00:00:00-03:00,24,1664.00|BRL
+1099,Prefeitura Municipal de Várzea Bonita,CUSTOMER,Conectividade,Natal,EVOS,Público,2026-01-07T00:00:00-03:00,12,6885.92|BRL
+1100,Defensoria Fictícia 5,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2023-10-02T00:00:00-03:00,12,3437.06|BRL
+1101,MandacaruLab Logística Ltda,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Privado,2020-11-05T00:00:00-03:00,12,1939.02|BRL
+1102,Prefeitura Municipal de Poço Doce,CUSTOMER,Conectividade,Caicó,EVOS,Público,2020-02-02T00:00:00-03:00,12,363.63|BRL
+1103,Prefeitura Municipal de Alto da Brisa,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2025-06-18T00:00:00-03:00,12,1153.81|BRL
+1104,SerraPrime Energia Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2022-06-17T00:00:00-03:00,12,3348.52|BRL
+1105,Tribunal Regional Fictício 8,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2019-12-07T00:00:00-03:00,12,914.57|BRL
+1106,Câmara Municipal de Baixio Grande,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2021-11-12T00:00:00-03:00,36,2647.34|BRL
+1107,CardeiroLog Indústria Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2022-09-16T00:00:00-03:00,12,634.16|BRL
+1108,BrisaNet Saúde Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2020-12-05T00:00:00-03:00,24,2038.31|BRL
+1109,Secretaria de Saúde de Campo Alegre do Norte,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2022-07-24T00:00:00-03:00,24,864.65|BRL
+1110,MandacaruVida Varejo Ltda,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Privado,2020-02-02T00:00:00-03:00,24,1627.71|BRL
+1111,AreiaLog Engenharia Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2023-08-12T00:00:00-03:00,24,2154.14|BRL
+1112,Tribunal Regional Fictício 9,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Público,2025-01-21T00:00:00-03:00,12,587.49|BRL
+1113,AreiaLab Saúde Ltda,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Privado,2022-09-05T00:00:00-03:00,12,1037.69|BRL
+1114,SolMar Energia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2019-04-13T00:00:00-03:00,12,699.93|BRL
+1115,Defensoria Fictícia 22,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2025-11-30T00:00:00-03:00,24,3054.26|BRL
+1116,Procuradoria Fictícia 8,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2021-07-21T00:00:00-03:00,12,2950.86|BRL
+1117,Procuradoria Fictícia 16,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Público,2019-04-04T00:00:00-03:00,36,1221.29|BRL
+1118,OiticicaNorte Logística Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2021-10-29T00:00:00-03:00,24,783.66|BRL
+1119,Câmara Municipal de Serra do Vento,CUSTOMER,Videomonitoramento,Natal,Mesotech,Público,2021-03-01T00:00:00-03:00,36,2617.43|BRL
+1120,CoralMed Energia Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2023-02-04T00:00:00-03:00,24,557.82|BRL
+1121,PotengiAgro Varejo Ltda,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Privado,2025-12-06T00:00:00-03:00,12,888.99|BRL
+1122,DunaAgro Engenharia Ltda,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Privado,2025-06-21T00:00:00-03:00,12,3339.72|BRL
+1123,Defensoria Fictícia 23,CUSTOMER,IA para setor público,João Câmara,Gotiva,Público,2025-10-30T00:00:00-03:00,24,4617.05|BRL
+1124,Instituto de Previdência de Vila Serena,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Público,2025-08-21T00:00:00-03:00,12,1777.60|BRL
+1125,Autarquia de Trânsito de Santa Aurora,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2025-05-10T00:00:00-03:00,12,721.02|BRL
+1126,Tribunal Regional Fictício 25,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Público,2023-11-21T00:00:00-03:00,12,1133.42|BRL
+1127,JangadaNorte Saúde Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2020-05-29T00:00:00-03:00,12,5173.73|BRL
+1128,SolNet Engenharia Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2022-01-18T00:00:00-03:00,12,867.44|BRL
+1129,Prefeitura Municipal de Barra Nova,CUSTOMER,Conectividade,Natal,EVOS,Público,2025-05-06T00:00:00-03:00,12,1489.99|BRL
+1130,Prefeitura Municipal de Serra do Vento,CUSTOMER,Conectividade,Assú,EVOS,Público,2025-06-10T00:00:00-03:00,12,1200.16|BRL
+1131,MandacaruAgro Educação Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2023-02-12T00:00:00-03:00,12,2271.27|BRL
+1132,CoralMar Engenharia Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2025-07-15T00:00:00-03:00,24,2014.73|BRL
+1133,Instituto de Previdência de Porto Calmo,CUSTOMER,Conectividade,Caicó,EVOS,Público,2022-11-22T00:00:00-03:00,12,1329.81|BRL
+1134,Ministério Público Fictício 11,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2025-10-23T00:00:00-03:00,24,3277.23|BRL
+1135,DunaSul Energia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2024-11-22T00:00:00-03:00,12,1117.49|BRL
+1136,RecifeNet Energia Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2022-02-09T00:00:00-03:00,12,2410.31|BRL
+1137,CoralMax Indústria Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2025-03-13T00:00:00-03:00,12,6014.62|BRL
+1138,DunaPrime Saúde Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2022-04-12T00:00:00-03:00,24,2282.73|BRL
+1139,Instituto de Previdência de Lajedo Manso,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2019-10-13T00:00:00-03:00,24,1909.19|BRL
+1140,OiticicaAgro Engenharia Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2025-11-08T00:00:00-03:00,24,2457.49|BRL
+1141,Secretaria de Saúde de Santa Aurora,CUSTOMER,Dados e monitoramento,Mossoró,Zaori Data,Público,2021-12-11T00:00:00-03:00,12,3454.35|BRL
+1142,Secretaria de Educação de Campo Alegre do Norte,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Público,2020-05-04T00:00:00-03:00,24,3064.60|BRL
+1143,Procuradoria Fictícia 23,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2021-11-03T00:00:00-03:00,24,4399.86|BRL
+1144,Autarquia de Trânsito de Poço Doce,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2023-02-18T00:00:00-03:00,24,1150.94|BRL
+1145,JangadaLog Indústria Ltda,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Privado,2022-12-26T00:00:00-03:00,36,1159.29|BRL
+1146,Secretaria de Saúde de Vila Serena,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2022-12-13T00:00:00-03:00,24,3814.18|BRL
+1147,FarolPrime Indústria Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2021-11-26T00:00:00-03:00,12,430.29|BRL
+1148,RecifeMar Indústria Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2026-04-13T00:00:00-03:00,24,1516.50|BRL
+1149,Procuradoria Fictícia 19,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Público,2022-06-28T00:00:00-03:00,24,812.62|BRL
+1150,Câmara Municipal de Pedra Clara,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2026-04-06T00:00:00-03:00,36,821.72|BRL
+1151,VentoSul Educação Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2023-12-20T00:00:00-03:00,12,1764.00|BRL
+1152,CajueiroMar Saúde Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2022-07-03T00:00:00-03:00,12,1232.26|BRL
+1153,Ministério Público Fictício 3,CUSTOMER,IA para setor público,São Gonçalo do Amarante,Gotiva,Público,2021-12-06T00:00:00-03:00,24,3566.10|BRL
+1154,Procuradoria Fictícia 6,CUSTOMER,Conectividade,Caicó,EVOS,Público,2022-06-22T00:00:00-03:00,12,1150.09|BRL
+1155,Prefeitura Municipal de Campo Alegre do Norte,CUSTOMER,Dados e monitoramento,Macaíba,Zaori Data,Público,2024-04-22T00:00:00-03:00,12,2607.34|BRL
+1156,Ministério Público Fictício 8,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2022-12-03T00:00:00-03:00,24,2250.89|BRL
+1157,Secretaria de Saúde de Serra do Vento,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2021-12-28T00:00:00-03:00,12,570.41|BRL
+1158,MandacaruAgro Saúde Ltda,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Privado,2026-06-06T00:00:00-03:00,12,2098.93|BRL
+1159,JangadaAgro Varejo Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2022-10-13T00:00:00-03:00,36,634.17|BRL
+1160,MandacaruLog Engenharia Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2025-04-07T00:00:00-03:00,12,3529.92|BRL
+1161,BrisaAgro Comércio Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2019-11-10T00:00:00-03:00,24,763.28|BRL
+1162,FarolMax Indústria Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2022-07-17T00:00:00-03:00,12,3746.27|BRL
+1163,SalinaPrime Comércio Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2021-02-24T00:00:00-03:00,36,1606.06|BRL
+1164,Prefeitura Municipal de Vila Serena,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Público,2025-02-03T00:00:00-03:00,24,1137.98|BRL
+1165,Secretaria de Saúde de Lajedo Manso,CUSTOMER,Conectividade,Santa Cruz,EVOS,Público,2020-10-18T00:00:00-03:00,36,885.76|BRL
+1166,Câmara Municipal de Sítio Novo do Leste,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Público,2026-01-28T00:00:00-03:00,36,902.01|BRL
+1167,Autarquia de Trânsito de Boqueirão Azul,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2025-03-01T00:00:00-03:00,24,1247.90|BRL
+1168,Prefeitura Municipal de Santa Aurora,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Público,2022-08-10T00:00:00-03:00,12,669.34|BRL
+1169,BrisaNorte Saúde Ltda,CUSTOMER,Dados e monitoramento,João Câmara,Zaori Data,Privado,2021-02-01T00:00:00-03:00,24,968.83|BRL
+1170,JangadaMar Indústria Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2019-01-29T00:00:00-03:00,12,874.90|BRL
+1171,SolAgro Educação Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2022-07-25T00:00:00-03:00,24,4028.62|BRL
+1172,SerraTec Varejo Ltda,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Privado,2021-02-07T00:00:00-03:00,24,1814.72|BRL
+1173,Prefeitura Municipal de Cruzeta Nova,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2025-12-16T00:00:00-03:00,24,1582.22|BRL
+1174,Autarquia de Trânsito de Boa Ventura,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2023-05-20T00:00:00-03:00,12,1512.49|BRL
+1175,DunaNorte Comércio Ltda,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Privado,2021-07-25T00:00:00-03:00,24,1951.84|BRL
+1176,SalinaNorte Logística Ltda,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Privado,2021-05-16T00:00:00-03:00,36,6008.15|BRL
+1177,Ministério Público Fictício 6,CUSTOMER,IA para setor público,Macaíba,Gotiva,Público,2019-12-09T00:00:00-03:00,12,6298.70|BRL
+1178,BrisaMar Energia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2025-03-25T00:00:00-03:00,12,2039.02|BRL
+1179,MandacaruMar Energia Ltda,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Privado,2019-03-10T00:00:00-03:00,12,2650.25|BRL
+1180,Autarquia de Trânsito de Riacho Verde,CUSTOMER,Conectividade,Assú,EVOS,Público,2020-08-21T00:00:00-03:00,24,3396.17|BRL
+1181,MaréMax Educação Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2023-11-17T00:00:00-03:00,24,5279.59|BRL
+1182,SolMar Indústria Ltda,CUSTOMER,Videomonitoramento,Assú,Mesotech,Privado,2021-08-23T00:00:00-03:00,12,1350.24|BRL
+1183,Procuradoria Fictícia 9,CUSTOMER,IA para setor público,São Gonçalo do Amarante,Gotiva,Público,2020-09-17T00:00:00-03:00,36,2800.87|BRL
+1184,Instituto de Previdência de Boa Ventura,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2021-12-25T00:00:00-03:00,12,1494.26|BRL
+1185,MandacaruMed Comércio Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2021-06-05T00:00:00-03:00,12,4785.38|BRL
+1186,MaréMed Engenharia Ltda,CUSTOMER,Pesquisas,Caicó,Instituto Affare,Privado,2020-11-06T00:00:00-03:00,12,1159.40|BRL
+1187,Ministério Público Fictício 13,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2026-06-02T00:00:00-03:00,12,576.49|BRL
+1188,PotengiLog Indústria Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2024-11-01T00:00:00-03:00,12,733.28|BRL
+1189,PotengiLab Saúde Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2021-08-18T00:00:00-03:00,12,2155.43|BRL
+1190,Procuradoria Fictícia 27,CUSTOMER,IA para setor público,Macaíba,Gotiva,Público,2024-05-18T00:00:00-03:00,36,3126.03|BRL
+1191,Autarquia de Trânsito de Sítio Novo do Leste,CUSTOMER,Videomonitoramento,Natal,Mesotech,Público,2024-10-18T00:00:00-03:00,36,520.43|BRL
+1192,FarolLog Educação Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2022-03-09T00:00:00-03:00,12,3664.10|BRL
+1193,CoralVida Comércio Ltda,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Privado,2025-03-07T00:00:00-03:00,36,1535.69|BRL
+1194,Prefeitura Municipal de Areal do Oeste,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2025-06-23T00:00:00-03:00,24,3087.86|BRL
+1195,Defensoria Fictícia 16,CUSTOMER,IA para setor público,Santa Cruz,Gotiva,Público,2022-07-15T00:00:00-03:00,36,4029.12|BRL
+1196,FarolSul Logística Ltda,CUSTOMER,Videomonitoramento,Natal,Mesotech,Privado,2019-11-13T00:00:00-03:00,12,1026.34|BRL
+1197,SalinaLab Indústria Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2026-04-14T00:00:00-03:00,12,1279.13|BRL
+1198,RecifeTec Varejo Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2023-03-13T00:00:00-03:00,24,4232.05|BRL
+1199,LagoaTec Energia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2023-05-02T00:00:00-03:00,12,1478.55|BRL
+1200,Ministério Público Fictício 9,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2025-08-18T00:00:00-03:00,24,3178.67|BRL
+1201,Câmara Municipal de Lajedo Manso,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2023-02-26T00:00:00-03:00,12,1786.33|BRL
+1202,Autarquia de Trânsito de Lagoa Funda,CUSTOMER,Dados e monitoramento,Macaíba,Zaori Data,Público,2021-08-12T00:00:00-03:00,12,5681.46|BRL
+1203,Procuradoria Fictícia 5,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2020-01-19T00:00:00-03:00,12,4559.47|BRL
+1204,CardeiroVida Logística Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2025-09-13T00:00:00-03:00,24,2464.78|BRL
+1205,JangadaSul Varejo Ltda,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Privado,2019-01-10T00:00:00-03:00,12,1703.18|BRL
+1206,Prefeitura Municipal de Riacho Verde,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Público,2021-04-20T00:00:00-03:00,36,735.78|BRL
+1207,Câmara Municipal de Várzea Bonita,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Público,2023-12-24T00:00:00-03:00,24,1301.44|BRL
+1208,Procuradoria Fictícia 25,CUSTOMER,IA para setor público,Assú,Gotiva,Público,2020-01-19T00:00:00-03:00,12,7411.38|BRL
+1209,MandacaruLab Saúde Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2021-10-15T00:00:00-03:00,36,426.30|BRL
+1210,Secretaria de Educação de Cruzeta Nova,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2025-02-06T00:00:00-03:00,24,739.16|BRL
+1211,FarolLab Comércio Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2019-01-10T00:00:00-03:00,12,2997.64|BRL
+1212,Autarquia de Trânsito de Alto da Brisa,CUSTOMER,Conectividade,Assú,EVOS,Público,2021-10-13T00:00:00-03:00,12,4157.36|BRL
+1213,Instituto de Previdência de Sítio Novo do Leste,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2021-08-30T00:00:00-03:00,12,632.22|BRL
+1214,Câmara Municipal de Riacho Verde,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2020-01-27T00:00:00-03:00,12,634.48|BRL
+1215,BrisaNorte Energia Ltda,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Privado,2025-05-24T00:00:00-03:00,36,1828.40|BRL
+1216,MaréNet Varejo Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2022-02-07T00:00:00-03:00,24,1325.99|BRL
+1217,Defensoria Fictícia 18,CUSTOMER,IA para setor público,João Câmara,Gotiva,Público,2021-02-19T00:00:00-03:00,24,2518.57|BRL
+1218,Tribunal Regional Fictício 26,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2019-09-15T00:00:00-03:00,24,1689.44|BRL
+1219,CajueiroNorte Engenharia Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2026-05-09T00:00:00-03:00,12,1254.22|BRL
+1220,JangadaLab Saúde Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2022-08-08T00:00:00-03:00,12,2678.24|BRL
+1221,Secretaria de Saúde de Porto Calmo,CUSTOMER,Conectividade,Natal,EVOS,Público,2025-09-02T00:00:00-03:00,12,1087.91|BRL
+1222,Secretaria de Saúde de Várzea Bonita,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2024-08-26T00:00:00-03:00,24,2539.03|BRL
+1223,LagoaMax Engenharia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2022-08-19T00:00:00-03:00,36,473.17|BRL
+1224,MandacaruPrime Varejo Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2023-07-21T00:00:00-03:00,36,4072.82|BRL
+1225,Tribunal Regional Fictício 5,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2025-01-04T00:00:00-03:00,24,783.08|BRL
+1226,MandacaruVida Saúde Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2025-10-02T00:00:00-03:00,12,2284.89|BRL
+1227,Câmara Municipal de Barra Nova,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2021-08-22T00:00:00-03:00,36,1621.94|BRL
+1228,LagoaLab Energia Ltda,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Privado,2023-01-16T00:00:00-03:00,12,3215.46|BRL
+1229,VentoAgro Comércio Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2021-06-24T00:00:00-03:00,12,4377.64|BRL
+1230,MaréSul Varejo Ltda,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Privado,2020-09-15T00:00:00-03:00,12,3466.96|BRL
+1231,JangadaVida Saúde Ltda,CUSTOMER,Pesquisas,Caicó,Instituto Affare,Privado,2026-04-02T00:00:00-03:00,12,1195.89|BRL
+1232,Procuradoria Fictícia 13,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2024-09-04T00:00:00-03:00,24,1665.98|BRL
+1233,DunaTec Saúde Ltda,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Privado,2024-08-08T00:00:00-03:00,24,4573.04|BRL
+1234,LagoaTec Logística Ltda,CUSTOMER,Pesquisas,Parnamirim,Instituto Affare,Privado,2019-09-28T00:00:00-03:00,12,1039.56|BRL
+1235,CardeiroSul Varejo Ltda,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Privado,2021-04-11T00:00:00-03:00,12,3850.90|BRL
+1236,Autarquia de Trânsito de Campo Alegre do Norte,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2021-12-14T00:00:00-03:00,24,646.72|BRL
+1237,SerraPrime Varejo Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2023-05-28T00:00:00-03:00,36,1883.36|BRL
+1238,JangadaMax Engenharia Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2019-05-15T00:00:00-03:00,24,524.54|BRL
+1239,Tribunal Regional Fictício 18,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Público,2025-02-13T00:00:00-03:00,12,4441.74|BRL
+1240,SerraMar Saúde Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2023-08-10T00:00:00-03:00,24,1972.60|BRL
+1241,CoralSul Engenharia Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2021-08-30T00:00:00-03:00,36,7078.39|BRL
+1242,Prefeitura Municipal de Pedra Clara,CUSTOMER,Dados e monitoramento,João Câmara,Zaori Data,Público,2026-09-26T00:00:00-03:00,36,2113.04|BRL
+1243,SolMax Saúde Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2026-01-28T00:00:00-03:00,12,1741.67|BRL
+1244,Tribunal Regional Fictício 1,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Público,2026-02-05T00:00:00-03:00,24,5417.23|BRL
+1245,Câmara Municipal de Vila Serena,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Público,2022-09-13T00:00:00-03:00,24,2698.34|BRL
+1246,Secretaria de Educação de Santa Aurora,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Público,2021-04-06T00:00:00-03:00,24,3788.67|BRL
+1247,SalinaVida Saúde Ltda,CUSTOMER,Dados e monitoramento,Macaíba,Zaori Data,Privado,2026-02-08T00:00:00-03:00,12,3132.49|BRL
+1248,Defensoria Fictícia 19,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Público,2024-08-16T00:00:00-03:00,24,2162.69|BRL
+1249,Câmara Municipal de Cruzeta Nova,CUSTOMER,Pesquisas,Pau dos Ferros,Instituto Affare,Público,2025-03-05T00:00:00-03:00,24,2547.08|BRL
+1250,SolLog Indústria Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2024-11-27T00:00:00-03:00,12,371.00|BRL
+1251,Autarquia de Trânsito de Barra Nova,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2025-12-21T00:00:00-03:00,36,1942.03|BRL
+1252,PotengiLab Energia Ltda,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Privado,2026-05-07T00:00:00-03:00,12,2104.03|BRL
+1253,Tribunal Regional Fictício 28,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2025-12-09T00:00:00-03:00,12,6953.17|BRL
+1254,SerraPrime Engenharia Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2019-01-31T00:00:00-03:00,24,4820.68|BRL
+1255,BrisaLab Comércio Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2025-05-31T00:00:00-03:00,24,2100.67|BRL
+1256,LagoaPrime Varejo Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2025-06-14T00:00:00-03:00,24,2272.05|BRL
+1257,Autarquia de Trânsito de Areal do Oeste,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Público,2022-05-05T00:00:00-03:00,36,3566.70|BRL
+1258,DunaPrime Comércio Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2024-05-25T00:00:00-03:00,36,2289.12|BRL
+1259,MaréLog Logística Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2022-12-10T00:00:00-03:00,36,2240.26|BRL
+1260,Tribunal Regional Fictício 19,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2021-10-30T00:00:00-03:00,36,2993.93|BRL
+1261,SolMar Educação Ltda,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Privado,2023-03-24T00:00:00-03:00,12,5260.76|BRL
+1262,CajueiroMar Varejo Ltda,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Privado,2019-11-08T00:00:00-03:00,36,979.58|BRL
+1263,JangadaNet Comércio Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2024-07-17T00:00:00-03:00,24,2822.70|BRL
+1264,DunaMax Engenharia Ltda,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Privado,2024-04-09T00:00:00-03:00,24,1472.62|BRL
+1265,Secretaria de Saúde de Monte Alvo,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Público,2024-09-30T00:00:00-03:00,12,4003.48|BRL
+1266,AreiaLab Logística Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2026-06-12T00:00:00-03:00,24,1636.34|BRL
+1267,VentoLog Varejo Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2025-03-10T00:00:00-03:00,24,1710.20|BRL
+1268,JangadaLog Engenharia Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2024-12-14T00:00:00-03:00,24,3236.91|BRL
+1269,SalinaVida Varejo Ltda,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Privado,2021-01-08T00:00:00-03:00,24,2193.49|BRL
+1270,Defensoria Fictícia 21,CUSTOMER,IA para setor público,Parnamirim,Gotiva,Público,2021-09-13T00:00:00-03:00,12,7248.25|BRL
+1271,CardeiroAgro Saúde Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2021-10-06T00:00:00-03:00,12,2037.51|BRL
+1272,Secretaria de Educação de Pedra Clara,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2020-04-25T00:00:00-03:00,12,12613.45|BRL
+1273,Ministério Público Fictício 2,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2026-05-08T00:00:00-03:00,12,3273.47|BRL
+1274,Tribunal Regional Fictício 6,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2025-10-02T00:00:00-03:00,12,5920.34|BRL
+1275,FarolPrime Energia Ltda,CUSTOMER,Dados e monitoramento,Parnamirim,Zaori Data,Privado,2025-09-04T00:00:00-03:00,12,4226.91|BRL
+1276,Secretaria de Saúde de Sítio Novo do Leste,CUSTOMER,Conectividade,Santa Cruz,EVOS,Público,2022-09-21T00:00:00-03:00,36,2776.54|BRL
+1277,Instituto de Previdência de Santa Aurora,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2023-03-27T00:00:00-03:00,12,778.97|BRL
+1278,Instituto de Previdência de Várzea Bonita,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Público,2023-07-05T00:00:00-03:00,24,4876.72|BRL
+1279,Procuradoria Fictícia 15,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2021-11-09T00:00:00-03:00,12,785.76|BRL
+1280,OiticicaNorte Varejo Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2024-11-11T00:00:00-03:00,24,4068.84|BRL
+1281,JangadaLog Comércio Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2019-10-30T00:00:00-03:00,12,3449.81|BRL
+1282,Procuradoria Fictícia 7,CUSTOMER,IA para setor público,Pau dos Ferros,Gotiva,Público,2022-12-19T00:00:00-03:00,12,3702.78|BRL
+1283,DunaLab Saúde Ltda,CUSTOMER,Pesquisas,João Câmara,Instituto Affare,Privado,2022-09-24T00:00:00-03:00,12,2716.88|BRL
+1284,MandacaruTec Engenharia Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2019-05-09T00:00:00-03:00,24,1356.31|BRL
+1285,VentoLab Energia Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2023-02-25T00:00:00-03:00,12,814.70|BRL
+1286,CardeiroLog Saúde Ltda,CUSTOMER,Videomonitoramento,Assú,Mesotech,Privado,2022-01-11T00:00:00-03:00,24,790.12|BRL
+1287,VentoNet Educação Ltda,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Privado,2023-01-10T00:00:00-03:00,12,816.95|BRL
+1288,SalinaMax Indústria Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2020-02-10T00:00:00-03:00,36,1806.04|BRL
+1289,Secretaria de Saúde de Areal do Oeste,CUSTOMER,Pesquisas,São Gonçalo do Amarante,Instituto Affare,Público,2021-08-30T00:00:00-03:00,12,1495.87|BRL
+1290,Câmara Municipal de Santa Aurora,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2025-11-21T00:00:00-03:00,24,810.00|BRL
+1291,Ministério Público Fictício 20,CUSTOMER,IA para setor público,Pau dos Ferros,Gotiva,Público,2020-08-11T00:00:00-03:00,24,7889.48|BRL
+1292,SolTec Energia Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2022-07-03T00:00:00-03:00,12,3685.38|BRL
+1293,Defensoria Fictícia 14,CUSTOMER,Conectividade,Santa Cruz,EVOS,Público,2026-04-24T00:00:00-03:00,24,7868.20|BRL
+1294,Autarquia de Trânsito de Monte Alvo,CUSTOMER,Conectividade,Assú,EVOS,Público,2025-07-10T00:00:00-03:00,36,1507.76|BRL
+1295,Secretaria de Educação de Alto da Brisa,CUSTOMER,Conectividade,Natal,EVOS,Público,2020-08-18T00:00:00-03:00,24,1605.22|BRL
+1296,LagoaVida Varejo Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2023-05-06T00:00:00-03:00,24,1275.21|BRL
+1297,Defensoria Fictícia 11,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2025-09-05T00:00:00-03:00,12,2023.15|BRL
+1298,FarolVida Varejo Ltda,CUSTOMER,Pesquisas,Assú,Instituto Affare,Privado,2021-02-24T00:00:00-03:00,24,2911.44|BRL
+1299,RecifeAgro Comércio Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2021-07-14T00:00:00-03:00,24,1484.04|BRL
+1300,Prefeitura Municipal de Lagoa Funda,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Público,2025-12-10T00:00:00-03:00,12,564.42|BRL
+1301,Prefeitura Municipal de Lajedo Manso,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2023-06-30T00:00:00-03:00,12,1030.73|BRL
+1302,CajueiroVida Energia Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2025-12-23T00:00:00-03:00,36,2461.39|BRL
+1303,Defensoria Fictícia 17,CUSTOMER,Dados e monitoramento,João Câmara,Zaori Data,Público,2021-11-29T00:00:00-03:00,12,4123.54|BRL
+1304,CajueiroLog Saúde Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2022-07-26T00:00:00-03:00,12,1604.21|BRL
+1305,MaréMax Indústria Ltda,CUSTOMER,Pesquisas,São Gonçalo do Amarante,Instituto Affare,Privado,2019-10-17T00:00:00-03:00,24,2245.63|BRL
+1306,Secretaria de Saúde de Baixio Grande,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Público,2025-10-21T00:00:00-03:00,12,3847.28|BRL
+1307,Defensoria Fictícia 28,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2022-04-16T00:00:00-03:00,36,4529.08|BRL
+1308,SolMed Indústria Ltda,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Privado,2024-09-14T00:00:00-03:00,24,1177.01|BRL
+1309,Secretaria de Saúde de Poço Doce,CUSTOMER,Pesquisas,Parnamirim,Instituto Affare,Público,2024-03-05T00:00:00-03:00,24,2135.96|BRL
+1310,Tribunal Regional Fictício 27,CUSTOMER,Pesquisas,Parnamirim,Instituto Affare,Público,2020-07-26T00:00:00-03:00,12,1154.35|BRL
+1311,Ministério Público Fictício 26,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Público,2025-09-21T00:00:00-03:00,12,1449.79|BRL
+1312,Instituto de Previdência de Monte Alvo,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2020-06-28T00:00:00-03:00,24,743.15|BRL
+1313,Autarquia de Trânsito de Vila Serena,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2022-02-08T00:00:00-03:00,24,1160.40|BRL
+1314,Secretaria de Saúde de Boqueirão Azul,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2023-06-23T00:00:00-03:00,12,4115.72|BRL
+1315,SolLog Comércio Ltda,CUSTOMER,Pesquisas,Caicó,Instituto Affare,Privado,2023-12-27T00:00:00-03:00,12,2439.21|BRL
+1316,Instituto de Previdência de Poço Doce,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2021-02-16T00:00:00-03:00,24,760.16|BRL
+1317,LagoaSul Logística Ltda,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Privado,2026-05-05T00:00:00-03:00,12,3430.88|BRL
+1318,Defensoria Fictícia 9,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2020-05-18T00:00:00-03:00,24,694.59|BRL
+1319,OiticicaMax Engenharia Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2024-03-02T00:00:00-03:00,12,2876.73|BRL
+1320,Prefeitura Municipal de Porto Calmo,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2025-10-10T00:00:00-03:00,24,618.67|BRL
+1321,BrisaNet Comércio Ltda,CUSTOMER,Videomonitoramento,Assú,Mesotech,Privado,2025-09-28T00:00:00-03:00,12,842.29|BRL
+1322,Tribunal Regional Fictício 2,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2025-09-03T00:00:00-03:00,12,2097.23|BRL
+1323,SalinaSul Educação Ltda,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Privado,2026-07-30T00:00:00-03:00,24,2818.59|BRL
+1324,Autarquia de Trânsito de Porto Calmo,CUSTOMER,Videomonitoramento,João Câmara,Mesotech,Público,2021-06-27T00:00:00-03:00,12,574.03|BRL
+1325,LagoaNet Indústria Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2019-04-29T00:00:00-03:00,24,650.92|BRL
+1326,JangadaMax Energia Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2022-03-07T00:00:00-03:00,12,2677.01|BRL
+1327,LagoaLog Energia Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2023-10-07T00:00:00-03:00,12,3637.59|BRL
+1328,Secretaria de Saúde de Riacho Verde,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Público,2021-10-10T00:00:00-03:00,12,5742.44|BRL
+1329,CajueiroNorte Saúde Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2023-09-06T00:00:00-03:00,24,1460.39|BRL
+1330,Secretaria de Saúde de Alto da Brisa,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2020-01-18T00:00:00-03:00,12,1373.35|BRL
+1331,AreiaMar Varejo Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2020-09-09T00:00:00-03:00,24,4917.61|BRL
+1332,VentoLab Comércio Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2026-07-06T00:00:00-03:00,12,2191.26|BRL
+1333,RecifeLog Engenharia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2022-06-14T00:00:00-03:00,24,4310.55|BRL
+1334,SerraTec Logística Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2022-04-13T00:00:00-03:00,12,1658.37|BRL
+1335,MaréPrime Educação Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2022-05-19T00:00:00-03:00,12,1239.74|BRL
+1336,Ministério Público Fictício 15,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2025-07-31T00:00:00-03:00,24,2151.09|BRL
+1337,Câmara Municipal de Areal do Oeste,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2023-05-24T00:00:00-03:00,24,1864.00|BRL
+1338,CardeiroNet Saúde Ltda,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Privado,2021-05-19T00:00:00-03:00,12,3258.53|BRL
+1339,Ministério Público Fictício 14,CUSTOMER,Videomonitoramento,Natal,Mesotech,Público,2023-06-30T00:00:00-03:00,24,2014.57|BRL
+1340,Instituto de Previdência de Campo Alegre do Norte,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2022-10-21T00:00:00-03:00,12,2072.76|BRL
+1341,VentoSul Indústria Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2019-05-07T00:00:00-03:00,36,1957.44|BRL
+1342,Instituto de Previdência de Alto da Brisa,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Público,2020-03-05T00:00:00-03:00,24,2802.68|BRL
+1343,Câmara Municipal de Monte Alvo,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Público,2019-01-25T00:00:00-03:00,12,2104.77|BRL
+1344,CajueiroLab Logística Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2024-01-05T00:00:00-03:00,36,2816.23|BRL
+1345,Instituto de Previdência de Pedra Clara,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2020-11-26T00:00:00-03:00,24,1449.56|BRL
+1346,Secretaria de Educação de Sítio Novo do Leste,CUSTOMER,Conectividade,Natal,EVOS,Público,2025-10-26T00:00:00-03:00,24,810.11|BRL
+1347,Autarquia de Trânsito de Baixio Grande,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2021-03-12T00:00:00-03:00,12,2516.17|BRL
+1348,Tribunal Regional Fictício 17,CUSTOMER,Conectividade,Natal,EVOS,Público,2019-04-01T00:00:00-03:00,12,1336.71|BRL
+1349,Ministério Público Fictício 10,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2020-01-12T00:00:00-03:00,24,5130.22|BRL
+1350,CardeiroMax Indústria Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2020-11-23T00:00:00-03:00,24,952.92|BRL
+1351,SolVida Engenharia Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2019-07-29T00:00:00-03:00,12,1497.39|BRL
+1352,RecifeAgro Engenharia Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2025-01-25T00:00:00-03:00,24,1529.46|BRL
+1353,MaréSul Energia Ltda,CUSTOMER,Pesquisas,Ceará-Mirim,Instituto Affare,Privado,2022-01-18T00:00:00-03:00,12,2014.83|BRL
+1354,Instituto de Previdência de Barra Nova,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2020-05-27T00:00:00-03:00,12,2968.25|BRL
+1355,Tribunal Regional Fictício 15,CUSTOMER,Conectividade,Caicó,EVOS,Público,2023-01-04T00:00:00-03:00,24,900.68|BRL
+1356,RecifePrime Logística Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2020-03-03T00:00:00-03:00,12,3726.54|BRL
+1357,Secretaria de Educação de Boa Ventura,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Público,2023-09-19T00:00:00-03:00,12,1215.30|BRL
+1358,MandacaruAgro Logística Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2025-06-18T00:00:00-03:00,24,1660.57|BRL
+1359,MaréMar Saúde Ltda,CUSTOMER,Dados e monitoramento,Parnamirim,Zaori Data,Privado,2026-04-16T00:00:00-03:00,12,2877.20|BRL
+1360,CajueiroVida Saúde Ltda,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Privado,2025-02-23T00:00:00-03:00,12,5151.83|BRL
+1361,Procuradoria Fictícia 14,CUSTOMER,Pesquisas,Macaíba,Instituto Affare,Público,2022-08-05T00:00:00-03:00,12,1901.42|BRL
+1362,Prefeitura Municipal de Boa Ventura,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Público,2020-12-04T00:00:00-03:00,12,2198.79|BRL
+1363,JangadaMed Indústria Ltda,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Privado,2024-06-23T00:00:00-03:00,36,4821.65|BRL
+1364,AreiaMar Energia Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2023-04-15T00:00:00-03:00,12,747.10|BRL
+1365,CoralSul Energia Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2025-06-15T00:00:00-03:00,12,1367.43|BRL
+1366,JangadaMed Saúde Ltda,CUSTOMER,Videomonitoramento,Natal,Mesotech,Privado,2025-08-30T00:00:00-03:00,36,2605.11|BRL
+1367,SalinaLab Comércio Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2024-01-11T00:00:00-03:00,12,1466.13|BRL
+1368,SerraMar Indústria Ltda,CUSTOMER,Videomonitoramento,Assú,Mesotech,Privado,2022-02-25T00:00:00-03:00,24,1501.91|BRL
+1369,MaréNet Educação Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2025-12-24T00:00:00-03:00,12,626.72|BRL
+1370,Defensoria Fictícia 10,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Público,2021-04-04T00:00:00-03:00,12,1053.11|BRL
+1371,Tribunal Regional Fictício 13,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2025-03-23T00:00:00-03:00,12,2471.31|BRL
+1372,AreiaVida Engenharia Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2021-01-25T00:00:00-03:00,24,811.57|BRL
+1373,SerraLab Engenharia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2025-05-12T00:00:00-03:00,24,816.98|BRL
+1374,Secretaria de Educação de Lagoa Funda,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2020-04-11T00:00:00-03:00,12,653.88|BRL
+1375,Secretaria de Educação de Várzea Bonita,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Público,2023-04-12T00:00:00-03:00,12,1745.62|BRL
+1376,RecifeMar Energia Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2021-01-09T00:00:00-03:00,12,2044.40|BRL
+1377,Prefeitura Municipal de Sítio Novo do Leste,CUSTOMER,Conectividade,Santa Cruz,EVOS,Público,2025-03-31T00:00:00-03:00,12,2239.51|BRL
+1378,Câmara Municipal de Boqueirão Azul,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Público,2025-05-06T00:00:00-03:00,12,1479.36|BRL
+1379,Tribunal Regional Fictício 10,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Público,2025-12-15T00:00:00-03:00,24,4990.12|BRL
+1380,MaréMed Indústria Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2023-02-04T00:00:00-03:00,12,1902.53|BRL
+1381,SolNorte Comércio Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2022-07-17T00:00:00-03:00,12,877.34|BRL
+1382,Câmara Municipal de Lagoa Funda,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2024-08-18T00:00:00-03:00,24,1843.22|BRL
+1383,Defensoria Fictícia 1,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2023-03-19T00:00:00-03:00,12,2188.14|BRL
+1384,Tribunal Regional Fictício 24,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2024-07-21T00:00:00-03:00,12,1353.30|BRL
+1385,FarolMax Saúde Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2021-01-07T00:00:00-03:00,12,2447.89|BRL
+1386,AreiaMed Indústria Ltda,CUSTOMER,Pesquisas,Currais Novos,Instituto Affare,Privado,2020-02-21T00:00:00-03:00,12,3223.34|BRL
+1387,RecifeLab Saúde Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2023-09-11T00:00:00-03:00,12,1471.50|BRL
+1388,Procuradoria Fictícia 10,CUSTOMER,IA para setor público,Ceará-Mirim,Gotiva,Público,2024-08-01T00:00:00-03:00,24,6028.43|BRL
+1389,BrisaTec Educação Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2024-11-30T00:00:00-03:00,12,7511.07|BRL
+1390,Ministério Público Fictício 7,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2024-12-14T00:00:00-03:00,12,2704.49|BRL
+1391,Câmara Municipal de Campo Alegre do Norte,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2019-09-23T00:00:00-03:00,12,1843.63|BRL
+1392,FarolLog Engenharia Ltda,CUSTOMER,Dados e monitoramento,Mossoró,Zaori Data,Privado,2026-05-07T00:00:00-03:00,12,2540.27|BRL
+1393,Prefeitura Municipal de Monte Alvo,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Público,2023-07-08T00:00:00-03:00,24,1859.11|BRL
+1394,Procuradoria Fictícia 4,CUSTOMER,IA para setor público,São Gonçalo do Amarante,Gotiva,Público,2025-09-04T00:00:00-03:00,24,3163.71|BRL
+1395,JangadaMar Engenharia Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2026-07-08T00:00:00-03:00,24,805.55|BRL
+1396,Secretaria de Educação de Poço Doce,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2021-06-07T00:00:00-03:00,12,963.63|BRL
+1397,OiticicaNet Saúde Ltda,CUSTOMER,Pesquisas,São Gonçalo do Amarante,Instituto Affare,Privado,2026-02-16T00:00:00-03:00,12,2217.43|BRL
+1398,LagoaLog Varejo Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2026-03-18T00:00:00-03:00,24,1042.40|BRL
+1399,CajueiroNet Engenharia Ltda,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Privado,2025-03-11T00:00:00-03:00,24,3937.23|BRL
+1400,SalinaAgro Varejo Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2021-11-04T00:00:00-03:00,12,1219.12|BRL
+1401,Prefeitura Municipal de Sítio Novo do Leste 21,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2019-06-05T00:00:00-03:00,24,823.53|BRL
+1402,Tribunal Regional Fictício 21,CUSTOMER,IA para setor público,Macaíba,Gotiva,Público,2020-03-02T00:00:00-03:00,12,4838.85|BRL
+1403,SerraLog Logística Ltda,CUSTOMER,Pesquisas,Natal,Instituto Affare,Privado,2023-06-28T00:00:00-03:00,12,1581.29|BRL
+1404,BrisaNorte Logística Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2024-01-28T00:00:00-03:00,12,1454.79|BRL
+1405,Ministério Público Fictício 16,CUSTOMER,IA para setor público,São Gonçalo do Amarante,Gotiva,Público,2023-01-22T00:00:00-03:00,12,4997.03|BRL
+1406,Instituto de Previdência de Boqueirão Azul,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2019-07-13T00:00:00-03:00,36,1167.93|BRL
+1407,LagoaMed Energia Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2025-03-04T00:00:00-03:00,12,2571.20|BRL
+1408,Secretaria de Educação de Porto Calmo,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2020-10-13T00:00:00-03:00,12,2462.62|BRL
+1409,Autarquia de Trânsito de Cruzeta Nova 21,CUSTOMER,Pesquisas,Ceará-Mirim,Instituto Affare,Público,2023-01-15T00:00:00-03:00,12,1888.30|BRL
+1410,Procuradoria Fictícia 1,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2019-09-07T00:00:00-03:00,24,929.40|BRL
+1411,Tribunal Regional Fictício 3,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2024-08-18T00:00:00-03:00,12,1631.41|BRL
+1412,PotengiAgro Engenharia Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2025-02-26T00:00:00-03:00,12,2202.81|BRL
+1413,BrisaMar Varejo Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2026-08-14T00:00:00-03:00,24,1582.22|BRL
+1414,VentoSul Energia Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2025-07-24T00:00:00-03:00,12,3090.24|BRL
+1415,Ministério Público Fictício 19,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Público,2026-03-15T00:00:00-03:00,24,3833.49|BRL
+1416,BrisaPrime Energia Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2020-11-12T00:00:00-03:00,12,2815.68|BRL
+1417,BrisaPrime Educação Ltda,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Privado,2025-11-02T00:00:00-03:00,12,3940.81|BRL
+1418,JangadaLab Comércio Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2022-05-16T00:00:00-03:00,24,7827.17|BRL
+1419,Defensoria Fictícia 12,CUSTOMER,IA para setor público,Santa Cruz,Gotiva,Público,2026-01-17T00:00:00-03:00,24,2962.59|BRL
+1420,OiticicaTec Educação Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2025-09-11T00:00:00-03:00,24,1411.42|BRL
+1421,Ministério Público Fictício 18,CUSTOMER,IA para setor público,Parnamirim,Gotiva,Público,2019-04-06T00:00:00-03:00,24,5464.63|BRL
+1422,Autarquia de Trânsito de Lajedo Manso,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2020-09-13T00:00:00-03:00,24,2099.86|BRL
+1423,BrisaNorte Varejo Ltda,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Privado,2019-11-16T00:00:00-03:00,24,2619.50|BRL
+1424,SerraNorte Logística Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2021-11-22T00:00:00-03:00,24,435.43|BRL
+1425,DunaMax Varejo Ltda,CUSTOMER,Dados e monitoramento,Santa Cruz,Zaori Data,Privado,2023-10-04T00:00:00-03:00,12,5573.24|BRL
+1426,MandacaruAgro Engenharia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2020-08-07T00:00:00-03:00,12,2925.37|BRL
+1427,MandacaruSul Comércio Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2022-12-03T00:00:00-03:00,12,1982.74|BRL
+1428,Procuradoria Fictícia 2,CUSTOMER,Conectividade,Natal,EVOS,Público,2025-05-13T00:00:00-03:00,24,1921.79|BRL
+1429,Procuradoria Fictícia 14 21,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Público,2022-08-02T00:00:00-03:00,24,3798.32|BRL
+1430,Ministério Público Fictício 1,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Público,2026-08-28T00:00:00-03:00,24,4818.66|BRL
+1431,Tribunal Regional Fictício 23,CUSTOMER,IA para setor público,João Câmara,Gotiva,Público,2026-08-04T00:00:00-03:00,12,5025.10|BRL
+1432,Procuradoria Fictícia 21,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2025-06-03T00:00:00-03:00,24,1333.90|BRL
+1433,MaréNorte Saúde Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2024-01-11T00:00:00-03:00,36,1429.83|BRL
+1434,LagoaTec Indústria Ltda,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Privado,2019-07-18T00:00:00-03:00,12,730.31|BRL
+1435,SolMar Engenharia Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2020-02-25T00:00:00-03:00,12,2299.05|BRL
+1436,SerraVida Energia Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2021-04-12T00:00:00-03:00,12,505.95|BRL
+1437,JangadaTec Varejo Ltda,CUSTOMER,Pesquisas,Pau dos Ferros,Instituto Affare,Privado,2019-03-23T00:00:00-03:00,12,3285.08|BRL
+1438,Procuradoria Fictícia 26,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2025-11-30T00:00:00-03:00,12,3136.43|BRL
+1439,Câmara Municipal de Poço Doce 21,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Público,2024-09-28T00:00:00-03:00,24,3174.33|BRL
+1440,JangadaMar Logística Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2025-02-25T00:00:00-03:00,24,878.44|BRL
+1441,AreiaMed Varejo Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2022-10-27T00:00:00-03:00,24,5205.86|BRL
+1442,MandacaruMed Varejo Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2022-08-05T00:00:00-03:00,24,650.09|BRL
+1443,OiticicaLog Saúde Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2025-08-18T00:00:00-03:00,36,842.84|BRL
+1444,Secretaria de Educação de Lagoa Funda 21,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Público,2025-06-14T00:00:00-03:00,24,724.02|BRL
+1445,FarolNet Varejo Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2024-01-27T00:00:00-03:00,24,1630.65|BRL
+1446,Procuradoria Fictícia 29,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Público,2020-06-09T00:00:00-03:00,24,822.08|BRL
+1447,Ministério Público Fictício 27,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Público,2023-11-20T00:00:00-03:00,12,3985.61|BRL
+1448,Defensoria Fictícia 13,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2024-10-15T00:00:00-03:00,24,2384.81|BRL
+1449,CardeiroAgro Educação Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2025-10-04T00:00:00-03:00,12,404.37|BRL
+1450,VentoNorte Logística Ltda,CUSTOMER,Videomonitoramento,Currais Novos,Mesotech,Privado,2021-01-06T00:00:00-03:00,12,2956.59|BRL
+1451,OiticicaLab Indústria Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2025-11-25T00:00:00-03:00,24,617.05|BRL
+1452,Defensoria Fictícia 3,CUSTOMER,Conectividade,Caicó,EVOS,Público,2025-12-01T00:00:00-03:00,24,1206.91|BRL
+1453,LagoaPrime Engenharia Ltda,CUSTOMER,Pesquisas,Santa Cruz,Instituto Affare,Privado,2022-11-14T00:00:00-03:00,12,747.69|BRL
+1454,VentoMax Saúde Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2026-06-11T00:00:00-03:00,24,700.47|BRL
+1455,Ministério Público Fictício 5,CUSTOMER,Conectividade,Caicó,EVOS,Público,2020-07-24T00:00:00-03:00,12,2803.17|BRL
+1456,PotengiTec Logística Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2021-10-25T00:00:00-03:00,12,1058.02|BRL
+1457,SolMax Logística Ltda,CUSTOMER,Dados e monitoramento,Parnamirim,Zaori Data,Privado,2020-08-28T00:00:00-03:00,12,4350.44|BRL
+1458,Defensoria Fictícia 25 21,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2022-06-16T00:00:00-03:00,36,3290.99|BRL
+1459,SolMax Engenharia Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2019-10-30T00:00:00-03:00,12,573.83|BRL
+1460,SolNorte Saúde Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2019-05-02T00:00:00-03:00,24,1442.77|BRL
+1461,VentoPrime Educação Ltda,CUSTOMER,Dados e monitoramento,Parnamirim,Zaori Data,Privado,2025-02-05T00:00:00-03:00,24,5249.51|BRL
+1462,DunaMed Indústria Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2025-07-03T00:00:00-03:00,12,530.29|BRL
+1463,Tribunal Regional Fictício 28 21,CUSTOMER,Videomonitoramento,Natal,Mesotech,Público,2026-04-12T00:00:00-03:00,36,2801.95|BRL
+1464,LagoaNet Engenharia Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2019-06-12T00:00:00-03:00,12,1717.71|BRL
+1465,LagoaPrime Saúde Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2023-04-03T00:00:00-03:00,24,3654.68|BRL
+1466,Ministério Público Fictício 28,CUSTOMER,IA para setor público,Pau dos Ferros,Gotiva,Público,2022-11-21T00:00:00-03:00,12,2212.23|BRL
+1467,DunaNorte Engenharia Ltda,CUSTOMER,Dados e monitoramento,João Câmara,Zaori Data,Privado,2021-05-11T00:00:00-03:00,12,2891.85|BRL
+1468,BrisaMax Energia Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2019-04-14T00:00:00-03:00,24,1528.29|BRL
+1469,Tribunal Regional Fictício 22,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2024-02-24T00:00:00-03:00,24,7790.71|BRL
+1470,SolLog Engenharia Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2021-07-27T00:00:00-03:00,12,1797.10|BRL
+1471,Câmara Municipal de Boa Ventura 21,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2021-06-17T00:00:00-03:00,12,924.61|BRL
+1472,Defensoria Fictícia 2,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2020-06-26T00:00:00-03:00,12,419.87|BRL
+1473,DunaLog Varejo Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2026-09-06T00:00:00-03:00,36,765.26|BRL
+1474,Instituto de Previdência de Lagoa Funda,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2024-12-01T00:00:00-03:00,24,2569.08|BRL
+1475,LagoaMed Indústria Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2021-01-31T00:00:00-03:00,12,2408.93|BRL
+1476,Ministério Público Fictício 25,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Público,2020-06-02T00:00:00-03:00,12,2782.38|BRL
+1477,Defensoria Fictícia 8,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2023-07-21T00:00:00-03:00,36,2020.54|BRL
+1478,Instituto de Previdência de Areal do Oeste,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Público,2021-11-11T00:00:00-03:00,12,2399.92|BRL
+1479,DunaNet Varejo Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2022-09-04T00:00:00-03:00,12,2242.61|BRL
+1480,SerraAgro Energia Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2021-02-22T00:00:00-03:00,24,2433.82|BRL
+1481,Tribunal Regional Fictício 20,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2026-06-07T00:00:00-03:00,24,2032.20|BRL
+1482,RecifeMed Engenharia Ltda,CUSTOMER,Conectividade,Natal,EVOS,Privado,2024-04-14T00:00:00-03:00,12,1888.82|BRL
+1483,SerraAgro Indústria Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2021-09-18T00:00:00-03:00,24,1768.51|BRL
+1484,Tribunal Regional Fictício 4,CUSTOMER,IA para setor público,Pau dos Ferros,Gotiva,Público,2025-11-26T00:00:00-03:00,12,3084.79|BRL
+1485,MaréMed Energia Ltda,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Privado,2026-09-12T00:00:00-03:00,12,3337.69|BRL
+1486,Prefeitura Municipal de Alto da Brisa 21,CUSTOMER,Videomonitoramento,Macaíba,Mesotech,Público,2020-07-07T00:00:00-03:00,12,1683.31|BRL
+1487,CardeiroNet Indústria Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2023-02-06T00:00:00-03:00,24,2097.49|BRL
+1488,Defensoria Fictícia 24,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2026-02-20T00:00:00-03:00,24,1036.60|BRL
+1489,Secretaria de Saúde de Cruzeta Nova 21,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Público,2020-09-30T00:00:00-03:00,24,2524.25|BRL
+1490,Ministério Público Fictício 3 21,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Público,2023-03-21T00:00:00-03:00,24,985.87|BRL
+1491,Secretaria de Saúde de Boqueirão Azul 21,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Público,2023-10-20T00:00:00-03:00,12,1118.26|BRL
+1492,Câmara Municipal de Pedra Clara 21,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Público,2020-12-27T00:00:00-03:00,24,794.56|BRL
+1493,JangadaVida Indústria Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2020-11-24T00:00:00-03:00,12,408.51|BRL
+1494,Autarquia de Trânsito de Poço Doce 21,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Público,2020-09-09T00:00:00-03:00,12,1658.80|BRL
+1495,Defensoria Fictícia 7,CUSTOMER,IA para setor público,Natal,Gotiva,Público,2021-05-10T00:00:00-03:00,12,3170.93|BRL
+1496,Ministério Público Fictício 4,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Público,2019-01-02T00:00:00-03:00,36,1005.68|BRL
+1497,Secretaria de Saúde de Barra Nova 22,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2026-02-21T00:00:00-03:00,24,3172.17|BRL
+1498,Autarquia de Trânsito de Vila Serena 22,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Público,2022-09-15T00:00:00-03:00,24,2189.25|BRL
+1499,Procuradoria Fictícia 17,CUSTOMER,IA para setor público,Macaíba,Gotiva,Público,2021-07-04T00:00:00-03:00,12,6610.29|BRL
+1500,Procuradoria Fictícia 16 21,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2026-10-02T00:00:00-03:00,12,420.35|BRL
+1501,Ministério Público Fictício 12,CUSTOMER,IA para setor público,Parnamirim,Gotiva,Público,2019-12-19T00:00:00-03:00,12,4122.39|BRL
+1502,Ministério Público Fictício 28 21,CUSTOMER,IA para setor público,Santa Cruz,Gotiva,Público,2026-06-06T00:00:00-03:00,12,7404.09|BRL
+1503,DunaNorte Logística Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2026-03-20T00:00:00-03:00,36,1164.73|BRL
+1504,DunaVida Saúde Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2021-10-10T00:00:00-03:00,36,977.78|BRL
+1505,CardeiroLab Saúde Ltda,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Privado,2023-07-08T00:00:00-03:00,24,586.88|BRL
+1506,PotengiSul Energia Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2024-07-31T00:00:00-03:00,12,2000.21|BRL
+1507,Defensoria Fictícia 16 21,CUSTOMER,Conectividade,Caicó,EVOS,Público,2023-01-24T00:00:00-03:00,12,699.62|BRL
+1508,MaréSul Comércio Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2025-02-08T00:00:00-03:00,12,813.45|BRL
+1509,FarolTec Energia Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2021-04-24T00:00:00-03:00,12,921.32|BRL
+1510,CajueiroVida Indústria Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2022-01-02T00:00:00-03:00,36,1505.59|BRL
+1511,Tribunal Regional Fictício 12,CUSTOMER,IA para setor público,Assú,Gotiva,Público,2021-02-26T00:00:00-03:00,12,6695.17|BRL
+1512,SalinaNorte Engenharia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2024-11-29T00:00:00-03:00,36,575.12|BRL
+1513,FarolSul Varejo Ltda,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Privado,2022-09-26T00:00:00-03:00,24,848.27|BRL
+1514,Instituto de Previdência de Barra Nova 21,CUSTOMER,Pesquisas,Parnamirim,Instituto Affare,Público,2019-05-05T00:00:00-03:00,24,2380.15|BRL
+1515,CardeiroSul Engenharia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2020-09-21T00:00:00-03:00,24,2113.11|BRL
+1516,SerraNet Saúde Ltda,CUSTOMER,Conectividade,Santa Cruz,EVOS,Privado,2026-06-28T00:00:00-03:00,24,2134.35|BRL
+1517,Defensoria Fictícia 29,CUSTOMER,Conectividade,Mossoró,EVOS,Público,2025-08-05T00:00:00-03:00,36,1517.16|BRL
+1518,SolMed Engenharia Ltda,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Privado,2024-04-03T00:00:00-03:00,12,775.78|BRL
+1519,Autarquia de Trânsito de Serra do Vento 21,CUSTOMER,Videomonitoramento,Santa Cruz,Mesotech,Público,2025-10-25T00:00:00-03:00,24,504.34|BRL
+1520,CoralPrime Comércio Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2022-12-24T00:00:00-03:00,12,4200.77|BRL
+1521,OiticicaLab Engenharia Ltda,CUSTOMER,Dados e monitoramento,Caicó,Zaori Data,Privado,2026-03-16T00:00:00-03:00,12,4150.71|BRL
+1522,AreiaSul Indústria Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2025-07-05T00:00:00-03:00,36,578.01|BRL
+1523,SerraLog Indústria Ltda,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Privado,2023-08-18T00:00:00-03:00,24,836.76|BRL
+1524,Ministério Público Fictício 17,CUSTOMER,IA para setor público,Mossoró,Gotiva,Público,2019-06-29T00:00:00-03:00,24,5568.69|BRL
+1525,Autarquia de Trânsito de Pedra Clara 21,CUSTOMER,Conectividade,Assú,EVOS,Público,2022-12-02T00:00:00-03:00,24,765.96|BRL
+1526,Secretaria de Educação de Alto da Brisa 21,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Público,2021-05-12T00:00:00-03:00,36,600.97|BRL
+1527,Procuradoria Fictícia 12,CUSTOMER,IA para setor público,Pau dos Ferros,Gotiva,Público,2019-08-05T00:00:00-03:00,36,4095.53|BRL
+1528,VentoNet Varejo Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2024-11-09T00:00:00-03:00,12,998.71|BRL
+1529,Defensoria Fictícia 20,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2024-11-01T00:00:00-03:00,12,2494.59|BRL
+1530,CajueiroMax Logística Ltda,CUSTOMER,Conectividade,Parnamirim,EVOS,Privado,2019-08-02T00:00:00-03:00,36,1202.11|BRL
+1531,CoralPrime Saúde Ltda,CUSTOMER,Videomonitoramento,Parnamirim,Mesotech,Privado,2019-09-24T00:00:00-03:00,12,768.74|BRL
+1532,Secretaria de Saúde de Boa Ventura 21,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Público,2019-09-19T00:00:00-03:00,12,1671.93|BRL
+1533,SolMed Varejo Ltda,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Privado,2020-02-06T00:00:00-03:00,12,3496.43|BRL
+1534,DunaTec Comércio Ltda,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Privado,2026-02-10T00:00:00-03:00,12,1386.14|BRL
+1535,MaréTec Comércio Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2026-05-04T00:00:00-03:00,12,5154.87|BRL
+1536,CardeiroPrime Saúde Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2023-09-03T00:00:00-03:00,24,1294.57|BRL
+1537,JangadaMar Varejo Ltda,CUSTOMER,Conectividade,Assú,EVOS,Privado,2026-05-14T00:00:00-03:00,24,761.05|BRL
+1538,Defensoria Fictícia 2 21,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2024-06-10T00:00:00-03:00,24,1761.82|BRL
+1539,SerraNorte Indústria Ltda,CUSTOMER,Dados e monitoramento,Macaíba,Zaori Data,Privado,2026-09-20T00:00:00-03:00,12,4050.76|BRL
+1540,Autarquia de Trânsito de Lajedo Manso 22,CUSTOMER,Conectividade,Natal,EVOS,Público,2020-08-14T00:00:00-03:00,12,1162.17|BRL
+1541,CoralPrime Energia Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2019-01-15T00:00:00-03:00,36,555.25|BRL
+1542,SerraAgro Varejo Ltda,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Privado,2022-10-14T00:00:00-03:00,24,1332.70|BRL
+1543,Autarquia de Trânsito de Alto da Brisa 21,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2022-05-22T00:00:00-03:00,12,574.07|BRL
+1544,Instituto de Previdência de Areal do Oeste 21,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2026-02-26T00:00:00-03:00,36,918.05|BRL
+1545,VentoSul Engenharia Ltda,CUSTOMER,Videomonitoramento,Natal,Mesotech,Privado,2024-08-26T00:00:00-03:00,12,1121.75|BRL
+1546,Defensoria Fictícia 26,CUSTOMER,IA para setor público,Parnamirim,Gotiva,Público,2020-10-12T00:00:00-03:00,12,6597.73|BRL
+1547,RecifeVida Varejo Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2021-02-17T00:00:00-03:00,24,1162.44|BRL
+1548,BrisaSul Varejo Ltda,CUSTOMER,Dados e monitoramento,Pau dos Ferros,Zaori Data,Privado,2025-09-08T00:00:00-03:00,12,1622.19|BRL
+1549,RecifeLab Varejo Ltda,CUSTOMER,Videomonitoramento,Caicó,Mesotech,Privado,2025-06-12T00:00:00-03:00,36,1768.40|BRL
+1550,RecifeMax Saúde Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2022-02-09T00:00:00-03:00,36,4521.14|BRL
+1551,CajueiroLog Energia Ltda,CUSTOMER,Conectividade,Pau dos Ferros,EVOS,Privado,2022-08-16T00:00:00-03:00,12,868.90|BRL
+1552,Autarquia de Trânsito de Várzea Bonita 21,CUSTOMER,Dados e monitoramento,Parnamirim,Zaori Data,Público,2024-07-03T00:00:00-03:00,36,1767.88|BRL
+1553,Ministério Público Fictício 29 21,CUSTOMER,IA para setor público,Assú,Gotiva,Público,2025-07-22T00:00:00-03:00,24,3974.65|BRL
+1554,BrisaAgro Saúde Ltda,CUSTOMER,Dados e monitoramento,Assú,Zaori Data,Privado,2019-06-28T00:00:00-03:00,12,3018.86|BRL
+1555,CoralVida Energia Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2024-07-10T00:00:00-03:00,12,2831.39|BRL
+1556,Procuradoria Fictícia 10 21,CUSTOMER,Dados e monitoramento,Mossoró,Zaori Data,Público,2025-01-21T00:00:00-03:00,24,5441.21|BRL
+1557,DunaNorte Saúde Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2020-12-19T00:00:00-03:00,36,1351.55|BRL
+1558,BrisaMed Engenharia Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2023-01-21T00:00:00-03:00,12,2790.23|BRL
+1559,Procuradoria Fictícia 24,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Público,2023-04-15T00:00:00-03:00,24,3381.45|BRL
+1560,AreiaNet Educação Ltda,CUSTOMER,Videomonitoramento,Mossoró,Mesotech,Privado,2020-12-25T00:00:00-03:00,24,1328.24|BRL
+1561,RecifeLab Comércio Ltda,CUSTOMER,Pesquisas,Caicó,Instituto Affare,Privado,2021-05-21T00:00:00-03:00,36,2795.52|BRL
+1562,SalinaNet Indústria Ltda,CUSTOMER,Pesquisas,Macaíba,Instituto Affare,Privado,2025-01-12T00:00:00-03:00,12,2575.34|BRL
+1563,FarolPrime Comércio Ltda,CUSTOMER,Conectividade,Caicó,EVOS,Privado,2024-10-04T00:00:00-03:00,24,2580.63|BRL
+1564,Prefeitura Municipal de Areal do Oeste 21,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Público,2022-08-03T00:00:00-03:00,36,2051.47|BRL
+1565,Prefeitura Municipal de Lajedo Manso 21,CUSTOMER,Conectividade,Caicó,EVOS,Público,2024-05-04T00:00:00-03:00,36,2013.00|BRL
+1566,OiticicaNet Energia Ltda,CUSTOMER,Conectividade,João Câmara,EVOS,Privado,2021-08-24T00:00:00-03:00,24,1747.16|BRL
+1567,Defensoria Fictícia 15,CUSTOMER,IA para setor público,Ceará-Mirim,Gotiva,Público,2021-05-12T00:00:00-03:00,12,2972.97|BRL
+1568,OiticicaNet Indústria Ltda,CUSTOMER,Dados e monitoramento,Ceará-Mirim,Zaori Data,Privado,2023-05-02T00:00:00-03:00,24,3435.54|BRL
+1569,Autarquia de Trânsito de Boa Ventura 21,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2025-08-30T00:00:00-03:00,12,792.79|BRL
+1570,Ministério Público Fictício 21 21,CUSTOMER,Dados e monitoramento,São Gonçalo do Amarante,Zaori Data,Público,2025-12-22T00:00:00-03:00,24,3751.30|BRL
+1571,DunaNet Engenharia Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2020-03-16T00:00:00-03:00,24,1330.21|BRL
+1572,Tribunal Regional Fictício 29,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2026-01-25T00:00:00-03:00,24,6133.74|BRL
+1573,Autarquia de Trânsito de Monte Alvo 21,CUSTOMER,Videomonitoramento,Assú,Mesotech,Público,2025-04-01T00:00:00-03:00,36,453.52|BRL
+1574,Secretaria de Educação de Campo Alegre do Norte 21,CUSTOMER,Conectividade,Currais Novos,EVOS,Público,2022-06-29T00:00:00-03:00,12,3036.61|BRL
+1575,OiticicaSul Logística Ltda,CUSTOMER,Dados e monitoramento,Macaíba,Zaori Data,Privado,2025-11-14T00:00:00-03:00,24,3032.02|BRL
+1576,CajueiroMax Saúde Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2024-02-22T00:00:00-03:00,12,4307.77|BRL
+1577,SerraMax Educação Ltda,CUSTOMER,Conectividade,Ceará-Mirim,EVOS,Privado,2026-06-18T00:00:00-03:00,12,1758.71|BRL
+1578,Secretaria de Educação de Poço Doce 21,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Público,2025-11-11T00:00:00-03:00,24,5285.99|BRL
+1579,DunaNorte Indústria Ltda,CUSTOMER,Conectividade,São Gonçalo do Amarante,EVOS,Privado,2020-10-05T00:00:00-03:00,24,1503.31|BRL
+1580,Prefeitura Municipal de Porto Calmo 22,CUSTOMER,Conectividade,Santa Cruz,EVOS,Público,2021-11-22T00:00:00-03:00,24,3288.14|BRL
+1581,Instituto de Previdência de Campo Alegre do Norte 21,CUSTOMER,Conectividade,Caicó,EVOS,Público,2022-09-11T00:00:00-03:00,12,1048.60|BRL
+1582,CoralLab Indústria Ltda,CUSTOMER,Conectividade,Currais Novos,EVOS,Privado,2021-11-19T00:00:00-03:00,12,817.75|BRL
+1583,Ministério Público Fictício 1 21,CUSTOMER,Conectividade,Assú,EVOS,Público,2022-06-15T00:00:00-03:00,24,665.83|BRL
+1584,Tribunal Regional Fictício 16,CUSTOMER,IA para setor público,Santa Cruz,Gotiva,Público,2023-06-06T00:00:00-03:00,12,5270.92|BRL
+1585,MaréLab Logística Ltda,CUSTOMER,Videomonitoramento,Pau dos Ferros,Mesotech,Privado,2025-04-09T00:00:00-03:00,12,436.82|BRL
+1586,Autarquia de Trânsito de Boqueirão Azul 21,CUSTOMER,Dados e monitoramento,Currais Novos,Zaori Data,Público,2022-10-12T00:00:00-03:00,12,5323.65|BRL
+1587,Defensoria Fictícia 14 21,CUSTOMER,Conectividade,Macaíba,EVOS,Público,2025-04-02T00:00:00-03:00,12,719.73|BRL
+1588,AreiaPrime Comércio Ltda,CUSTOMER,Dados e monitoramento,Natal,Zaori Data,Privado,2021-05-10T00:00:00-03:00,12,3544.91|BRL
+1589,Procuradoria Fictícia 3,CUSTOMER,IA para setor público,Currais Novos,Gotiva,Público,2026-05-31T00:00:00-03:00,24,3556.10|BRL
+1590,Secretaria de Saúde de Poço Doce 21,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Público,2019-05-02T00:00:00-03:00,12,2387.70|BRL
+1591,Autarquia de Trânsito de Barra Nova 21,CUSTOMER,Videomonitoramento,São Gonçalo do Amarante,Mesotech,Público,2022-08-01T00:00:00-03:00,12,861.13|BRL
+1592,Defensoria Fictícia 27,CUSTOMER,Conectividade,Parnamirim,EVOS,Público,2020-05-27T00:00:00-03:00,36,2195.54|BRL
+1593,Tribunal Regional Fictício 7,CUSTOMER,IA para setor público,Caicó,Gotiva,Público,2022-06-19T00:00:00-03:00,12,5084.37|BRL
+1594,Autarquia de Trânsito de Lagoa Funda 21,CUSTOMER,Videomonitoramento,Ceará-Mirim,Mesotech,Público,2025-12-05T00:00:00-03:00,12,1239.57|BRL
+1595,BrisaLog Educação Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2022-06-25T00:00:00-03:00,24,2253.51|BRL
+1596,Secretaria de Educação de Porto Calmo 21,CUSTOMER,Conectividade,Caicó,EVOS,Público,2024-01-15T00:00:00-03:00,12,490.99|BRL
+1597,Câmara Municipal de Porto Calmo 22,CUSTOMER,Conectividade,João Câmara,EVOS,Público,2019-08-12T00:00:00-03:00,12,4120.04|BRL
+1598,Câmara Municipal de Barra Nova 21,CUSTOMER,Conectividade,Assú,EVOS,Público,2026-08-05T00:00:00-03:00,12,2402.29|BRL
+1599,CardeiroTec Engenharia Ltda,CUSTOMER,Conectividade,Mossoró,EVOS,Privado,2022-02-05T00:00:00-03:00,12,1351.70|BRL
+1600,MandacaruMed Energia Ltda,CUSTOMER,Conectividade,Macaíba,EVOS,Privado,2026-06-11T00:00:00-03:00,12,848.39|BRL
