@@ -1,100 +1,253 @@
 # Central Inteligente de Experiência do Cliente
 
-Protótipo para o desafio **"Central Inteligente de Experiência do Cliente: antecipando o cancelamento"**
-(Conecta Talentos · IFRN · proponente Grupo Interjato).
+Protótipo para antecipar pedidos de cancelamento nos próximos 90 dias a partir da data de corte **31/08/2026**. O projeto combina dados fictícios de Zabbix, Bitrix24 e Omie, calcula um score de risco por cliente e ponto e apresenta resultados em um painel Next.js.
 
-Cruza quedas e instabilidades (Zabbix), chamados e cancelamentos (Bitrix24) e pagamentos (Omie) para dar a
-cada cliente uma **nota de risco de 0 a 100**, o **motivo** e a **ação sugerida**, antes de o pedido de
-cancelamento chegar.
+Os dados usados são exclusivamente os arquivos fictícios de `data/raw/`. O projeto não faz chamadas reais às APIs externas.
 
-> Todos os dados são fictícios, gerados por simulação (LGPD). Nenhum dado real de cliente foi usado.
-> O pacote oficial do desafio está em `data/alunos/dados` e é carregado automaticamente pelo modo `xlsx`
-> em `config/fontes.yaml`. Também são dados fictícios.
+## O que o projeto faz
 
-## Resultado na base fictícia
+1. Normaliza e valida as planilhas de Zabbix, Bitrix24 e Omie.
+2. Relaciona empresas, pontos, chamados, títulos financeiros e incidentes.
+3. Gera features temporais de 30, 60 e 90 dias sem vazamento de dados.
+4. Treina modelos de risco para ponto e cliente com `scikit-learn`.
+5. Calcula score, faixa de risco, perfil dominante, evidências e plano de ação.
+6. Exporta os resultados em JSON para o painel web.
+7. Simula o payload que poderia ser enviado ao Bitrix24 no futuro.
 
-Backtest no tempo: treino com fotos mensais até jun/2026, teste em ago, set e out/2026 (~480 clientes ativos por mês).
+## Tecnologias
 
-| Abordagem | AUC | Lista mensal (5% dos clientes) achou | Vezes melhor que o acaso |
-|---|---|---|---|
-| Só regras | 0,78 | 12 de 28 cancelamentos | 8,6× |
-| Só modelo | 0,82 | 13 de 28 | 9,3× |
-| **Híbrido** | **0,83** | **14 de 28** | **10×** |
+- Python 3.14 e `uv`
+- pandas, NumPy, PyArrow e scikit-learn
+- Next.js 16, React 19 e TypeScript
+- Tailwind CSS 4 e Recharts
 
-- **Faixas:** 19% dos clientes em risco alto cancelaram em 60 dias, contra 2,5% no médio e 0,7% no baixo.
-- **Motivo:** o motivo apontado bateu com o declarado em 12 de 16 casos. Outros 4 declararam motivos que
-  nenhum sistema mostra (ex.: encerramento das atividades).
-- **Validação cega:** dos 10 clientes que cancelam *depois* da data de corte (guardados fora da base), 9 já
-  estavam em risco alto ou médio.
+## Pré-requisitos
 
-A base é pequena. Os números servem para mostrar que o método funciona, não como previsão de desempenho na base real.
+- Python 3.14
+- `uv`
+- Node.js 20 ou superior
+- npm
 
-## Como rodar
+## Início rápido
+
+Execute os comandos a partir da raiz do projeto:
 
 ```bash
-pip install -r requirements.txt
-make dados        # gera data/raw (exportações) e data/gabarito
-make pipeline     # extrai, valida, treina, pontua -> data/central_cx.duckdb
-make testes       # 17 testes
-make api          # http://localhost:8000/docs
-make painel       # http://localhost:8501
-make prototipo    # versão estática navegável em http://localhost:8080
+# Instalar as dependências Python
+uv sync
+
+# Gerar a auditoria, os dados intermediários e o motor de risco
+uv run python -m pipeline.build_risk_engine
+
+# Instalar as dependências do frontend
+cd app
+npm install
+
+# Iniciar o painel em modo desenvolvimento
+npm run dev
 ```
 
-Sem `make`: use `PYTHONPATH=src python -m central_cx.pipeline` e assim por diante. Com Docker: `docker compose up`
-(o painel consome a API, como em produção).
+Abra <http://localhost:3000>.
 
-## Arquitetura
+Para interromper o servidor de desenvolvimento, pressione `Ctrl+C`.
 
+## Execução completa por etapa
+
+### 1. Auditoria e preparação dos dados
+
+```bash
+uv run python -m pipeline.auditoria_dados
 ```
- Bitrix24 ─┐                                                     ┌─> API REST (FastAPI) ─> Painel (Streamlit)
- Omie ─────┼─> Conectores ─> Modelo canônico ─> Features ─> Nota ┤                        └─> Bitrix24: criar tarefa (futuro)
- Zabbix ───┘   (CSV hoje,     (validação,       (30/60/90  híbrida└─> Protótipo estático
-               API amanhã)     LGPD)             dias)     + motivo + playbook
+
+Esse comando lê os arquivos de `data/raw/` e gera:
+
+- Parquets normalizados em `data/interim/`.
+- `data/interim/zabbix_incidentes.parquet`, com incidentes Zabbix pareados entre abertura e recuperação.
+- `reports/01_auditoria_dados.md`, com cobertura de joins, datas e inconsistências.
+
+### 2. Treinamento e geração do JSON
+
+```bash
+uv run python -m pipeline.build_risk_engine
 ```
 
-| Peça | Arquivo | O que faz |
-|---|---|---|
-| Conectores | `src/central_cx/connectors/` | Um por sistema. O **Transporte** busca os registros (CSV ou API); o **Conector** traduz os campos. Os CSVs usam os mesmos nomes de campo das APIs, então trocar a fonte não muda a tradução. |
-| Modelo canônico | `canonico.py` | Tipos, campos obrigatórios, duplicados e registros sem cliente conhecido. Gera um relatório de qualidade. |
-| Features | `features.py` | Só usa o que aconteceu antes da data de referência: sem vazamento, mesma função para treino e para hoje. |
-| Regras | `regras.py` + `config/modelo.yaml` | 14 regras com pesos (soma 100). Os limites vêm de percentis da base, então se recalibram com a base real. |
-| Modelo | `modelo.py` | Regressão logística com sinais esperados: se uma variável aprender o sinal contrário, sai do modelo, para a explicação nunca dizer "risco porque tem poucas quedas". |
-| Nota e motivo | `pontuacao.py` | Nota = 50% regras + 50% modelo. Cada nota se divide entre os sinais (a soma das partes é a própria nota); a categoria que mais soma é o motivo. |
-| Ação | `playbooks.py` + `config/playbooks.yaml` | Ação, responsável, prazo e passos por motivo. Atraso de órgão público vai para checagem de empenho, não cobrança. |
-| Validação | `avaliacao.py` | Backtest no tempo, comparação regras × modelo × híbrido, acerto do motivo e validação cega. |
-| Banco | `armazenamento.py` | DuckDB em arquivo único, gravado de forma atômica. Ações registradas ficam num SQLite à parte. Em produção: PostgreSQL. |
-| API | `api.py` | `/clientes`, `/clientes/{id}/risco`, `/clientes/{id}/linha-do-tempo`, `/clientes/{id}/acoes`, `/metricas`, `/modelo`. |
-| Painel | `dashboard/app.py` | Lista com filtros, ficha do cliente e página "Como a nota funciona". Usa a API se `CX_API_URL` estiver definido. |
+Esse comando usa os dados intermediários e gera:
 
-## Quando chegar a base fictícia oficial
+- `app/data/risk_snapshot.json`: snapshot atual de clientes, scores, perfis, ações e cenários.
+- `app/data/risk_timeline.json`: eventos dos últimos 90 dias por cliente.
+- `reports/02_modelo_risco.md`: desenho do modelo, métricas e distribuição dos scores.
 
-1. Coloque os arquivos em `data/raw/bitrix24`, `data/raw/omie` e `data/raw/zabbix`.
-2. Se os nomes de coluna forem diferentes, ajuste só as funções `_mapear_*` do conector correspondente.
-3. Rode `make pipeline`. Os limites das regras e o modelo se recalibram sozinhos.
-4. Se a base trouxer poucos cancelamentos, aumente `pesos_nota.regras` em `config/modelo.yaml`: as regras dependem menos de histórico.
+Se `data/interim/zabbix_incidentes.parquet` não existir, o motor executa a auditoria automaticamente.
 
-O formato de cada arquivo está em [`docs/dados.md`](docs/dados.md).
+### 3. Frontend
 
-## Ligar nos sistemas reais
+```bash
+cd app
+npm run dev
+```
 
-Em `config/fontes.yaml`, troque `modo: csv` por `modo: api` e defina as variáveis de ambiente
-`BITRIX24_WEBHOOK_URL`, `OMIE_APP_KEY`, `OMIE_APP_SECRET`, `ZABBIX_URL` e `ZABBIX_API_TOKEN`.
-Os transportes de API (`Bitrix24Api`, `OmieApi`, `ZabbixApi`) já fazem paginação e autenticação e estão
-testados com respostas simuladas. Antes de ligar, confirme com o time do Interjato:
+Comandos disponíveis no frontend:
 
-- os IDs do processo inteligente de chamados e do funil de cancelamentos no Bitrix24;
-- os nomes dos campos personalizados (`UF_CRM_*`, `ufCrm*`);
-- de onde vem a data de pagamento no Omie (baixas do título);
-- a tag do Zabbix que liga cada host ao cliente (aqui, `cliente` = ID da empresa no Bitrix24).
+```bash
+npm run dev       # Servidor de desenvolvimento
+npm run build     # Build de produção
+npm run start     # Servidor do build de produção
+npm run typecheck # Verificação dos tipos TypeScript
+```
 
-## Decisões e limites
+Após `npm run build`, o servidor pode ser iniciado em outro terminal com:
 
-- **Horizonte de 60 dias:** tempo para o Suporte e o Comercial agirem; configurável.
-- **Público × privado:** órgão público paga mais tarde por causa do empenho. A tolerância de atraso é 30 dias
-  para público e 5 para privado, e o sinal financeiro usa o atraso *acima do habitual do próprio cliente*.
-- **A nota é um índice de risco relativo**, não uma probabilidade. A página do modelo mostra quanto cada faixa
-  cancelou de fato na validação.
-- **Simulação:** o gerador (`simulador.py`) cria episódios escondidos de problema técnico, atrito no atendimento e
-  aperto financeiro, que deixam rastros nos três sistemas e aumentam a chance de cancelamento. Na base real, a força
-  desses sinais pode ser outra; por isso o backtest roda a cada execução.
+```bash
+cd app
+npm run start
+```
+
+## Estrutura do projeto
+
+```text
+cruzamento_de_dados/
+├── pyproject.toml             # Dependências e metadados Python
+├── uv.lock                    # Versões bloqueadas das dependências Python
+├── pipeline/
+│   ├── common.py              # Carga, normalização, datas e chaves de join
+│   ├── auditoria_dados.py     # Auditoria dos dados brutos e geração dos Parquets
+│   └── build_risk_engine.py   # Features, modelos, score, timeline e artefatos JSON
+├── data/
+│   ├── raw/                   # Planilhas XLSX fictícias de origem
+│   └── interim/               # Dados normalizados em Parquet
+├── reports/
+│   ├── 01_auditoria_dados.md  # Relatório da auditoria
+│   └── 02_modelo_risco.md     # Relatório do modelo e métricas
+└── app/
+    ├── data/                  # JSON consumido pelo frontend
+    ├── package.json           # Dependências e scripts Next.js
+    └── src/
+        ├── app/               # Páginas, layouts e API Routes
+        ├── components/        # Componentes reutilizáveis e gráficos
+        └── lib/               # Carga dos dados, filtros e tipos
+```
+
+## Arquitetura dos dados
+
+```text
+XLSX fictícios
+  Zabbix + Bitrix24 + Omie
+              │
+              ▼
+pipeline.common.py
+  normalização de datas e chaves
+              │
+              ▼
+pipeline/auditoria_dados.py
+  validação de joins e incidentes pareados
+              │
+              ▼
+Parquets em data/interim/
+              │
+              ▼
+pipeline/build_risk_engine.py
+  features 30/60/90d + modelos + explicação
+              │
+              ▼
+app/data/risk_*.json
+              │
+              ▼
+Next.js Server Components e API Routes
+              │
+              ▼
+Painel web
+```
+
+O app Next.js lê os JSONs apenas no servidor. As páginas recebem recortes dos dados já preparados, e o navegador não recebe os arquivos JSON completos.
+
+## Arquitetura do frontend
+
+- `app/src/app/`: páginas e API Routes do Next.js App Router.
+- `app/src/app/page.tsx`: painel executivo.
+- `app/src/app/fila/page.tsx`: fila prioritária de clientes.
+- `app/src/app/clientes/[id]/page.tsx`: raio-X de um cliente.
+- `app/src/app/arquitetura/page.tsx`: arquitetura, payload simulada e cenário “e se”.
+- `app/src/components/`: navegação, filtros, checklist, seletor de cliente e componentes visuais.
+- `app/src/components/charts/`: gráficos de faixas, perfis e linha do tempo.
+- `app/src/lib/data.ts`: leitura em cache dos JSONs, filtros, ranking e agregações.
+- `app/src/lib/types.ts`: tipos dos dados consumidos pelo frontend.
+- `app/src/lib/format.ts`: formatação de datas, moeda, porcentagem e números.
+
+Os JSONs são recarregados automaticamente pelo servidor quando o arquivo em disco muda.
+
+## Páginas
+
+| Rota | Função |
+|---|---|
+| `/` | Painel executivo, KPIs, faixas de risco e prevenção NOC |
+| `/fila` | Fila priorizada de clientes com filtros e busca |
+| `/clientes/[id]` | Diagnóstico, evidências, checklist e linha do tempo |
+| `/arquitetura` | Fluxo de dados, modelo, payload e simulador |
+
+## API somente leitura
+
+| Rota | Função |
+|---|---|
+| `GET /api/resumo` | Resumo filtrado da carteira |
+| `GET /api/clientes` | Lista paginada e ordenada de clientes |
+| `GET /api/clientes/[id]` | Dados completos de um cliente |
+| `GET /api/clientes/[id]/timeline` | Eventos dos últimos 90 dias |
+| `GET /api/clientes/[id]/bitrix-payload` | Payload simulada para o Bitrix24 |
+
+Exemplo:
+
+```bash
+curl "http://localhost:3000/api/resumo?empresa=EVOS&segmento=B2B"
+curl "http://localhost:3000/api/clientes?ordem=score&dir=desc&pagina=1"
+```
+
+## Dados e regras importantes
+
+- Data de corte: `2026-08-31 23:59:59` no fuso `America/Fortaleza`.
+- O pipeline aplica normalização de CNPJ, etiquetas e IDs.
+- Eventos Zabbix são pareados por `r_eventid`.
+- O modelo considera features anteriores à data de cancelamento.
+- Os perfis são: Técnico, Financeiro, Relacionamento e Misto.
+- As faixas são: Verde, Amarelo, Vermelho e Vermelho Crítico.
+- As integrações reais com Zabbix, Bitrix24 e Omie não estão implementadas nesta fase.
+
+## Atualização de dados
+
+Substitua ou atualize os XLSX em `data/raw/` e execute novamente:
+
+```bash
+uv run python -m pipeline.auditoria_dados
+uv run python -m pipeline.build_risk_engine
+```
+
+Depois reinicie o frontend caso ele tenha sido iniciado antes da alteração dos JSONs.
+
+## Problemas comuns
+
+### `uv` não encontrado
+
+Instale o gerenciador `uv` ou confira se ele está disponível no `PATH`.
+
+### Dependências Python não correspondem ao ambiente
+
+Na raiz do projeto, execute:
+
+```bash
+uv sync
+```
+
+### Arquivos JSON não encontrados
+
+Gere os artefatos antes de iniciar o frontend:
+
+```bash
+uv run python -m pipeline.build_risk_engine
+```
+
+### Dependências do frontend não encontradas
+
+Dentro de `app/`, execute:
+
+```bash
+npm install
+```
