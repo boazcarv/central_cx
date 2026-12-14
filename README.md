@@ -7,9 +7,6 @@ Cruza quedas e instabilidades (Zabbix), chamados e cancelamentos (Bitrix24) e pa
 cada cliente uma **nota de risco de 0 a 100**, o **motivo** e a **ação sugerida**, antes de o pedido de
 cancelamento chegar.
 
-- Protótipo navegável: https://claude.ai/artifact/EHavtHxzH6ziBmhUN8dPN9
-- Quadro com o desenho e a arquitetura: https://claude.ai/artifact/7MwPfcdtYhmaDkS2ncQuxf
-
 > Todos os dados são fictícios, gerados por simulação (LGPD). Nenhum dado real de cliente foi usado.
 > O pacote oficial do desafio está em `data/alunos/dados` e é carregado automaticamente pelo modo `xlsx`
 > em `config/fontes.yaml`. Também são dados fictícios.
