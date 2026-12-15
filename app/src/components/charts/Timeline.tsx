@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState } from "react";
 import { CartesianGrid, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
 
 import { brl, data, dataHora, duracao, FONTE_COR, int } from "@/lib/format";
@@ -104,9 +104,18 @@ function detalhe(e: EventoTimeline): string {
   }
 }
 
+const TICK_FMT = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Fortaleza" });
+
 export function Timeline({ eventos, inicio, fim }: { eventos: EventoTimeline[]; inicio: string; fim: string }) {
   const [ativas, setAtivas] = useState<Record<Fonte, boolean>>({ Zabbix: true, Bitrix24: true, Omie: true });
   const [soProblemas, setSoProblemas] = useState(false);
+  // O gráfico (Recharts/SVG, a parte mais cara do Raio-X) monta depois do 1º quadro, em transição de baixa
+  // prioridade: a rota abre imediatamente e a entrada (opacity/transform na GPU) não espera o SVG.
+  const [montado, setMontado] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => startTransition(() => setMontado(true)));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const x0 = new Date(inicio).getTime();
   const x1 = new Date(fim).getTime();
 
@@ -161,6 +170,9 @@ export function Timeline({ eventos, inicio, fim }: { eventos: EventoTimeline[]; 
       </div>
 
       <div className="w-full" style={{ height: 60 + lanesUsadas.length * 44 }}>
+        {!montado ? (
+          <div className="h-full w-full rounded-lg bg-surface-2/60" aria-hidden />
+        ) : (
         <ResponsiveContainer>
           <ScatterChart margin={{ top: 8, right: 16, bottom: 4, left: 8 }}>
             <CartesianGrid stroke="var(--line)" vertical={false} />
@@ -169,7 +181,7 @@ export function Timeline({ eventos, inicio, fim }: { eventos: EventoTimeline[]; 
               dataKey="x"
               domain={[x0, x1]}
               ticks={ticks}
-              tickFormatter={(v: number) => new Date(v).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Fortaleza" })}
+              tickFormatter={(v: number) => TICK_FMT.format(new Date(v))}
               tick={{ fill: "var(--ink-2)", fontSize: 11 }}
               axisLine={{ stroke: "var(--axis)" }}
               tickLine={false}
@@ -215,6 +227,7 @@ export function Timeline({ eventos, inicio, fim }: { eventos: EventoTimeline[]; 
             ))}
           </ScatterChart>
         </ResponsiveContainer>
+        )}
       </div>
 
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-2">

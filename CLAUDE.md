@@ -36,7 +36,30 @@ Todo cliente ativo em `2026-08-31` deve receber:
    - **Financeiro:** Peso majoritário de títulos `ATRASADO` no Omie ou quebra de padrão de pontualidade (considerar diferença entre `B2B` e `B2G`).
    - **Relacionamento / Uso:** Peso majoritário de chamados com `"(Negócio repetido)"`, SLA descumprido ou visitas técnicas sem resolução.
    - **Misto / Crítico:** 2 ou mais fontes relevantes simultâneas (ou agravante de `Vigência Fim` próxima).
-3. **Explicabilidade e Playbook:** Texto automático em linguagem natural listando evidências reais (Zabbix + Bitrix + Omie), interpretação do cenário e lista de ações práticas com **Dono** (`NOC`, `CS`, `Gestor de CS`, `Financeiro`) e **Prazo**.
+3. **Explicabilidade e Playbook:** Texto automático em linguagem natural listando evidências reais (Zabbix + Bitrix + Omie), interpretação do cenário e lista de ações práticas com **Dono** (`NOC`, `Comercial`, `Projetos`, `Financeiro`) e **Prazo**.
+
+## Equipes e Mobilização Multi-Setor (100% Bitrix24)
+- Donos das ações = frentes reais da Interjato (não usar "CS"/"Gestor de CS"):
+  - **NOC (Operações):** incidentes, causa raiz, visitas técnicas, revisão de chamados.
+  - **Comercial:** ponto focal de retenção (contato com o cliente, renovação, pedidos de cancelamento).
+  - **Projetos:** reavaliação técnica da solução (rota, última milha, redundância, equipamento).
+  - **Financeiro:** notificação e acompanhamento de títulos, crédito/abatimento por SLA.
+- Todo cliente em risco (`AMARELO`, `VERMELHO`, `VERMELHO CRÍTICO`) gera alerta/payload no Bitrix24 notificando **os 4 setores simultaneamente**, com **SLA de triagem de 24 horas** a partir do corte e um **Setor Líder** por perfil:
+  - Técnico agudo (incidente ativo no corte ou radar proativo) → NOC; Técnico crônico → Projetos.
+  - Financeiro → Financeiro; Relacionamento → Comercial.
+  - Misto → setor da fonte relevante de maior peso (Comercial segue como ponto focal de retenção).
+- Clientes `VERDE` marcados pelo radar proativo recebem alerta **preventivo** (NOC líder + Comercial), mesma triagem de 24h.
+
+## Radar de Atendimento Proativo
+- Flag `atendimento_proativo: true` quando um ponto do cliente tem **≥ 3 alarmes Zabbix (ou incidente ativo no corte) e ≥ 1 chamado** nos **últimos 14 dias**. Independe do Omie (destacar quando não há atraso), para abordar o cliente antes de ele reclamar.
+
+## Comunicação Proativa (canais integrados do Bitrix24)
+- Para clientes com alerta, gerar rascunhos para **WhatsApp (API Oficial Meta, via Canal Aberto)**, **SMS (API)** e **E-mail (Google Workspace)**, personalizados com o ponto afetado e o status do NOC/Comercial.
+- Contatos ficam como variáveis do CRM (`{{contato_principal}}`, `{{telefone_whatsapp}}`, `{{email_contato}}`); nenhuma mensagem é enviada nesta fase (envio depende de aprovação do Comercial).
+
+## KPIs de Piloto (Painel Executivo)
+- **Impacto do Piloto:** taxa de retenção configurável (ex.: 20%–40%) sobre os clientes em risco → cancelamentos evitados e MRR/ARR preservado, em duas leituras: direta (taxa × clientes/MRR em risco) e ajustada pela probabilidade do modelo.
+- **Mapa de Dores Recorrentes:** chamados (Problema × Causa raiz) e alarmes Zabbix dos últimos 90 dias dos clientes em risco, com melhoria interna sugerida por causa raiz.
 
 ## Estrutura de Pastas Esperada
 - `data/raw/` — planilhas `.xlsx` originais (somente leitura)

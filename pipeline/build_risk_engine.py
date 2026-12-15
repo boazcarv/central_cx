@@ -119,6 +119,7 @@ def carregar() -> Dados:
             "visita": ch["Status de conclusão da visita"].notna(),
             "fb_neg": ch["Feedback da visita"].eq("Negativo"),
             "problema": ch["[Suporte] - Problema"],
+            "causa": ch["[Suporte] - Causa Raiz"].fillna("Não informada"),
             "etapa": ch["Etapa"],
         }
     )
@@ -704,19 +705,28 @@ def interpretacao(perfil: str, faixa: str, relevantes: list[str], agravante_txt:
 
 
 def playbook(perfil: str, relevantes: list[str], faixa: str, c: pd.Series, extra: dict) -> list[dict]:
+    """Ações práticas com dono entre as 4 frentes da Interjato: NOC, Comercial, Projetos e Financeiro."""
     acoes: list[dict] = []
     alvo = relevantes if perfil == "misto" else [perfil]
     top_pts = ", ".join(extra["top_pontos_tecnicos"][:3]) or "pontos com mais falhas"
     if faixa == "VERDE" and not relevantes:
-        acoes.append(acao("Manter monitoramento automático e check-in de relacionamento no ciclo regular.", "CS", faixa))
         if extra["abertos"]:
             acoes.append(acao("Encerrar o incidente ativo no corte e confirmar normalização com o cliente.", "NOC", "VERMELHO"))
+        if extra["radar"]:
+            acoes.append(
+                acao(
+                    f"Abordagem preventiva: NOC informa o cliente sobre a instabilidade em {extra['radar'][0]['ponto_curto']} antes que ele reclame.",
+                    "NOC",
+                    "VERMELHO",
+                )
+            )
+        acoes.append(acao("Manter monitoramento automático e check-in de relacionamento no ciclo regular.", "Comercial", faixa))
         return acoes
     if perfil == "misto" or faixa == "VERMELHO CRÍTICO":
         acoes.append(
             acao(
-                "Abrir plano de recuperação da conta com responsáveis de NOC, CS e Financeiro e agendar reunião executiva com o cliente.",
-                "Gestor de CS",
+                "Conduzir o plano de recuperação da conta com NOC, Projetos e Financeiro e agendar reunião executiva com o cliente.",
+                "Comercial",
                 faixa,
             )
         )
@@ -724,29 +734,33 @@ def playbook(perfil: str, relevantes: list[str], faixa: str, c: pd.Series, extra
         if extra["abertos"]:
             acoes.append(acao("Tratar com prioridade o(s) incidente(s) ativo(s) no corte e informar o cliente da previsão de normalização.", "NOC", faixa, 0.5))
         acoes.append(acao(f"Análise de causa raiz das falhas recorrentes em {top_pts} (link, equipamento, última milha).", "NOC", faixa))
-        acoes.append(acao("Contato proativo com o cliente apresentando diagnóstico e plano de estabilização.", "CS", faixa, 1.5))
+        acoes.append(
+            acao(f"Reavaliar a solução técnica de {top_pts} (rota, última milha, redundância, equipamento) e propor adequação.", "Projetos", faixa, 2)
+        )
+        acoes.append(acao("Contato proativo com o cliente apresentando diagnóstico e plano de estabilização.", "Comercial", faixa, 1.5))
         if c["z_estouro_sla_90d"] > 0:
-            acoes.append(acao("Avaliar crédito/abatimento por descumprimento de SLA antes que o cliente solicite.", "Gestor de CS", faixa, 2))
+            acoes.append(acao("Calcular crédito/abatimento por descumprimento de SLA e validar com o Comercial antes que o cliente solicite.", "Financeiro", faixa, 2))
     if "financeiro" in alvo:
         if extra["segmento"] == "B2G":
             acoes.append(acao("Confirmar empenho, dotação orçamentária e fluxo de liquidação com o fiscal do contrato do órgão.", "Financeiro", faixa))
         else:
-            acoes.append(acao("Contatar o financeiro do cliente para regularizar títulos e propor parcelamento ou nova data de vencimento.", "Financeiro", faixa))
-        acoes.append(acao("Investigar se o atraso esconde insatisfação com o serviço ou corte de custos (ligação de CS).", "CS", faixa, 1.5))
+            acoes.append(acao("Notificar o financeiro do cliente e propor parcelamento ou nova data de vencimento para os títulos.", "Financeiro", faixa))
+        acoes.append(acao("Investigar com o cliente se o atraso esconde insatisfação com o serviço ou corte de custos.", "Comercial", faixa, 1.5))
     if "relacionamento" in alvo:
         alvos = [x for x, n in (("reincidentes", c["s_repetidos_90d"]), ("com SLA descumprido", c["s_sla_violado_90d"] + c["s_abertos_fora_prazo"])) if n]
         alvo_txt = " e ".join(alvos) if alvos else "dos últimos 90 dias"
-        acoes.append(acao(f"Revisar os chamados {alvo_txt} e retornar ao cliente com a solução definitiva.", "CS", faixa))
+        acoes.append(acao(f"Revisar os chamados {alvo_txt} e definir a solução definitiva.", "NOC", faixa))
         if c["s_visita_sem_resolucao_90d"] > 0:
             acoes.append(acao("Agendar nova visita técnica para as pendências não resolvidas.", "NOC", faixa))
-        acoes.append(acao("Ajustar priorização do cliente na fila de suporte e acompanhar o SLA de atendimento por 30 dias.", "Gestor de CS", faixa, 2))
+            acoes.append(acao("Reavaliar a viabilidade técnica da solução nos pontos com visita sem resolução.", "Projetos", faixa, 2))
+        acoes.append(acao("Retornar ao cliente com o plano de solução e acompanhar o SLA de atendimento por 30 dias.", "Comercial", faixa, 1.5))
     d = extra["dias_vigencia"]
     if d is not None and 0 <= d <= 120:
-        acoes.append(acao("Iniciar negociação antecipada de renovação contratual com proposta de valor.", "Gestor de CS", faixa, 2))
+        acoes.append(acao("Iniciar negociação antecipada de renovação contratual com proposta de valor.", "Comercial", faixa, 2))
     elif d is not None and d < 0:
-        acoes.append(acao("Formalizar aditivo de renovação do contrato em prorrogação tácita.", "Gestor de CS", faixa, 3))
+        acoes.append(acao("Formalizar aditivo de renovação do contrato em prorrogação tácita.", "Comercial", faixa, 3))
     if extra["pedidos"]:
-        acoes.append(acao("Acionar retenção sobre o pedido de cancelamento parcial em andamento (evitar evolução para contrato completo).", "Gestor de CS", faixa, 0.5))
+        acoes.append(acao("Acionar retenção sobre o pedido de cancelamento parcial em andamento (evitar evolução para contrato completo).", "Comercial", faixa, 0.5))
     # remove duplicatas preservando ordem
     vistos, final = set(), []
     for a in acoes:
@@ -754,6 +768,241 @@ def playbook(perfil: str, relevantes: list[str], faixa: str, c: pd.Series, extra
             vistos.add(a["acao"])
             final.append(a)
     return final
+
+
+# =========================================================================== mobilização / radar / comunicação
+
+SETORES = ("NOC", "Comercial", "Projetos", "Financeiro")
+SETOR_DESC = {
+    "NOC": "Operações",
+    "Comercial": "ponto focal de retenção",
+    "Projetos": "reavaliação técnica da solução",
+    "Financeiro": "notificação e acompanhamento",
+}
+SLA_TRIAGEM_H = 24
+RADAR_DIAS = 14  # janela curta do radar de atendimento proativo
+RADAR_MIN_INCIDENTES = 3
+
+
+def setor_lider(perfil: str, relevantes: list[str], ordem: dict, extra: dict) -> tuple[str, str]:
+    """Setor que lidera a triagem conforme o perfil (os 4 setores são sempre notificados).
+
+    Misto: lidera o setor da fonte relevante de maior peso; o Comercial segue como ponto focal de retenção.
+    """
+    base = perfil
+    if perfil == "misto":
+        cand = relevantes or ["tecnico", "financeiro", "relacionamento"]
+        base = min(cand, key=lambda g: ordem[g])
+    sufixo = f" (fonte de maior peso no perfil Misto)" if perfil == "misto" else ""
+    if base == "tecnico":
+        if extra["abertos"] or extra["radar"]:
+            return "NOC", "falha técnica aguda: incidente ativo ou concentração recente de alarmes" + sufixo
+        return "Projetos", "falha técnica crônica: recorrência em 90 dias pede reavaliação da solução" + sufixo
+    if base == "financeiro":
+        return "Financeiro", "atraso ou quebra de pontualidade no Omie" + sufixo
+    return "Comercial", "reincidência, SLA de atendimento ou visitas sem resolução" + sufixo
+
+
+def papeis_setores(c: pd.Series, extra: dict, acoes: list[dict]) -> dict[str, str]:
+    pts_txt = ", ".join(extra["top_pontos_tecnicos"][:2])
+    if extra["abertos"]:
+        noc = f"Tratar {len(extra['abertos'])} incidente(s) ativo(s) em {', '.join(sorted({_curto(a['ponto']) for a in extra['abertos']}))}."
+    elif extra["radar"]:
+        r = extra["radar"][0]
+        noc = f"Investigar {r['incidentes']} alarmes em {RADAR_DIAS} dias em {r['ponto_curto']} e acionar o cliente preventivamente."
+    elif c["z_incidentes_90d"] > 0:
+        noc = f"Causa raiz de {int(c['z_incidentes_90d'])} incidentes em 90 dias" + (f" ({pts_txt})." if pts_txt else ".")
+    else:
+        noc = "Monitoramento reforçado dos pontos por 30 dias (sem incidentes recentes)."
+    if c["z_incidentes_90d"] > 0 or c["s_visita_sem_resolucao_90d"] > 0:
+        proj = "Reavaliar a solução técnica (última milha, redundância, equipamento)" + (f" de {pts_txt}." if pts_txt else ".")
+    else:
+        proj = "Ciência; validar se há demanda de upgrade ou adequação da solução."
+    if c["f_titulos_atraso"] > 0:
+        fin = f"Acompanhar {int(c['f_titulos_atraso'])} título(s) em atraso ({brl(c['f_valor_atraso'])}) e propor negociação."
+    elif c["f_quebra_pontualidade"] >= 5:
+        fin = f"Monitorar a pontualidade (pagando {c['f_quebra_pontualidade']:.0f} dias mais tarde que o histórico)."
+    elif c["z_estouro_sla_90d"] > 0:
+        fin = "Sem pendências; pré-calcular crédito por SLA técnico descumprido."
+    else:
+        fin = "Ciência; sem pendências financeiras no Omie."
+    prox_com = next((a for a in acoes if a["dono"] == "Comercial"), None)
+    com = "Ponto focal da retenção: contato com o cliente" + (f" até {fdata(pd.Timestamp(prox_com['prazo']))}." if prox_com else ".")
+    if extra["pedidos"]:
+        com += " Há pedido de cancelamento parcial em andamento."
+    return {"NOC": noc, "Comercial": com, "Projetos": proj, "Financeiro": fin}
+
+
+def mobilizacao(perfil: str, relevantes: list[str], ordem: dict, faixa: str, c: pd.Series, extra: dict, acoes: list[dict]) -> dict | None:
+    """Alerta multi-setor (24h de SLA de triagem). Clientes VERDE só entram se o radar proativo os marcar."""
+    em_risco = faixa != "VERDE"
+    if not em_risco and not extra["radar"]:
+        return None
+    lider, motivo = setor_lider(perfil, relevantes, ordem, extra) if em_risco else ("NOC", "atendimento proativo (cliente VERDE com concentração recente de alarmes e chamados)")
+    notificados = list(SETORES) if em_risco else ["NOC", "Comercial"]
+    papeis = papeis_setores(c, extra, acoes)
+    if not em_risco:
+        papeis["Comercial"] = "Acompanhar a abordagem preventiva do NOC e reforçar o contato de relacionamento."
+    return {
+        "tipo": "risco" if em_risco else "preventivo",
+        "setor_lider": lider,
+        "motivo_lider": motivo,
+        "setores_notificados": notificados,
+        "sla_triagem_horas": SLA_TRIAGEM_H,
+        "alerta_em": CUTOFF.isoformat(),
+        "prazo_triagem": (CUTOFF + pd.Timedelta(hours=SLA_TRIAGEM_H)).isoformat(),
+        "papeis": {s: papeis[s] for s in notificados},
+    }
+
+
+def radar_proativo(D: "Dados", pontos_ativos: pd.Index) -> dict[int, list[dict]]:
+    """Pontos com concentração de alarmes Zabbix e chamados na janela curta (independe do Omie)."""
+    t0 = CUTOFF - pd.Timedelta(days=RADAR_DIAS)
+    inc = D.inc[(D.inc["ts_inicio"] > t0) & D.inc["ponto_id"].isin(pontos_ativos)]
+    tk = D.tk[(D.tk["criado"] > t0) & D.tk["ponto_id"].isin(pontos_ativos)]
+    zi = inc.groupby("ponto_id").agg(n=("eventid", "size"), sev=("severity", "max"), ult=("ts_inicio", "max"))
+    ab = inc[inc["aberto_no_corte"].fillna(False).astype(bool)].groupby("ponto_id").size()
+    ti = tk.groupby("ponto_id").size()
+    df = zi.join(ti.rename("chamados"), how="inner")
+    df["abertos"] = ab.reindex(df.index).fillna(0).astype(int)
+    df = df[(df["n"] >= RADAR_MIN_INCIDENTES) | (df["abertos"] > 0)]
+    tipos = inc.groupby("ponto_id")["name"].agg(lambda x: x.value_counts().index[0])
+    out: dict[int, list[dict]] = {}
+    for pid, r in df.sort_values(["n", "chamados"], ascending=False).iterrows():
+        nome = D.pontos.loc[pid, "Nome do Ponto"]
+        out.setdefault(int(D.pontos.loc[pid, "cliente_id"]), []).append(
+            {
+                "ponto_id": int(pid),
+                "ponto": nome,
+                "ponto_curto": _curto(nome),
+                "municipio": D.pontos.loc[pid, "Município do Ponto"],
+                "incidentes": int(r["n"]),
+                "incidentes_abertos": int(r["abertos"]),
+                "chamados": int(r["chamados"]),
+                "severidade_max": int(r["sev"]),
+                "alarme_principal": tipos.get(pid),
+                "ultimo_alarme": r["ult"],
+            }
+        )
+    return out
+
+
+def dores_cliente(D: "Dados", cid: int, pontos_ids: pd.Index) -> dict:
+    """Problemas técnicos e de suporte recorrentes do cliente nos últimos 90 dias (Mapa de Dores)."""
+    t0 = CUTOFF - HORIZON
+    tk = D.tk[(D.tk["cliente_id"] == cid) & (D.tk["criado"] > t0)]
+    viol = (tk["fech_eff"] > tk["prazo"]) & (tk["prazo"] <= CUTOFF)
+    ch = (
+        tk.assign(viol=viol)
+        .groupby(["problema", "causa"])
+        .agg(n=("id", "size"), repetidos=("repetido", "sum"), sla_violado=("viol", "sum"), visita_falha=("visita_falha", "sum"))
+        .reset_index()
+    )
+    inc = D.inc[D.inc["ponto_id"].isin(pontos_ids) & (D.inc["ts_inicio"] > t0)]
+    fim = inc["rec"].where(inc["rec"] <= CUTOFF, CUTOFF)
+    zb = (
+        inc.assign(min_=(fim - inc["ts_inicio"]).dt.total_seconds() / 60, sev5=inc["severity"].eq(5))
+        .groupby("name")
+        .agg(n=("eventid", "size"), indisp_min=("min_", "sum"), sev5=("sev5", "sum"), pontos=("ponto_id", "nunique"))
+        .reset_index()
+    )
+    return {
+        "chamados": [
+            {"problema": r.problema, "causa": r.causa, "n": r.n, "repetidos": r.repetidos, "sla_violado": r.sla_violado, "visita_sem_resolucao": r.visita_falha}
+            for r in ch.itertuples()
+        ],
+        "zabbix": [{"alarme": r.name, "n": r.n, "indisp_min": r.indisp_min, "sev5": r.sev5, "pontos": r.pontos} for r in zb.itertuples()],
+    }
+
+
+def comunicacao(item: dict, extra: dict, mob: dict) -> dict:
+    """Rascunhos prontos (WhatsApp, SMS, e-mail) enviados pelo Bitrix24. Contatos ficam como variáveis
+    do CRM: os dados são fictícios e nenhuma mensagem é enviada nesta fase."""
+    marca = "Mesotech" if item["empresa_contrato"] == "Mesotech" else "Interjato"
+    if extra["abertos"]:
+        a = extra["abertos"][0]
+        ponto, municipio = a["ponto"], next((p["municipio"] for p in item["pontos"] if p["id"] == a["ponto_id"]), "")
+        status_noc = f"em tratamento ({a['name'].lower()} desde {fdh(a['inicio'])})"
+        status_noc_curto = "ocorrência em tratamento"
+    elif extra["radar"]:
+        r = extra["radar"][0]
+        ponto, municipio = r["ponto"], r["municipio"]
+        status_noc = f"em análise ({r['incidentes']} alarmes nos últimos {RADAR_DIAS} dias), com monitoramento reforçado"
+        status_noc_curto = "em análise com monitoramento reforçado"
+    elif extra["top_pontos_tecnicos"]:
+        nome = next(p for p in item["pontos"] if _curto(p["nome"]) == extra["top_pontos_tecnicos"][0])
+        ponto, municipio = nome["nome"], nome["municipio"]
+        status_noc = "em análise de causa raiz das instabilidades dos últimos 90 dias"
+        status_noc_curto = "análise de causa raiz em andamento"
+    else:
+        ponto, municipio = None, None
+        status_noc = "operação normal, sem ocorrências ativas"
+        status_noc_curto = "operação normal"
+    prox_com = next((a for a in item["acoes"] if a["dono"] == "Comercial"), None)
+    data_com = fdata(pd.Timestamp(prox_com["prazo"])) if prox_com else fdata(pd.Timestamp(mob["prazo_triagem"]))
+    status_com = f"seu consultor comercial entrará em contato até {data_com}"
+    financeiro = item["perfil"] == "Financeiro" and item["financeiro"]["titulos_atrasados"] > 0
+    ponto_txt = f"o ponto {_curto(ponto)} ({municipio})" if ponto else "os seus serviços"
+
+    if financeiro and not extra["abertos"]:
+        assunto = f"{marca} | Acompanhamento da sua conta"
+        ponto_txt = "a sua conta e os seus serviços"
+        wa = (
+            f"Olá, {{{{contato_principal}}}}! Aqui é a equipe {marca}. Identificamos {item['financeiro']['titulos_atrasados']} "
+            f"título(s) em aberto e queremos ajudar a encontrar a melhor condição para regularização. "
+            f"Status do NOC: {status_noc_curto}. Além disso, {status_com}. Podemos conversar por aqui?"
+        )
+        sms = f"{marca}: temos uma proposta para regularizar titulos em aberto. Contato do consultor ate {data_com}. Duvidas: responda este SMS."
+    else:
+        assunto = f"{marca} | Atualização sobre {('o ponto ' + _curto(ponto)) if ponto else 'seus serviços'}"
+        wa = (
+            f"Olá, {{{{contato_principal}}}}! Aqui é o NOC {marca}. Estamos acompanhando de perto {ponto_txt}. "
+            f"Status do NOC: {status_noc}. Para alinharmos os próximos passos, {status_com}. "
+            "Se preferir, responda aqui mesmo."
+        )
+        sms = (
+            f"{marca}: NOC acompanhando {('ponto ' + _curto(ponto)) if ponto else 'seus servicos'} - {status_noc_curto}. "
+            f"Consultor comercial fara contato ate {data_com}."
+        )
+    corpo = (
+        f"Olá, {{{{contato_principal}}}},\n\n"
+        f"Queremos manter você informado sobre {ponto_txt}.\n\n"
+        f"• Status NOC (Operações): {status_noc}.\n"
+        f"• Status Comercial: {status_com}, com o plano de ação para a sua conta.\n"
+    )
+    if financeiro:
+        corpo += f"• Financeiro: há {item['financeiro']['titulos_atrasados']} título(s) em aberto; podemos propor parcelamento ou nova data de vencimento.\n"
+    corpo += f"\nSe preferir, responda este e-mail ou fale com {{{{responsavel_comercial}}}}.\n\nAtenciosamente,\nEquipe {marca}"
+    return {
+        "ponto_afetado": ponto,
+        "status_noc": status_noc,
+        "status_comercial": status_com,
+        "variaveis": ["{{contato_principal}}", "{{responsavel_comercial}}", "{{telefone_whatsapp}}", "{{email_contato}}"],
+        "canais": [
+            {
+                "canal": "WhatsApp",
+                "provedor": "API Oficial WhatsApp Business (Meta) via Canal Aberto do Bitrix24",
+                "metodo_sugerido": "imopenlines.crm.message.add",
+                "destino": "{{telefone_whatsapp}}",
+                "mensagem": wa,
+            },
+            {
+                "canal": "SMS",
+                "provedor": "Provedor de SMS (API) registrado no Bitrix24 (messageservice)",
+                "metodo_sugerido": "crm.activity.add (provedor SMS)",
+                "destino": "{{telefone_whatsapp}}",
+                "mensagem": sms,
+            },
+            {
+                "canal": "E-mail",
+                "provedor": "Google Workspace (caixa conectada ao Bitrix24)",
+                "metodo_sugerido": "crm.activity.add (TYPE_ID = 4, e-mail)",
+                "destino": "{{email_contato}}",
+                "assunto": assunto,
+                "mensagem": corpo,
+            },
+        ],
+    }
 
 
 # =========================================================================== JSON helpers
@@ -877,17 +1126,22 @@ CATEGORIA_SUGERIDA = {
 }
 
 
-def payload_bitrix(item: dict, perfil: str, ordem: dict, meus: pd.DataFrame) -> dict:
-    """Payload SIMULADO (nenhuma chamada é feita) para criar o card de risco e as tarefas no Bitrix24."""
+def payload_bitrix(item: dict, perfil: str, ordem: dict) -> dict:
+    """Payload SIMULADO (nenhuma chamada é feita): card de risco, triagem multi-setor (SLA 24h),
+    notificação dos setores, tarefas do playbook e rascunhos de comunicação com o cliente."""
+    mob = item["mobilizacao"]
     dominante = perfil if perfil != "misto" else min(("tecnico", "financeiro", "relacionamento"), key=lambda g: ordem[g])
     criticos = [p["nome"] for p in item["pontos"] if p["faixa"] in ("VERMELHO", "VERMELHO CRÍTICO")][:5]
     prox = item["acoes"][0] if item["acoes"] else None
+    grupo = lambda s_: f"<grupo:{s_}>"  # noqa: E731
     card = {
         "entityTypeId": 1040,
         "fields": {
-            "title": f"[Risco {item['faixa']}] {item['nome']}",
+            "title": f"[{'Risco ' + item['faixa'] if mob['tipo'] == 'risco' else 'Atendimento proativo'}] {item['nome']}",
             "companyId": item["id"],
             "stageId": "DT1040_7:NEW",
+            "assignedById": grupo(mob["setor_lider"]),
+            "observers": [grupo(s_) for s_ in mob["setores_notificados"] if s_ != mob["setor_lider"]],
             "opportunity": item["valor_mensal"],
             "currencyId": "BRL",
             "[Sugerido] Score de risco": item["score"],
@@ -896,6 +1150,11 @@ def payload_bitrix(item: dict, perfil: str, ordem: dict, meus: pd.DataFrame) -> 
             "[Sugerido] Perfil dominante": item["perfil"],
             "[Sugerido] Fontes relevantes": item["fontes_relevantes"],
             "[Sugerido] Categoria do motivo": CATEGORIA_SUGERIDA[dominante],
+            "[Sugerido] Setor líder": mob["setor_lider"],
+            "[Sugerido] Setores mobilizados": mob["setores_notificados"],
+            "[Sugerido] SLA de triagem (h)": mob["sla_triagem_horas"],
+            "[Sugerido] Prazo de triagem": mob["prazo_triagem"],
+            "[Sugerido] Atendimento proativo": item["atendimento_proativo"],
             "[Sugerido] Valor mensal impactado": item["valor_mensal"],
             "[Sugerido] Pontos críticos": criticos,
             "[Sugerido] Evidências": [e["texto"] for e in item["evidencias"]],
@@ -905,13 +1164,44 @@ def payload_bitrix(item: dict, perfil: str, ordem: dict, meus: pd.DataFrame) -> 
             "[Sugerido] Data de corte do diagnóstico": CUTOFF.isoformat(),
         },
     }
+    outros = [s_ for s_ in mob["setores_notificados"] if s_ != mob["setor_lider"]]
+    triagem = {
+        "metodo": "tasks.task.add",
+        "payload": {
+            "fields": {
+                "TITLE": f"[Triagem {mob['sla_triagem_horas']}h] {item['nome']}: alinhar NOC, Comercial, Projetos e Financeiro"
+                if mob["tipo"] == "risco"
+                else f"[Triagem {mob['sla_triagem_horas']}h] {item['nome']}: abordagem preventiva NOC + Comercial",
+                "RESPONSIBLE_ID": grupo(mob["setor_lider"]),
+                "ACCOMPLICES": [grupo(s_) for s_ in outros],
+                "DEADLINE": mob["prazo_triagem"],
+                "PRIORITY": 2,
+                "DESCRIPTION": "\n".join(f"{s_}: {t}" for s_, t in mob["papeis"].items()),
+                "UF_CRM_TASK": [f"CO_{item['id']}"],
+                "TAGS": ["churn-risk", "triagem-24h", mob["setor_lider"]],
+            }
+        },
+    }
+    notificacoes = [
+        {
+            "metodo": "im.notify.system.add",
+            "payload": {
+                "USER_ID": grupo(s_),
+                "MESSAGE": (
+                    f"{'[LÍDER] ' if s_ == mob['setor_lider'] else ''}{item['nome']} ({item['faixa']}, score {int(item['score'])}): "
+                    f"{mob['papeis'][s_]} Triagem até {fdh(pd.Timestamp(mob['prazo_triagem']))}."
+                ),
+            },
+        }
+        for s_ in mob["setores_notificados"]
+    ]
     tarefas = [
         {
             "metodo": "tasks.task.add",
             "payload": {
                 "fields": {
                     "TITLE": a["acao"],
-                    "RESPONSIBLE_ID": f"<grupo:{a['dono']}>",
+                    "RESPONSIBLE_ID": grupo(a["dono"]),
                     "DEADLINE": f"{a['prazo']}T18:00:00-03:00",
                     "UF_CRM_TASK": [f"CO_{item['id']}"],
                     "TAGS": ["churn-risk", item["perfil"].lower(), a["dono"]],
@@ -920,11 +1210,21 @@ def payload_bitrix(item: dict, perfil: str, ordem: dict, meus: pd.DataFrame) -> 
         }
         for a in item["acoes"]
     ]
+    rascunhos = [
+        {
+            "metodo": ch_["metodo_sugerido"],
+            "canal": ch_["canal"],
+            "status": "rascunho (aguarda aprovação do Comercial)",
+            "payload": {k: v for k, v in ch_.items() if k in ("destino", "assunto", "mensagem")},
+        }
+        for ch_ in item["comunicacao"]["canais"]
+    ]
     return {
         "simulado": True,
         "destino": "Bitrix24",
         "observacao": "Payload ilustrativo; nenhuma chamada externa é realizada nesta fase (LGPD).",
-        "chamadas": [{"metodo": "crm.item.add", "payload": card}, *tarefas],
+        "chamadas": [{"metodo": "crm.item.add", "payload": card}, triagem, *notificacoes, *tarefas],
+        "comunicacao_cliente": rascunhos,
     }
 
 
@@ -1130,6 +1430,7 @@ def main() -> None:
     consumo = pts.loc[pts_ativos, setores].sum(axis=1)
     pct_sla = consumo / pts.loc[pts_ativos, "SLA (Em minutos)"]
     lim_sla = pct_sla.quantile(0.90)
+    radar = radar_proativo(D, pts_ativos)
     inv_last = D.inv[D.inv["emissao"] < T_SCORE].sort_values("emissao").groupby("cliente_id").tail(1).set_index("cliente_id")
 
     clientes_json = []
@@ -1174,6 +1475,7 @@ def main() -> None:
             "segmento": e["Segmento da Empresa"],
             "vig_fim": inv_last["vig_fim"].get(cid),
             "top_pontos_tecnicos": top_tec,
+            "radar": radar.get(int(cid), []),
         }
         vf = extra["vig_fim"]
         extra["dias_vigencia"] = None if pd.isna(vf) else int((vf - CUTOFF.normalize()).days)
@@ -1287,12 +1589,25 @@ def main() -> None:
             "motivo_resumido": motivo_resumido(c, perfil, ordem, extra),
             "cenarios": cenarios[cid],
             "evidencias": ev,
-            "interpretacao": interpretacao(perfil, c["faixa"], relevantes, "; ".join(agr_txt) or None, c["prob"], base_c),
+            "interpretacao": interpretacao(
+                perfil,
+                c["faixa"],
+                relevantes,
+                "; ".join(agr_txt) or None,
+                round(float(c["prob"]), 4),
+                round(float(base_c), 4),
+            ),
             "acoes": acoes,
             "pontos": pontos_json,
         }
-        if c["faixa"] != "VERDE":
-            item["integracao_simulada"] = payload_bitrix(item, perfil, ordem, meus)
+        item["atendimento_proativo"] = bool(extra["radar"])
+        item["radar_proativo"] = extra["radar"]
+        mob = mobilizacao(perfil, relevantes, ordem, c["faixa"], c, extra, acoes)
+        if mob:
+            item["mobilizacao"] = mob
+            item["dores_90d"] = dores_cliente(D, int(cid), meus.index)
+            item["comunicacao"] = comunicacao(item, extra, mob)
+            item["integracao_simulada"] = payload_bitrix(item, perfil, ordem)
         clientes_json.append(item)
 
     # ---------------------------------------------------------- resumo + saída
@@ -1318,6 +1633,14 @@ def main() -> None:
         "incidentes_abertos_no_corte": int(len(abertos)),
         "clientes_com_cancelamento_em_andamento": int(sum(x["cancelamento_em_andamento"] for x in clientes_json)),
         "pontos_com_cancelamento_em_andamento": len(pts_pend),
+        "atendimento_proativo": int(sum(x["atendimento_proativo"] for x in clientes_json)),
+        "atendimento_proativo_sem_atraso_omie": int(
+            sum(x["atendimento_proativo"] and x["financeiro"]["titulos_atrasados"] == 0 for x in clientes_json)
+        ),
+        "setor_lider": {
+            s_: int(sum(x.get("mobilizacao", {}).get("setor_lider") == s_ and x["faixa"] != "VERDE" for x in clientes_json))
+            for s_ in SETORES
+        },
     }
 
     def _info(i):
@@ -1342,6 +1665,15 @@ def main() -> None:
             },
             "cenarios": {k: v[0] for k, v in CENARIOS.items()},
             "taxa_base_cliente_90d": base_c,
+            "setores": [{"setor": s_, "papel": SETOR_DESC[s_]} for s_ in SETORES],
+            "sla_triagem_horas": SLA_TRIAGEM_H,
+            "radar_proativo": {
+                "janela_dias": RADAR_DIAS,
+                "regra": (
+                    f"ponto com ≥{RADAR_MIN_INCIDENTES} alarmes Zabbix (ou incidente ativo no corte) e ≥1 chamado no mesmo "
+                    f"ponto nos últimos {RADAR_DIAS} dias; independe do Omie"
+                ),
+            },
             "taxa_base_ponto_90d": base_p,
         },
         "resumo": resumo,
@@ -1447,7 +1779,17 @@ def escrever_relatorio(info_c, info_p, info_agg, taxa_faixa, resumo, clientes, C
         "- **Técnico / Financeiro / Relacionamento**: a única fonte relevante; sem fonte relevante, a de maior contribuição com sinal observado.\n"
         "- Financeiro compara atraso com o próprio histórico do cliente e com a mediana do segmento (B2G paga estruturalmente mais tarde que B2B).\n"
     )
-    w("## 6. Limitações\n")
+    w("## 6. Mobilização multi-setor e radar proativo\n")
+    w(
+        f"- Todo cliente AMARELO/VERMELHO/VERMELHO CRÍTICO gera alerta para **NOC, Comercial, Projetos e Financeiro** com SLA de triagem de {SLA_TRIAGEM_H} h.\n"
+        "- Setor líder: Técnico agudo (incidente ativo ou radar) → NOC; Técnico crônico → Projetos; Financeiro → Financeiro; "
+        "Relacionamento e Misto → Comercial (ponto focal de retenção).\n"
+        f"- Setor líder (clientes em risco): " + ", ".join(f"{k} {v}" for k, v in resumo["setor_lider"].items()) + ".\n"
+        f"- Radar de atendimento proativo: ponto com ≥{RADAR_MIN_INCIDENTES} alarmes Zabbix (ou incidente ativo) e ≥1 chamado nos últimos "
+        f"{RADAR_DIAS} dias. Clientes marcados: **{resumo['atendimento_proativo']}** "
+        f"({resumo['atendimento_proativo_sem_atraso_omie']} sem atraso no Omie). Clientes VERDE marcados recebem alerta preventivo para NOC + Comercial.\n"
+    )
+    w("## 7. Limitações\n")
     w(
         "- Poucos positivos (≈ 130 pedidos em 24 meses); ~35% dos pedidos são por encerramento da unidade, pouco previsível pelos sinais operacionais.\n"
         "- A probabilidade de cliente usa `max` como limite inferior de P(algum pedido); contagens correlacionadas entre pontos não são somadas.\n"

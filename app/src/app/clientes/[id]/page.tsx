@@ -1,14 +1,17 @@
-import { ArrowLeft, Ban, Database, Gauge, Network, RadioTower, Receipt, TicketCheck } from "lucide-react";
+import { ArrowLeft, Ban, BellRing, Database, Gauge, MessagesSquare, Network, Radar, RadioTower, Receipt, TicketCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ActionChecklist } from "@/components/ActionChecklist";
+import { ComunicacaoProativa } from "@/components/ComunicacaoProativa";
+import { DisparoAlerta } from "@/components/motion/DisparoAlerta";
+import { Reveal, RevealRow } from "@/components/motion/Reveal";
 import { Timeline } from "@/components/charts/Timeline";
-import { Card, FaixaBadge, PerfilChip } from "@/components/ui";
+import { Card, DonoTag, FaixaBadge, PerfilChip } from "@/components/ui";
 import { empresaCurta, getCliente, getSnapshot, getTimeline } from "@/lib/data";
 import { brl, data, dataHora, duracao, FAIXA_COR, scoreTxt, GRUPO_COR, GRUPO_ROTULO, int, num, pct, vigenciaTexto } from "@/lib/format";
-import { JANELAS, type Cliente, type Evidencia, type Grupo, type Ponto } from "@/lib/types";
+import { JANELAS, SETORES, type Cliente, type Evidencia, type Grupo, type Ponto } from "@/lib/types";
 
 export async function generateMetadata({ params }: PageProps<"/clientes/[id]">): Promise<Metadata> {
   const c = getCliente(Number((await params).id));
@@ -56,6 +59,16 @@ export default async function RaioX({ params }: PageProps<"/clientes/[id]">) {
         </dl>
       </header>
 
+      {c.atendimento_proativo && (
+        <div className="card mb-4 flex flex-wrap items-center gap-2 border-l-4 px-4 py-3 text-sm" style={{ borderLeftColor: "var(--cat-1)" }}>
+          <Radar size={16} style={{ color: "var(--cat-1)" }} aria-hidden />
+          <span className="font-medium">Atendimento proativo:</span>
+          {c.radar_proativo[0].incidentes} alarmes Zabbix e {c.radar_proativo[0].chamados} chamado(s) em {c.radar_proativo[0].ponto_curto} nos últimos{" "}
+          {meta.radar_proativo.janela_dias} dias
+          {c.financeiro.titulos_atrasados === 0 && " (sem atraso no Omie)"}. Abordar o cliente antes que ele reclame.
+        </div>
+      )}
+
       {c.cancelamento_em_andamento && (
         <div className="card mb-4 flex items-center gap-2 border-l-4 px-4 py-3 text-sm" style={{ borderLeftColor: "var(--st-critical)" }}>
           <Ban size={16} style={{ color: "var(--st-critical)" }} aria-hidden />
@@ -63,7 +76,7 @@ export default async function RaioX({ params }: PageProps<"/clientes/[id]">) {
         </div>
       )}
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <Reveal className="grid gap-4 xl:grid-cols-3">
         <Card
           className="xl:col-span-2"
           title={
@@ -138,24 +151,105 @@ export default async function RaioX({ params }: PageProps<"/clientes/[id]">) {
         <Card title="Checklist de ações" subtitle="Playbook com dono e prazo (a partir do corte)">
           <ActionChecklist clienteId={c.id} acoes={c.acoes} />
         </Card>
+      </Reveal>
+
+      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+        <Card
+          title={
+            <span className="flex items-center gap-2">
+              <BellRing size={16} aria-hidden /> Mobilização multi-setor
+            </span>
+          }
+          subtitle={
+            c.mobilizacao
+              ? `Alerta ${c.mobilizacao.tipo === "risco" ? "de risco" : "preventivo"} no Bitrix24 · triagem em ${c.mobilizacao.sla_triagem_horas}h`
+              : "Sem alerta: cliente Verde e fora do radar proativo"
+          }
+        >
+          <Mobilizacao c={c} />
+        </Card>
+        <Card
+          className="xl:col-span-2"
+          title={
+            <span className="flex items-center gap-2">
+              <MessagesSquare size={16} aria-hidden /> Comunicação Proativa (Bitrix24)
+            </span>
+          }
+          subtitle="Mensagens prontas para WhatsApp (API Oficial Meta), SMS (API) e E-mail (Google Workspace), com o ponto afetado e o status do NOC e do Comercial"
+        >
+          {c.comunicacao ? (
+            <ComunicacaoProativa com={c.comunicacao} />
+          ) : (
+            <p className="text-sm text-ink-2">
+              Cliente Verde sem concentração recente de alarmes: nenhuma comunicação proativa é sugerida. Mantém o contato de relacionamento no
+              ciclo regular.
+            </p>
+          )}
+        </Card>
       </div>
 
+      <Reveal className="mt-4">
       <Card
-        className="mt-4"
         title="Linha do tempo unificada — últimos 90 dias"
         subtitle={`Zabbix × Bitrix24 × Omie de ${data(tl.meta.inicio)} a ${data(tl.meta.fim)} · passe o mouse para detalhes`}
       >
         <Timeline eventos={tl.eventos} inicio={tl.meta.inicio} fim={tl.meta.fim} />
       </Card>
+      </Reveal>
 
-      <Card className="mt-4" title="Saúde por ponto (bitrix_pontos)" subtitle="Ordenado pelo score do ponto; destacados os que puxam o score do cliente">
-        <TabelaPontos c={c} />
-      </Card>
+      <Reveal className="mt-4">
+        <Card title="Saúde por ponto (bitrix_pontos)" subtitle="Ordenado pelo score do ponto; destacados os que puxam o score do cliente">
+          <TabelaPontos c={c} />
+        </Card>
+      </Reveal>
 
       <Card className="mt-4" title="Métricas do cliente por janela" subtitle="Soma dos pontos ativos (30 / 60 / 90 dias antes do corte)">
         <MetricasJanelas c={c} />
       </Card>
     </>
+  );
+}
+
+function Mobilizacao({ c }: { c: Cliente }) {
+  const m = c.mobilizacao;
+  if (!m) {
+    return <p className="text-sm text-ink-2">Os setores não são acionados; o monitoramento automático segue ativo.</p>;
+  }
+  return (
+    <div className="space-y-4">
+      <div className="rounded-lg bg-surface-2 p-3">
+        <div className="text-xs text-ink-2">Setor líder</div>
+        <div className="mt-1">
+          <DonoTag dono={m.setor_lider} />
+        </div>
+        <p className="mt-1.5 text-xs text-ink-2 first-letter:uppercase">{m.motivo_lider}</p>
+        <div className="tabular mt-2 text-xs">
+          Triagem até <span className="font-medium">{dataHora(m.prazo_triagem)}</span>
+          <span className="text-ink-2"> (alerta em {dataHora(m.alerta_em)})</span>
+        </div>
+      </div>
+      <DisparoAlerta
+        prazo={dataHora(m.prazo_triagem)}
+        setores={SETORES.map((s) => ({ setor: s, papel: m.papeis[s], notificado: m.setores_notificados.includes(s), lider: s === m.setor_lider }))}
+      />
+      {c.radar_proativo.length > 0 && (
+        <div>
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-medium">
+            <Radar size={13} aria-hidden /> Pontos no radar proativo
+          </div>
+          <ul className="space-y-1 text-xs">
+            {c.radar_proativo.map((p) => (
+              <li key={p.ponto_id} className="flex justify-between gap-2">
+                <span className="truncate">{p.ponto_curto}</span>
+                <span className="tabular whitespace-nowrap text-ink-2">
+                  {p.incidentes} alarmes · {p.chamados} ch.{p.incidentes_abertos > 0 && " · ativo"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -307,8 +401,9 @@ function TabelaPontos({ c }: { c: Cliente }) {
             const destaque = puxa(p, i);
             const consumo = Object.values(p.consumo_sla_setor_min).reduce((s, v) => s + v, 0);
             return (
-              <tr
+              <RevealRow
                 key={p.id}
+                index={i}
                 className={`border-t border-line align-top ${destaque ? "bg-surface-2" : ""}`}
                 style={destaque ? { boxShadow: `inset 3px 0 0 ${FAIXA_COR[p.faixa]}` } : undefined}
               >
@@ -345,7 +440,7 @@ function TabelaPontos({ c }: { c: Cliente }) {
                     {p.sem_eventos_zabbix && <span className="text-ink-2">sem eventos Zabbix</span>}
                   </div>
                 </td>
-              </tr>
+              </RevealRow>
             );
           })}
         </tbody>

@@ -13,9 +13,12 @@ export interface Evidencia {
   texto: string;
 }
 
+export type Setor = "NOC" | "Comercial" | "Projetos" | "Financeiro";
+export const SETORES: Setor[] = ["NOC", "Comercial", "Projetos", "Financeiro"];
+
 export interface Acao {
   acao: string;
-  dono: string;
+  dono: Setor;
   prazo_dias: number;
   prazo: string;
 }
@@ -70,6 +73,52 @@ export interface Cenario {
   prob: number;
 }
 
+export interface Mobilizacao {
+  tipo: "risco" | "preventivo";
+  setor_lider: Setor;
+  motivo_lider: string;
+  setores_notificados: Setor[];
+  sla_triagem_horas: number;
+  alerta_em: string;
+  prazo_triagem: string;
+  papeis: Partial<Record<Setor, string>>;
+}
+
+export interface RadarPonto {
+  ponto_id: number;
+  ponto: string;
+  ponto_curto: string;
+  municipio: string;
+  incidentes: number;
+  incidentes_abertos: number;
+  chamados: number;
+  severidade_max: number;
+  alarme_principal: string;
+  ultimo_alarme: string;
+}
+
+export interface DoresCliente {
+  chamados: { problema: string; causa: string; n: number; repetidos: number; sla_violado: number; visita_sem_resolucao: number }[];
+  zabbix: { alarme: string; n: number; indisp_min: number; sev5: number; pontos: number }[];
+}
+
+export interface CanalComunicacao {
+  canal: "WhatsApp" | "SMS" | "E-mail";
+  provedor: string;
+  metodo_sugerido: string;
+  destino: string;
+  assunto?: string;
+  mensagem: string;
+}
+
+export interface Comunicacao {
+  ponto_afetado: string | null;
+  status_noc: string;
+  status_comercial: string;
+  variaveis: string[];
+  canais: CanalComunicacao[];
+}
+
 export type VigenciaStatus = "vigente" | "a_vencer_90d" | "vencida_em_prorrogacao" | "sem_dado";
 
 export interface Cliente {
@@ -118,6 +167,11 @@ export interface Cliente {
   interpretacao: string;
   acoes: Acao[];
   pontos: Ponto[];
+  atendimento_proativo: boolean;
+  radar_proativo: RadarPonto[];
+  mobilizacao?: Mobilizacao;
+  comunicacao?: Comunicacao;
+  dores_90d?: DoresCliente;
   integracao_simulada?: unknown;
 }
 
@@ -149,6 +203,9 @@ export interface Meta {
   };
   taxa_base_cliente_90d: number;
   taxa_base_ponto_90d: number;
+  setores: { setor: Setor; papel: string }[];
+  sla_triagem_horas: number;
+  radar_proativo: { janela_dias: number; regra: string };
 }
 
 export interface Snapshot {
@@ -202,4 +259,7 @@ export interface LinhaFila {
   proxima_acao: Acao | null;
   n_acoes: number;
   cancelamento_em_andamento: boolean;
+  setor_lider: Setor | null;
+  prazo_triagem: string | null;
+  atendimento_proativo: boolean;
 }

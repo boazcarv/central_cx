@@ -1,26 +1,53 @@
-import { ArrowDown, ArrowRight, Boxes, Braces, Cpu, Database, FileJson, Lock, MonitorSmartphone, RadioTower, Receipt, Send, TicketCheck } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  BellRing,
+  Boxes,
+  Braces,
+  Cpu,
+  Database,
+  FileJson,
+  Lock,
+  Mail,
+  MessageCircle,
+  MessageSquareText,
+  MonitorSmartphone,
+  Radar,
+  RadioTower,
+  Receipt,
+  Send,
+  TicketCheck,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
+import { ClienteLink } from "@/components/ClienteLink";
 import { ClientePicker } from "@/components/ClientePicker";
+import { DisparoAlerta } from "@/components/motion/DisparoAlerta";
 import { CopyButton } from "@/components/CopyButton";
-import { Card, FaixaBadge, PageHeader } from "@/components/ui";
+import { Card, DonoTag, FaixaBadge, PageHeader } from "@/components/ui";
 import { WhatIf, type CarteiraItem } from "@/components/WhatIf";
 import { getCliente, getSnapshot } from "@/lib/data";
-import { brl, FAIXA_ROTULO, int, num, pct, scoreTxt } from "@/lib/format";
-import { FAIXAS } from "@/lib/types";
+import { brl, dataHora, FAIXA_ROTULO, int, num, pct, scoreTxt } from "@/lib/format";
+import { FAIXAS, SETORES } from "@/lib/types";
+
+type Chamada = { metodo: string; payload: Record<string, unknown> };
+type Payload = { chamadas: Chamada[]; comunicacao_cliente: { metodo: string; canal: string; status: string }[] };
 
 export default async function Arquitetura({ searchParams }: PageProps<"/arquitetura">) {
   const sp = await searchParams;
   const snap = getSnapshot();
-  const elegiveis = snap.clientes.filter((c) => c.faixa !== "VERDE");
+  const elegiveis = snap.clientes.filter((c) => c.integracao_simulada);
   const pedido = Number(Array.isArray(sp.cliente) ? sp.cliente[0] : sp.cliente);
   const c = (Number.isFinite(pedido) && getCliente(pedido)) || elegiveis[0];
   const payload = c.integracao_simulada ?? null;
   const json = payload ? JSON.stringify(payload, null, 2) : "";
 
   const opcoes = [
-    ...elegiveis.map((x) => ({ id: x.id, label: `${scoreTxt(x.score)} · ${FAIXA_ROTULO[x.faixa]} · ${x.nome}` })),
-    ...(c.faixa === "VERDE" ? [{ id: c.id, label: `${scoreTxt(c.score)} · Verde · ${c.nome}` }] : []),
+    ...elegiveis.map((x) => ({
+      id: x.id,
+      label: `${scoreTxt(x.score)} · ${FAIXA_ROTULO[x.faixa]}${x.mobilizacao?.tipo === "preventivo" ? " (proativo)" : ""} · ${x.nome}`,
+    })),
+    ...(!c.integracao_simulada ? [{ id: c.id, label: `${scoreTxt(c.score)} · Verde · ${c.nome}` }] : []),
   ];
 
   const carteira: CarteiraItem[] = snap.clientes.map((x) => ({
@@ -28,6 +55,12 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
     f: Object.fromEntries(Object.entries(x.cenarios).map(([k, v]) => [k, FAIXAS.indexOf(v.faixa)])),
   }));
   const { meta } = snap;
+  const p = payload as Payload | null;
+  const sequencia = p
+    ? Object.entries(
+        p.chamadas.reduce<Record<string, number>>((acc, ch) => ({ ...acc, [ch.metodo]: (acc[ch.metodo] ?? 0) + 1 }), {}),
+      )
+    : [];
   const mc = meta.modelo.cliente;
   const mp = meta.modelo.ponto;
 
@@ -53,7 +86,16 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
               titulo="Modelos scikit-learn"
               texto={`cliente: ${mc.modelo} · ponto: ${mp.modelo} · validação temporal (AUC ${num(meta.modelo.agregado_holdout.roc_auc, 2)})`}
             />
-            <Bloco icon={<Braces size={14} />} titulo="Perfis + playbook" texto="contribuição por fonte → Técnico / Financeiro / Relacionamento / Misto; ações com dono e prazo" />
+            <Bloco
+              icon={<Braces size={14} />}
+              titulo="Perfis + playbook"
+              texto="contribuição por fonte → Técnico / Financeiro / Relacionamento / Misto; ações com dono (NOC, Comercial, Projetos, Financeiro) e prazo"
+            />
+            <Bloco
+              icon={<Radar size={14} />}
+              titulo="Radar proativo"
+              texto={`alarmes Zabbix + chamados no mesmo ponto em ${meta.radar_proativo.janela_dias} dias → atendimento_proativo`}
+            />
           </Coluna>
           <Seta />
           <Coluna titulo="Artefatos">
@@ -63,14 +105,20 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
           <Seta />
           <Coluna titulo="Consumo">
             <Bloco icon={<MonitorSmartphone size={14} />} titulo="Next.js (servidor)" texto="Server Components + /api/*: só recortes chegam ao navegador" />
-            <Bloco icon={<Send size={14} />} cor="var(--cat-3)" titulo="Bitrix24 (futuro)" texto="crm.item.add + tasks.task.add — hoje apenas simulado" tracejado />
+            <Bloco
+              icon={<Send size={14} />}
+              cor="var(--cat-3)"
+              titulo="Bitrix24 (futuro)"
+              texto="card + triagem 24h + notificação dos 4 setores + tarefas + WhatsApp/SMS/E-mail; hoje apenas simulado"
+              tracejado
+            />
           </Coluna>
         </div>
         <div className="mt-4 grid gap-2 text-xs text-ink-2 md:grid-cols-2">
           <div className="rounded-lg bg-surface-2 p-3">
             <div className="mb-1 font-medium text-ink">API (somente leitura, servidor)</div>
-            <code className="block">GET /api/resumo?empresa=&amp;segmento=&amp;perfil=</code>
-            <code className="block">GET /api/clientes?ordem=score|valor&amp;faixa=&amp;pagina=</code>
+            <code className="block">GET /api/resumo?empresa=&amp;segmento=&amp;perfil= (KPIs, piloto, mobilização, mapa de dores)</code>
+            <code className="block">GET /api/clientes?ordem=score|valor&amp;faixa=&amp;lider=&amp;proativo=1&amp;pagina=</code>
             <code className="block">GET /api/clientes/{"{id}"}</code>
             <code className="block">GET /api/clientes/{"{id}"}/timeline</code>
             <code className="block">GET /api/clientes/{"{id}"}/bitrix-payload</code>
@@ -87,6 +135,111 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         <Card
+          title={
+            <span className="flex items-center gap-2">
+              <BellRing size={16} aria-hidden /> Mobilização multi-setor (100% Bitrix24)
+            </span>
+          }
+          subtitle={`Todo cliente Amarelo, Vermelho ou Crítico notifica os 4 setores ao mesmo tempo; um setor lidera a triagem em ${meta.sla_triagem_horas}h`}
+        >
+          <ol className="space-y-2 text-xs">
+            {[
+              ["crm.item.add", "Card de risco no funil de retenção com os campos [Sugerido] (score, perfil, setor líder, prazo de triagem)."],
+              ["tasks.task.add", `Tarefa de triagem com prazo de ${meta.sla_triagem_horas}h: responsável = setor líder, co-executores = demais setores.`],
+              ["im.notify.system.add × 4", "Notificação para NOC, Comercial, Projetos e Financeiro com o papel de cada um no caso."],
+              ["tasks.task.add × N", "Uma tarefa por ação do playbook, com dono e prazo."],
+              ["Canais abertos / atividades", "Rascunhos de WhatsApp, SMS e e-mail para aprovação do Comercial."],
+            ].map(([m, t], i) => (
+              <li key={m} className="flex gap-3">
+                <span className="tabular flex size-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[11px] font-medium">{i + 1}</span>
+                <span>
+                  <code className="font-medium">{m}</code> <span className="text-ink-2">— {t}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <table className="mt-4 w-full text-xs">
+            <thead className="text-ink-2">
+              <tr>
+                <th className="py-1 text-left font-normal">Setor</th>
+                <th className="py-1 text-left font-normal">Papel</th>
+                <th className="py-1 text-left font-normal">Lidera quando</th>
+              </tr>
+            </thead>
+            <tbody>
+              {meta.setores.map(({ setor, papel }) => (
+                <tr key={setor} className="border-t border-line align-top">
+                  <td className="py-1.5 pr-2">
+                    <DonoTag dono={setor} />
+                  </td>
+                  <td className="py-1.5 pr-2 text-ink-2">{papel}</td>
+                  <td className="py-1.5 text-ink-2">{LIDERA[setor]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-xs text-ink-2">
+            Clientes Verdes marcados pelo radar proativo recebem alerta preventivo só para NOC e Comercial, com a mesma triagem de {meta.sla_triagem_horas}h.
+          </p>
+          <div className="mt-4 border-t border-line pt-4">
+            <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-medium">Simular para {c.nome}</span>
+              <FaixaBadge faixa={c.faixa} score={c.score} />
+            </div>
+            {c.mobilizacao ? (
+              <DisparoAlerta
+                key={c.id}
+                prazo={dataHora(c.mobilizacao.prazo_triagem)}
+                setores={SETORES.map((s) => ({
+                  setor: s,
+                  papel: c.mobilizacao?.papeis[s],
+                  notificado: !!c.mobilizacao?.setores_notificados.includes(s),
+                  lider: s === c.mobilizacao?.setor_lider,
+                }))}
+              />
+            ) : (
+              <p className="text-xs text-ink-2">Cliente Verde fora do radar: nenhum alerta é disparado.</p>
+            )}
+          </div>
+        </Card>
+
+        <Card title="Canais integrados do Bitrix24" subtitle="Comunicação proativa com o cliente, disparada a partir do card de risco">
+          <div className="grid gap-3">
+            {[
+              {
+                icon: <MessageCircle size={14} />,
+                titulo: "WhatsApp: API Oficial (Meta)",
+                texto: "Conector do WhatsApp Business no Canal Aberto do Bitrix24; mensagem vinculada ao card (imopenlines.crm.message.add).",
+              },
+              {
+                icon: <MessageSquareText size={14} />,
+                titulo: "SMS (API)",
+                texto: "Provedor de SMS registrado no Bitrix24 (messageservice); texto curto com o status do NOC e o prazo do Comercial.",
+              },
+              {
+                icon: <Mail size={14} />,
+                titulo: "E-mail (Google Workspace)",
+                texto: "Caixa do Google Workspace conectada ao CRM; e-mail registrado como atividade do card (crm.activity.add, tipo e-mail).",
+              },
+            ].map((b) => (
+              <Bloco key={b.titulo} icon={b.icon} cor="var(--cat-3)" titulo={b.titulo} texto={b.texto} tracejado />
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-ink-2">
+            As mensagens são geradas no pipeline com o ponto afetado e o status do NOC e do Comercial; contatos ficam como variáveis do CRM
+            (<code>{"{{contato_principal}}"}</code>, <code>{"{{telefone_whatsapp}}"}</code>, <code>{"{{email_contato}}"}</code>). Nenhum envio é feito nesta
+            fase. Veja as mensagens de cada cliente no Raio-X.
+          </p>
+          {c.comunicacao && (
+            <ClienteLink href={`/clientes/${c.id}`} className="mt-2 inline-block text-xs text-accent hover:underline">
+              Abrir mensagens de {c.nome} no Raio-X
+            </ClienteLink>
+          )}
+        </Card>
+      </div>
+
+      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+        <Card
           title="Payload simulado para o Bitrix24"
           subtitle={
             <span className="inline-flex flex-wrap items-center gap-2">
@@ -96,9 +249,30 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
           action={payload ? <CopyButton texto={json} /> : undefined}
         >
           {payload ? (
-            <JsonView json={json} />
+            <>
+              {c.mobilizacao && (
+                <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="text-ink-2">Líder:</span> <DonoTag dono={c.mobilizacao.setor_lider} />
+                  <span className="text-ink-2">· notifica {c.mobilizacao.setores_notificados.join(", ")} · triagem até {dataHora(c.mobilizacao.prazo_triagem)}</span>
+                </div>
+              )}
+              <div className="mb-3 flex flex-wrap gap-1.5 text-[11px]">
+                {sequencia.map(([m, n]) => (
+                  <span key={m} className="rounded-md bg-surface-2 px-1.5 py-0.5">
+                    <code>{m}</code> × {n}
+                  </span>
+                ))}
+                {p && p.comunicacao_cliente.length > 0 && (
+                  <span className="rounded-md bg-surface-2 px-1.5 py-0.5">{p.comunicacao_cliente.length} rascunhos de comunicação</span>
+                )}
+              </div>
+              <JsonView json={json} />
+            </>
           ) : (
-            <p className="text-sm text-ink-2">Cliente Verde: nenhum card é criado no Bitrix24 (apenas monitoramento). Escolha um cliente Amarelo ou Vermelho.</p>
+            <p className="text-sm text-ink-2">
+              Cliente Verde fora do radar proativo: nenhum card é criado no Bitrix24 (apenas monitoramento). Escolha um cliente Amarelo, Vermelho ou com atendimento
+              proativo.
+            </p>
           )}
         </Card>
 
@@ -128,6 +302,13 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
     </>
   );
 }
+
+const LIDERA: Record<string, string> = {
+  NOC: "Técnico agudo (incidente ativo ou radar proativo)",
+  Comercial: "Relacionamento; Misto com relacionamento como maior peso",
+  Projetos: "Técnico crônico (recorrência em 90 dias)",
+  Financeiro: "Financeiro (atraso ou quebra de pontualidade)",
+};
 
 function Coluna({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (

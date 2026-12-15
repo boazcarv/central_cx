@@ -1,11 +1,14 @@
 "use client";
 
+import { LayoutGroup, motion } from "framer-motion";
 import { ArrowRight, FlaskConical } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { brlK, FAIXA_COR, FAIXA_ROTULO, int, pct, scoreTxt } from "@/lib/format";
 import { FAIXAS, type Cenario, type Faixa } from "@/lib/types";
 
+import { AnimatedNumber as N } from "./motion/AnimatedNumber";
+import { TRANSICAO } from "./motion/tokens";
 import { FaixaBadge } from "./ui";
 
 type Chave = "i" | "b" | "c";
@@ -62,18 +65,21 @@ export function WhatIf({
 
   return (
     <div>
-      <div className="mb-4 inline-flex rounded-lg bg-surface-2 p-0.5 text-xs">
-        {(["cliente", "carteira"] as const).map((e) => (
-          <button
-            key={e}
-            type="button"
-            onClick={() => setEscopo(e)}
-            className={`rounded-md px-3 py-1 ${escopo === e ? "bg-surface font-medium shadow-sm" : "text-ink-2"}`}
-          >
-            {e === "cliente" ? `Este cliente` : "Carteira inteira"}
-          </button>
-        ))}
-      </div>
+      <LayoutGroup id="whatif-escopo">
+        <div className="mb-4 inline-flex rounded-lg bg-surface-2 p-0.5 text-xs">
+          {(["cliente", "carteira"] as const).map((e) => (
+            <button
+              key={e}
+              type="button"
+              onClick={() => setEscopo(e)}
+              className={`relative rounded-md px-3 py-1 ${escopo === e ? "font-medium text-ink" : "text-ink-2"}`}
+            >
+              {escopo === e && <motion.span layoutId="escopo-ativo" transition={TRANSICAO} className="absolute inset-0 rounded-md bg-surface shadow-sm" aria-hidden />}
+              <span className="relative">{e === "cliente" ? `Este cliente` : "Carteira inteira"}</span>
+            </button>
+          ))}
+        </div>
+      </LayoutGroup>
 
       <fieldset className="space-y-2">
         <legend className="mb-2 text-xs text-ink-2">E se…</legend>
@@ -115,9 +121,11 @@ export function WhatIf({
             <ArrowRight className="text-ink-2" />
             <div>
               <div className="text-xs text-ink-2">Cenário</div>
-              <div className="tabular text-3xl font-semibold">{scoreTxt(sim.score)}</div>
+              <N className="block text-3xl font-semibold" value={sim.score} format="score" />
               <FaixaBadge faixa={sim.faixa} />
-              <div className="mt-1 text-xs text-ink-2">{pct(sim.prob)} em 90d</div>
+              <div className="mt-1 text-xs text-ink-2">
+                <N value={sim.prob} format="pct" /> em 90d
+              </div>
             </div>
             <div className="ml-auto text-right">
               <div className="text-xs text-ink-2">Variação</div>
@@ -156,7 +164,9 @@ export function WhatIf({
                       </span>
                     </td>
                     <td className="py-1.5 text-right">{int(port.base.n[i])}</td>
-                    <td className="py-1.5 text-right font-medium">{int(port.sim.n[i])}</td>
+                    <td className="py-1.5 text-right font-medium">
+                      <N value={port.sim.n[i]} />
+                    </td>
                     <td className="py-1.5 text-right text-ink-2">{d === 0 ? "—" : (d > 0 ? "+" : "") + d}</td>
                   </tr>
                 );
@@ -164,7 +174,9 @@ export function WhatIf({
               <tr className="border-t border-line">
                 <td className="py-1.5">MRR em risco (Vermelho/Crítico)</td>
                 <td className="py-1.5 text-right">{brlK(port.base.mrr)}</td>
-                <td className="py-1.5 text-right font-medium">{brlK(port.sim.mrr)}</td>
+                <td className="py-1.5 text-right font-medium">
+                  <N value={port.sim.mrr} format="brlK" />
+                </td>
                 <td className="py-1.5 text-right text-ink-2">{brlK(port.sim.mrr - port.base.mrr)}</td>
               </tr>
             </tbody>

@@ -1,10 +1,12 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, CircleSlash } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, CircleSlash, Radar } from "lucide-react";
 import Link from "next/link";
 
+import { ClienteLink } from "@/components/ClienteLink";
+
 import { Filters } from "@/components/Filters";
-import { DonoTag, FaixaBadge, PageHeader, PerfilChip } from "@/components/ui";
+import { DonoTag, FaixaBadge, PageHeader, PerfilChip, PulsoUrgencia } from "@/components/ui";
 import { filtrarClientes, linhaFila, ordenar, parseFiltros, parseOrdem, resumir, type Ordem } from "@/lib/data";
-import { brl, brlK, data, int, vigenciaTexto } from "@/lib/format";
+import { brl, brlK, data, dataHora, int, vigenciaTexto } from "@/lib/format";
 
 const POR_PAGINA = 50;
 
@@ -46,18 +48,18 @@ export default async function Fila({ searchParams }: PageProps<"/fila">) {
   return (
     <>
       <PageHeader
-        title="Fila Priorizada de Ação (CS)"
-        subtitle={`${int(filtrados.length)} clientes · ${int(r.clientesEmRisco)} em Vermelho/Crítico · MRR em risco ${brlK(r.mrrEmRisco)}`}
+        title="Fila Priorizada · Triagem 24h"
+        subtitle={`${int(filtrados.length)} clientes · ${int(r.clientesEmRisco)} em Vermelho/Crítico · MRR em risco ${brlK(r.mrrEmRisco)} · alertas para NOC, Comercial, Projetos e Financeiro com triagem em 24h`}
       >
-        <Filters campos={["q", "empresa", "segmento", "perfil", "faixa"]} valores={f} preservar={{ ordem, dir }} />
+        <Filters campos={["q", "empresa", "segmento", "perfil", "faixa", "lider", "proativo"]} valores={f} preservar={{ ordem, dir }} />
       </PageHeader>
 
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[1040px] table-fixed text-sm">
+        <table className="w-full min-w-[1080px] table-fixed text-sm">
           <thead className="border-b border-line text-left text-xs text-ink-2">
             <tr>
               <th className="w-[23%] px-3 py-2 font-medium">Cliente</th>
-              <SortTh o="score" className="w-[150px]">
+              <SortTh o="score" className="w-[178px]">
                 Score · perfil
               </SortTh>
               <th className="px-3 py-2 font-medium">Motivo resumido</th>
@@ -84,17 +86,22 @@ export default async function Fila({ searchParams }: PageProps<"/fila">) {
             {linhas.map((l, i) => (
               <tr key={l.id} className="border-b border-line align-top last:border-0 hover:bg-surface-2">
                 <td className="px-3 py-2.5">
-                  <Link href={`/clientes/${l.id}`} className="block truncate font-medium hover:underline" title={l.nome}>
+                  <ClienteLink href={`/clientes/${l.id}`} className="block truncate font-medium hover:underline" title={l.nome}>
                     <span className="mr-1 text-xs font-normal text-ink-2">{(atual - 1) * POR_PAGINA + i + 1}.</span>
                     {l.nome}
-                  </Link>
+                  </ClienteLink>
                   <div className="truncate text-xs text-ink-2">
                     {l.segmento} · {l.empresa} · #{l.id}
                     {l.cancelamento_em_andamento && <span className="ml-1 font-medium text-ink">· cancel. parcial em curso</span>}
                   </div>
+                  {l.atendimento_proativo && (
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-medium" title="Concentração recente de alarmes Zabbix e chamados: abordar antes de o cliente reclamar">
+                      <Radar size={12} aria-hidden /> Atendimento proativo <PulsoUrgencia cor="var(--cat-1)" />
+                    </span>
+                  )}
                 </td>
                 <td className="px-3 py-2.5">
-                  <FaixaBadge faixa={l.faixa} score={l.score} />
+                  <FaixaBadge faixa={l.faixa} score={l.score} pulse />
                   <div className="mt-1">
                     <PerfilChip perfil={l.perfil} />
                   </div>
@@ -122,6 +129,11 @@ export default async function Fila({ searchParams }: PageProps<"/fila">) {
                       <div className="mt-1 truncate text-ink-2" title={l.proxima_acao.acao}>
                         {l.proxima_acao.acao}
                       </div>
+                      {l.setor_lider && l.prazo_triagem && (
+                        <div className="mt-1 truncate text-ink-2" title="Os 4 setores são notificados; o líder conduz a triagem">
+                          Líder: <span className="font-medium text-ink">{l.setor_lider}</span> · triagem até {dataHora(l.prazo_triagem)}
+                        </div>
+                      )}
                     </>
                   ) : (
                     "—"

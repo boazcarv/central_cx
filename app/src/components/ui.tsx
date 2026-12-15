@@ -11,8 +11,24 @@ const FAIXA_ICONE = {
   VERDE: CircleCheck,
 } as const;
 
+/**
+ * Pulso de urgência controlado: `animate-ping` (transform + opacity, GPU) num ponto de 8 px,
+ * ciclo lento de 1,6 s e desligado quando o sistema pede menos movimento.
+ */
+export function PulsoUrgencia({ cor }: { cor: string }) {
+  return (
+    <span className="relative inline-flex size-2" aria-hidden>
+      <span
+        className="absolute inline-flex size-full animate-ping rounded-full opacity-60 [animation-duration:1.6s] motion-reduce:animate-none"
+        style={{ background: cor }}
+      />
+      <span className="relative inline-flex size-2 rounded-full" style={{ background: cor }} />
+    </span>
+  );
+}
+
 /** Faixa = status: ícone + rótulo + cor (nunca só cor). Texto na tinta do sistema. */
-export function FaixaBadge({ faixa, score, size = "sm" }: { faixa: Faixa; score?: number; size?: "sm" | "lg" }) {
+export function FaixaBadge({ faixa, score, size = "sm", pulse = false }: { faixa: Faixa; score?: number; size?: "sm" | "lg"; pulse?: boolean }) {
   const Icon = FAIXA_ICONE[faixa];
   const cor = FAIXA_COR[faixa];
   const lg = size === "lg";
@@ -24,6 +40,7 @@ export function FaixaBadge({ faixa, score, size = "sm" }: { faixa: Faixa; score?
       <Icon size={lg ? 16 : 13} style={{ color: cor }} aria-hidden />
       {score !== undefined && <span className="tabular font-semibold">{scoreTxt(score)}</span>}
       <span>{FAIXA_ROTULO[faixa]}</span>
+      {pulse && faixa === "VERMELHO CRÍTICO" && <PulsoUrgencia cor={cor} />}
     </span>
   );
 }
@@ -54,7 +71,7 @@ export function Card({ title, subtitle, action, children, className = "" }: {
   className?: string;
 }) {
   return (
-    <section className={`card p-5 ${className}`}>
+    <section className={`card cv-auto p-5 ${className}`}>
       {(title || action) && (
         <header className="mb-4 flex items-start justify-between gap-3">
           <div>

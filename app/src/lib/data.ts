@@ -6,11 +6,13 @@ import path from "node:path";
 import {
   FAIXAS,
   PERFIS,
+  SETORES,
   type Cliente,
   type EventoTimeline,
   type Faixa,
   type LinhaFila,
   type Perfil,
+  type Setor,
   type Snapshot,
   type Timeline,
 } from "./types";
@@ -66,6 +68,8 @@ export interface Filtros {
   segmento?: "B2B" | "B2G";
   perfil?: Perfil;
   faixa?: Faixa;
+  lider?: Setor;
+  proativo?: "1";
   q?: string;
 }
 
@@ -82,6 +86,9 @@ export function parseFiltros(sp: SP): Filtros {
   if (perfil && (PERFIS as string[]).includes(perfil)) f.perfil = perfil as Perfil;
   const faixa = one(sp.faixa);
   if (faixa && (FAIXAS as string[]).includes(faixa)) f.faixa = faixa as Faixa;
+  const lider = one(sp.lider);
+  if (lider && (SETORES as string[]).includes(lider)) f.lider = lider as Setor;
+  if (one(sp.proativo) === "1") f.proativo = "1";
   const q = one(sp.q)?.trim();
   if (q) f.q = q;
   return f;
@@ -100,6 +107,8 @@ export function filtrarClientes(f: Filtros): Cliente[] {
       (!f.segmento || c.segmento === f.segmento) &&
       (!f.perfil || c.perfil === f.perfil) &&
       (!f.faixa || c.faixa === f.faixa) &&
+      (!f.lider || c.mobilizacao?.setor_lider === f.lider) &&
+      (!f.proativo || c.atendimento_proativo) &&
       (!q ||
         normaliza(c.nome).includes(q) ||
         String(c.id) === f.q ||
@@ -160,7 +169,7 @@ export type Resumo = ReturnType<typeof resumir>;
 
 /** Próxima ação = menor prazo; em empate, a ação específica vence o "plano de recuperação" genérico. */
 export function proximaAcao(c: Cliente) {
-  const generica = (t: string) => t.startsWith("Abrir plano de recuperação");
+  const generica = (t: string) => t.startsWith("Conduzir o plano de recuperação");
   return [...c.acoes].sort((a, b) => a.prazo_dias - b.prazo_dias || Number(generica(a.acao)) - Number(generica(b.acao)))[0] ?? null;
 }
 
@@ -181,6 +190,9 @@ export function linhaFila(c: Cliente): LinhaFila {
     proxima_acao: proximaAcao(c),
     n_acoes: c.acoes.length,
     cancelamento_em_andamento: c.cancelamento_em_andamento,
+    setor_lider: c.mobilizacao?.setor_lider ?? null,
+    prazo_triagem: c.mobilizacao?.prazo_triagem ?? null,
+    atendimento_proativo: c.atendimento_proativo,
   };
 }
 
@@ -212,4 +224,111 @@ export function parseOrdem(sp: SP): { ordem: Ordem; dir: "asc" | "desc"; pagina:
   const dir = d === "asc" || d === "desc" ? d : padraoAsc ? "asc" : "desc";
   const pagina = Math.max(1, Number.parseInt(one(sp.pagina) ?? "1", 10) || 1);
   return { ordem, dir, pagina };
+}
+
+// ------------------------------------------------------------------ piloto, mobilização e mapa de dores
+
+/** Faixas que disparam alerta multi-setor (NOC, Comercial, Projetos e Financeiro) com triagem em 24h. */
+export const EM_ALERTA: Faixa[] = ["VERMELHO CRÍTICO", "VERMELHO", "AMARELO"];
+
+export interface BasePiloto {
+  faixa: Faixa;
+  clientes: number;
+  cancelEsperados: number; // Σ probabilidade 90d
+  mrr: number;
+  mrrEsperado: number; // Σ valor × probabilidade
+}
+
+export function basePiloto(clientes: Cliente[]): BasePiloto[] {
+  return EM_ALERTA.map((faixa) => {
+    const cs = clientes.filter((c) => c.faixa === faixa);
+    return {
+      faixa,
+      clientes: cs.length,
+      cancelEsperados: cs.reduce((s, c) => s + c.probabilidade_90d, 0),
+      mrr: cs.reduce((s, c) => s + c.valor_mensal, 0),
+      mrrEsperado: cs.reduce((s, c) => s + c.valor_mensal * c.probabilidade_90d, 0),
+    };
+  });
+}
+
+export function resumoMobilizacao(clientes: Cliente[]) {
+  const porLider = Object.fromEntries(SETORES.map((s) => [s, { clientes: 0, mrr: 0 }])) as Record<Setor, { clientes: number; mrr: number }>;
+  let risco = 0;
+  let preventivo = 0;
+  let prazo: string | null = null;
+  for (const c of clientes) {
+    const m = c.mobilizacao;
+    if (!m) continue;
+    prazo = m.prazo_triagem;
+    if (m.tipo === "preventivo") {
+      preventivo += 1;
+      continue;
+    }
+    risco += 1;
+    porLider[m.setor_lider].clientes += 1;
+    porLider[m.setor_lider].mrr += c.valor_mensal;
+  }
+  return { risco, preventivo, porLider, prazo };
+}
+
+export interface DorChamado {
+  problema: string;
+  causa: string;
+  chamados: number;
+  clientes: number;
+  repetidos: number;
+  slaViolado: number;
+  visitaSemResolucao: number;
+  mrr: number;
+}
+
+export interface DorZabbix {
+  alarme: string;
+  incidentes: number;
+  clientes: number;
+  pontos: number;
+  indispMin: number;
+  sev5: number;
+}
+
+/** Agrupa os problemas de suporte (Problema × Causa raiz) e os alarmes Zabbix dos últimos 90 dias. */
+export function mapaDores(clientes: Cliente[]) {
+  const ch = new Map<string, DorChamado & { _cli: Set<number> }>();
+  const zb = new Map<string, DorZabbix & { _cli: Set<number> }>();
+  for (const c of clientes) {
+    const d = c.dores_90d;
+    if (!d) continue;
+    for (const x of d.chamados) {
+      const k = `${x.problema}|${x.causa}`;
+      const o =
+        ch.get(k) ??
+        { problema: x.problema, causa: x.causa, chamados: 0, clientes: 0, repetidos: 0, slaViolado: 0, visitaSemResolucao: 0, mrr: 0, _cli: new Set<number>() };
+      o.chamados += x.n;
+      o.repetidos += x.repetidos;
+      o.slaViolado += x.sla_violado;
+      o.visitaSemResolucao += x.visita_sem_resolucao;
+      if (!o._cli.has(c.id)) {
+        o._cli.add(c.id);
+        o.mrr += c.valor_mensal;
+      }
+      ch.set(k, o);
+    }
+    for (const x of d.zabbix) {
+      const o = zb.get(x.alarme) ?? { alarme: x.alarme, incidentes: 0, clientes: 0, pontos: 0, indispMin: 0, sev5: 0, _cli: new Set<number>() };
+      o.incidentes += x.n;
+      o.pontos += x.pontos;
+      o.indispMin += x.indisp_min;
+      o.sev5 += x.sev5;
+      o._cli.add(c.id);
+      zb.set(x.alarme, o);
+    }
+  }
+  const limpa = <T extends { _cli: Set<number>; clientes: number }>(o: T) => {
+    const { _cli, ...rest } = o;
+    return { ...rest, clientes: _cli.size } as Omit<T, "_cli">;
+  };
+  const chamados = [...ch.values()].map(limpa).sort((a, b) => b.chamados - a.chamados);
+  const zabbix = [...zb.values()].map(limpa).sort((a, b) => b.incidentes - a.incidentes);
+  return { chamados, zabbix, clientes: clientes.filter((c) => c.dores_90d).length };
 }

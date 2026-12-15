@@ -1,6 +1,6 @@
 # Modelo de Risco de Churn — Treino, Validação e Scoring
 
-_Gerado em 2026-12-14 14:56 por `pipeline/build_risk_engine.py`._  
+_Gerado em 2026-12-15 12:39 por `pipeline/build_risk_engine.py`._  
 **Data de corte:** `2026-08-31T23:59:59-03:00` · **Horizonte:** 90 dias · **Saída:** `app/data/risk_snapshot.json`
 
 ## 1. Desenho anti-vazamento
@@ -127,7 +127,14 @@ Clientes ativos pontuados: **920** · pontos ativos: **4234** · incidentes aber
 - **Técnico / Financeiro / Relacionamento**: a única fonte relevante; sem fonte relevante, a de maior contribuição com sinal observado.
 - Financeiro compara atraso com o próprio histórico do cliente e com a mediana do segmento (B2G paga estruturalmente mais tarde que B2B).
 
-## 6. Limitações
+## 6. Mobilização multi-setor e radar proativo
+
+- Todo cliente AMARELO/VERMELHO/VERMELHO CRÍTICO gera alerta para **NOC, Comercial, Projetos e Financeiro** com SLA de triagem de 24 h.
+- Setor líder: Técnico agudo (incidente ativo ou radar) → NOC; Técnico crônico → Projetos; Financeiro → Financeiro; Relacionamento e Misto → Comercial (ponto focal de retenção).
+- Setor líder (clientes em risco): NOC 10, Comercial 80, Projetos 30, Financeiro 36.
+- Radar de atendimento proativo: ponto com ≥3 alarmes Zabbix (ou incidente ativo) e ≥1 chamado nos últimos 14 dias. Clientes marcados: **35** (27 sem atraso no Omie). Clientes VERDE marcados recebem alerta preventivo para NOC + Comercial.
+
+## 7. Limitações
 
 - Poucos positivos (≈ 130 pedidos em 24 meses); ~35% dos pedidos são por encerramento da unidade, pouco previsível pelos sinais operacionais.
 - A probabilidade de cliente usa `max` como limite inferior de P(algum pedido); contagens correlacionadas entre pontos não são somadas.

@@ -34,7 +34,10 @@ export function ActionChecklist({ clienteId, acoes }: { clienteId: number; acoes
           {n} de {acoes.length} concluída(s)
         </span>
         <div className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-good transition-all" style={{ width: `${acoes.length ? (100 * n) / acoes.length : 0}%` }} />
+          <div
+            className="h-full origin-left rounded-full bg-good transition-transform duration-200 ease-out"
+            style={{ transform: `scaleX(${acoes.length ? n / acoes.length : 0})` }}
+          />
         </div>
       </div>
       <ul className="space-y-1.5">

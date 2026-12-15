@@ -201,6 +201,30 @@ curl "http://localhost:3000/api/resumo?empresa=EVOS&segmento=B2B"
 curl "http://localhost:3000/api/clientes?ordem=score&dir=desc&pagina=1"
 ```
 
+## Validação pré-demo
+
+Execute os testes de integridade, anti-leakage, métricas e scoring sintético:
+
+```bash
+uv run pytest
+```
+
+Para validar o build e medir a aplicação com limite de 1 GiB e 1 CPU:
+
+```bash
+docker build -t interjato-churn-mvp:test .
+docker run -d --name interjato-churn-mvp-test \
+  --memory=1g --cpus=1 -p 127.0.0.1:3100:3000 interjato-churn-mvp:test
+uv run python tests/load_test.py \
+  --base-url http://127.0.0.1:3100 \
+  --container interjato-churn-mvp-test \
+  --memory-limit-mib 1024 --duration 30 --users 10 30 50
+docker stop interjato-churn-mvp-test
+docker rm interjato-churn-mvp-test
+```
+
+O benchmark percorre a página inicial, a listagem filtrada, a API de listagem e páginas/API de detalhe de um cliente crítico. O resultado detalhado da validação pré-demo fica em `reports/03_validacao_modelo_e_carga.md`.
+
 ## Dados e regras importantes
 
 - Data de corte: `2026-08-31 23:59:59` no fuso `America/Fortaleza`.

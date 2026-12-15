@@ -76,3 +76,13 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
 }
+
+/*
+ * Cards fora da tela não passam por estilo/layout/pintura até se aproximarem do viewport:
+ * filtros e navegação re-renderizam páginas longas sem pagar o layout do que não está visível.
+ * `auto` lembra a última altura real, então não há salto de rolagem.
+ */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}

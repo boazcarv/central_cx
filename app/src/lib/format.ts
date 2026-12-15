@@ -9,11 +9,25 @@ const brlCompact = new Intl.NumberFormat("pt-BR", {
 });
 const numFmt = new Intl.NumberFormat("pt-BR");
 const TZ = "America/Fortaleza";
+const dataFmt = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ });
+const dataHoraFmt = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: TZ,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
 
 export const brl = (v: number) => brlFmt.format(v);
 export const brlK = (v: number) => brlCompact.format(v);
-export const num = (v: number, casas = 0) =>
-  v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+// Formatadores Intl criados uma vez (criar um por chamada custa caro em listas e animações).
+const numFmts = new Map<number, Intl.NumberFormat>();
+export const num = (v: number, casas = 0) => {
+  let f = numFmts.get(casas);
+  if (!f) numFmts.set(casas, (f = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas })));
+  return f.format(v);
+};
 export const int = (v: number) => numFmt.format(Math.round(v));
 export const pct = (v: number, casas = 1) => `${num(100 * v, casas)}%`;
 
@@ -24,19 +38,12 @@ export function data(iso: string | null | undefined): string {
     const [y, m, d] = iso.split("-");
     return `${d}/${m}/${y}`;
   }
-  return new Date(iso).toLocaleDateString("pt-BR", { timeZone: TZ });
+  return dataFmt.format(new Date(iso));
 }
 
 export function dataHora(iso: string | null | undefined): string {
   if (!iso) return "—";
-  return new Date(iso).toLocaleString("pt-BR", {
-    timeZone: TZ,
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  return dataHoraFmt.format(new Date(iso));
 }
 
 export function duracao(min: number): string {
@@ -99,8 +106,8 @@ export function vigenciaTexto(status: VigenciaStatus, dias: number | null): stri
 export const DONO_COR: Record<string, string> = {
   NOC: "var(--cat-1)",
   Financeiro: "var(--cat-2)",
-  CS: "var(--cat-3)",
-  "Gestor de CS": "var(--cat-4)",
+  Comercial: "var(--cat-3)",
+  Projetos: "var(--cat-4)",
 };
 
 /** Score exibido truncado (74,9 → 74) para nunca contradizer o limiar da faixa. */
