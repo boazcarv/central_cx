@@ -1,6 +1,6 @@
 # Modelo de Risco de Churn — Treino, Validação e Scoring
 
-_Gerado em 2026-12-15 12:39 por `pipeline/build_risk_engine.py`._  
+_Gerado em 2026-12-15 17:55 por `pipeline/build_risk_engine.py`._  
 **Data de corte:** `2026-08-31T23:59:59-03:00` · **Horizonte:** 90 dias · **Saída:** `app/data/risk_snapshot.json`
 
 ## 1. Desenho anti-vazamento

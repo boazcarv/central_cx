@@ -1,75 +1,31 @@
 "use client";
 
 import { unzipSync } from "fflate";
-import { AlertCircle, CheckCircle2, FileSpreadsheet, LoaderCircle, Upload } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  FileArchive,
+  FileSpreadsheet,
+  Files,
+  FolderOpen,
+  LoaderCircle,
+  Plus,
+  Trash2,
+  Upload,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 
+import { SCHEMAS } from "@/lib/operacao/planilhaSchemas";
+
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
+const MAX_BATCH_BYTES = 50 * 1024 * 1024;
+const MAX_BATCH_FILES = 20;
 const MAX_BOOKS = 20;
 const MAX_WORKBOOK_BYTES = 125 * 1024 * 1024;
 const MAX_TOTAL_UNZIPPED_BYTES = 200 * 1024 * 1024;
 const PREVIEW_ROWS = 5;
 const PREVIEW_COLUMNS = 8;
-
-const SCHEMAS: Record<string, string[]> = {
-  bitrix_empresas: ["ID", "CNPJ", "Razão Social", "Segmento da Empresa", "Empresa do Contrato", "Status do Contrato", "SLA Base"],
-  bitrix_pontos: ["ID", "Nome do Ponto", "Cliente (ID da empresa)", "Etiqueta", "Ponto Ativo", "SLA (Em minutos)"],
-  bitrix_chamados_suporte: [
-    "ID",
-    "Título",
-    "Etapa",
-    "Cliente (ID da empresa)",
-    "Pontos (ID do ponto)",
-    "[Suporte] - Problema",
-    "[Suporte] - Causa Raiz",
-    "[Suporte] - Prazo (SLA)",
-    "Data Criação do Ticket",
-    "Data de fechamento",
-    "[Suporte] Escalonamento",
-  ],
-  bitrix_cancelamentos: [
-    "ID",
-    "Etapa",
-    "Cliente (ID da empresa)",
-    "[Cancelamento] - Tipo de cancelamento",
-    "[Cancelamento] - Pontos",
-    "[Cancelamento] - Motivo do cancelamento",
-    "Criado em",
-  ],
-  bitrix_faturamento: [
-    "ID",
-    "Cliente (ID da empresa)",
-    "Vigência Início",
-    "Vigência Fim",
-    "Competência a Faturar",
-    "Data Vencimento Fatura",
-    "Quantidade de pontos faturados",
-    "Número NFCom",
-    "Valor Bruto da Nota",
-  ],
-  omie_clientes: ["codigo_cliente_omie", "cnpj_cpf"],
-  omie_contas_receber: [
-    "codigo_lancamento_omie",
-    "codigo_cliente_fornecedor",
-    "numero_documento_fiscal",
-    "data_emissao",
-    "data_vencimento",
-    "data_pagamento",
-    "valor_documento",
-    "status_titulo",
-  ],
-  zabbix_eventos: [
-    "eventid",
-    "clock",
-    "value",
-    "acknowledged",
-    "name",
-    "severity",
-    "r_eventid",
-    "host_name",
-    "tag_CODIGO_INTEGRACAO_PONTO_ACESSO",
-  ],
-};
 
 type StatusArquivo = "compativel" | "atencao" | "erro";
 
@@ -117,6 +73,17 @@ function textoCelula(value: unknown) {
   if (value === null || value === undefined) return "";
   const text = value instanceof Date ? value.toLocaleString("pt-BR") : String(value);
   return text.length > 120 ? `${text.slice(0, 117)}…` : text;
+}
+
+function formatarTamanho(bytes: number) {
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function mensagemErroApi(resposta: unknown, fallback: string) {
+  if (typeof resposta === "object" && resposta !== null && "erro" in resposta && typeof resposta.erro === "string") {
+    return resposta.erro;
+  }
+  return fallback;
 }
 
 function extrairWorkbooks(arquivo: File, bytes: Uint8Array): { workbooks: WorkbookEntrada[]; ignorados: number } {
@@ -252,43 +219,125 @@ const ROTULO_STATUS: Record<StatusArquivo, string> = {
 
 export function ValidadorPlanilhas() {
   const [relatorios, setRelatorios] = useState<Relatorio[]>([]);
-  const [nomeArquivo, setNomeArquivo] = useState("");
   const [erro, setErro] = useState("");
   const [ignorados, setIgnorados] = useState(0);
   const [carregando, setCarregando] = useState(false);
   const [progresso, setProgresso] = useState("");
+  const [mensagemSalvamento, setMensagemSalvamento] = useState("");
+  const [modalAberto, setModalAberto] = useState(false);
+  const [arrastando, setArrastando] = useState(false);
+  const [arquivosSelecionados, setArquivosSelecionados] = useState<File[]>([]);
 
-  const selecionarArquivo = async (arquivo: File) => {
-    setNomeArquivo(arquivo.name);
+  const adicionarArquivos = (novos: File[]) => {
+    setErro("");
+    const suportados = novos.filter((arquivo) => /\.(xlsx|zip)$/i.test(arquivo.name));
+    const invalidos = novos.filter((arquivo) => !/\.(xlsx|zip)$/i.test(arquivo.name));
+    if (invalidos.length > 0) setErro(`Formato não suportado: ${invalidos.map((arquivo) => arquivo.name).join(", ")}. Selecione .xlsx ou .zip.`);
+    if (suportados.length === 0) return;
+
+    const unicos = new Map(
+      [...arquivosSelecionados, ...suportados].map((arquivo) => [`${arquivo.name}:${arquivo.size}:${arquivo.lastModified}`, arquivo]),
+    );
+    const lote = [...unicos.values()];
+    const total = lote.reduce((soma, arquivo) => soma + arquivo.size, 0);
+    if (lote.length > MAX_BATCH_FILES) {
+      setErro(`Selecione no máximo ${MAX_BATCH_FILES} arquivos por vez.`);
+      return;
+    }
+    if (total > MAX_BATCH_BYTES) {
+      setErro("O tamanho combinado dos arquivos excede 50 MB.");
+      return;
+    }
+    const maiores = lote.filter((arquivo) => arquivo.size > MAX_FILE_BYTES);
+    if (maiores.length > 0) {
+      setErro(`Cada arquivo deve ter até 30 MB: ${maiores.map((arquivo) => arquivo.name).join(", ")}.`);
+      return;
+    }
+
+    setArquivosSelecionados(lote);
+  };
+
+  const validarSelecionados = async () => {
+    if (arquivosSelecionados.length === 0 || carregando) return;
     setRelatorios([]);
     setErro("");
+    setMensagemSalvamento("");
     setIgnorados(0);
     setProgresso("");
     setCarregando(true);
 
-    try {
-      if (arquivo.size === 0) throw new Error("O arquivo está vazio.");
-      if (arquivo.size > MAX_FILE_BYTES) throw new Error("O arquivo excede o limite de 30 MB.");
+    let worker: Worker | null = null;
+    const novosRelatorios: Relatorio[] = [];
+    const workbooksParaSalvar: WorkbookEntrada[] = [];
+    let totalIgnorados = 0;
+    let requestId = 0;
 
-      const bytes = new Uint8Array(await arquivo.arrayBuffer());
-      const { workbooks, ignorados: itensIgnorados } = extrairWorkbooks(arquivo, bytes);
-      const novosRelatorios: Relatorio[] = [];
-      const worker = new Worker(new URL("./planilhaPreview.worker.ts", import.meta.url), { type: "module" });
-      try {
-        for (const [index, workbook] of workbooks.entries()) {
-          setProgresso(`Prévia ${index + 1} de ${workbooks.length}: ${workbook.nome}`);
-          novosRelatorios.push(await validarWorkbook(workbook, worker, index + 1));
+    try {
+      worker = new Worker(new URL("./planilhaPreview.worker.ts", import.meta.url), { type: "module" });
+      for (const [arquivoIndex, arquivo] of arquivosSelecionados.entries()) {
+        try {
+          if (arquivo.size === 0) throw new Error("O arquivo está vazio.");
+          const bytes = new Uint8Array(await arquivo.arrayBuffer());
+          const { workbooks, ignorados: itensIgnorados } = extrairWorkbooks(arquivo, bytes);
+          totalIgnorados += itensIgnorados;
+          workbooksParaSalvar.push(...workbooks);
+          for (const [workbookIndex, workbook] of workbooks.entries()) {
+            setProgresso(
+              `Arquivo ${arquivoIndex + 1} de ${arquivosSelecionados.length} · planilha ${workbookIndex + 1} de ${workbooks.length}: ${workbook.nome}`,
+            );
+            novosRelatorios.push(await validarWorkbook(workbook, worker, ++requestId));
+          }
+        } catch (error) {
+          novosRelatorios.push({
+            nome: arquivo.name,
+            status: "erro",
+            mensagem: error instanceof Error ? error.message : "Não foi possível processar este arquivo.",
+          });
         }
-      } finally {
-        worker.terminate();
       }
+
+      if (novosRelatorios.some((relatorio) => relatorio.status !== "compativel") || novosRelatorios.length !== workbooksParaSalvar.length) {
+        setRelatorios(novosRelatorios);
+        setErro("Nenhum arquivo foi salvo. Corrija ou remova as planilhas incompatíveis e tente novamente.");
+        setArquivosSelecionados([]);
+        setModalAberto(false);
+        return;
+      }
+
+      const formData = new FormData();
+      for (const workbook of workbooksParaSalvar) {
+        const buffer = new ArrayBuffer(workbook.dados.byteLength);
+        new Uint8Array(buffer).set(workbook.dados);
+        formData.append("files", new File([buffer], workbook.nome, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      }
+
+      setProgresso("Enviando planilhas validadas para data\\raw...");
+      const response = await fetch("/api/operacao/planilhas", { method: "POST", body: formData });
+      const payload: unknown = await response.json();
+      if (!response.ok) throw new Error(mensagemErroApi(payload, "Não foi possível salvar as planilhas em data\\raw."));
+
       setRelatorios(novosRelatorios);
-      setIgnorados(itensIgnorados);
+      setIgnorados(totalIgnorados);
+      setMensagemSalvamento(`${workbooksParaSalvar.length} planilha(s) salva(s) em data\\raw. O painel não foi recalculado.`);
+      setArquivosSelecionados([]);
+      setModalAberto(false);
     } catch (error) {
       setErro(error instanceof Error ? error.message : "Não foi possível processar o arquivo.");
     } finally {
+      worker?.terminate();
       setCarregando(false);
     }
+  };
+
+  const removerArquivo = (arquivoRemover: File) => {
+    setArquivosSelecionados((atuais) =>
+      atuais.filter(
+        (arquivo) =>
+          arquivo.name !== arquivoRemover.name ||
+          arquivo.size !== arquivoRemover.size ||
+          arquivo.lastModified !== arquivoRemover.lastModified,
+      ),
+    );
   };
 
   const totalCompativeis = relatorios.filter((relatorio) => relatorio.status === "compativel").length;
@@ -296,56 +345,46 @@ export function ValidadorPlanilhas() {
   const totalErros = relatorios.filter((relatorio) => relatorio.status === "erro").length;
 
   return (
-    <section className="card overflow-hidden" aria-label="Validação de planilhas">
-      <details>
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 sm:px-5">
+    <>
+      <section className="card overflow-hidden" aria-label="Validação de planilhas">
+        <header className="flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
           <span className="flex min-w-0 items-center gap-3">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent">
               <FileSpreadsheet size={18} aria-hidden />
             </span>
             <span className="min-w-0">
-              <span className="block font-semibold">Validar arquivos XLSX</span>
-              <span className="block text-xs text-ink-2">Pré-visualize uma planilha ou um ZIP com várias planilhas.</span>
+              <span className="block font-semibold">Enviar arquivos XLSX</span>
+              <span className="block text-xs text-ink-2">Valide XLSX ou ZIP e salve as planilhas compatíveis em data\raw.</span>
             </span>
           </span>
-          <span className="hidden text-xs text-ink-2 sm:block">Somente no navegador · não altera a fila</span>
-        </summary>
+          <button
+            type="button"
+            disabled={carregando}
+            onClick={() => {
+              setErro("");
+              setArquivosSelecionados([]);
+              setModalAberto(true);
+            }}
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-3.5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus size={16} aria-hidden />
+            Adicionar arquivos
+          </button>
+        </header>
 
         <div className="border-t border-line px-4 py-4 sm:px-5">
-          <p className="mb-4 max-w-3xl text-sm text-ink-2">
-            Use apenas dados fictícios nesta fase. Os arquivos são lidos localmente para conferir abas, cabeçalhos e amostras. Nada é enviado ao servidor nem salvo, e o painel atual não é recalculado.
-          </p>
-
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-surface-2 focus-within:outline-2 focus-within:outline-accent">
-            <input
-              type="file"
-              accept=".xlsx,.zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/zip"
-              className="sr-only"
-              disabled={carregando}
-              onChange={(event) => {
-                const arquivo = event.currentTarget.files?.[0];
-                event.currentTarget.value = "";
-                if (arquivo) void selecionarArquivo(arquivo);
-              }}
-            />
-            {carregando ? <LoaderCircle size={16} className="animate-spin" aria-hidden /> : <Upload size={16} aria-hidden />}
-            {carregando ? "Validando..." : "Selecionar XLSX ou ZIP"}
-          </label>
-          <span className="ml-3 text-xs text-ink-2">Limite: 30 MB por arquivo; ZIP: até 20 planilhas e 200 MB descompactados.</span>
-
-          {erro && (
-            <p className="mt-4 flex items-start gap-2 rounded-lg border border-critical/20 bg-critical/5 px-3 py-2 text-sm text-critical" role="alert">
+          <p className="text-sm text-ink-2">Use apenas dados fictícios. Planilhas compatíveis são salvas em data\raw; nenhum arquivo é enviado às integrações nem recalcula o painel.</p>
+          {mensagemSalvamento && (
+            <p className="mt-3 rounded-lg border border-good/20 bg-good/5 px-3 py-2 text-sm text-good" role="status">
+              {mensagemSalvamento}
+            </p>
+          )}
+          {erro && !modalAberto && (
+            <p className="mt-3 flex items-start gap-2 rounded-lg border border-critical/20 bg-critical/5 px-3 py-2 text-sm text-critical" role="alert">
               <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden />
               {erro}
             </p>
           )}
-
-          {carregando && (
-            <p className="mt-4 text-sm text-ink-2" role="status" aria-live="polite">
-              {progresso || `Preparando ${nomeArquivo} localmente...`}
-            </p>
-          )}
-
           {relatorios.length > 0 && (
             <div className="mt-5 space-y-3" aria-live="polite">
               <p className="text-sm font-medium">
@@ -422,7 +461,153 @@ export function ValidadorPlanilhas() {
             </div>
           )}
         </div>
-      </details>
-    </section>
+      </section>
+
+      {modalAberto && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#080a0f]/80 p-4 backdrop-blur-md"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget && !carregando) setModalAberto(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="planilhas-dialog-title"
+            tabIndex={-1}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && !carregando) setModalAberto(false);
+            }}
+            className="w-full max-w-3xl rounded-2xl border border-white/10 bg-[#15171d] p-5 text-white shadow-2xl sm:p-7"
+          >
+            <header className="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <h2 id="planilhas-dialog-title" className="text-lg font-semibold">Adicionar planilhas</h2>
+                <p className="mt-1 text-sm text-white/60">Escolha XLSX e ZIP; planilhas compatíveis serão salvas em data\raw.</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Fechar janela"
+                disabled={carregando}
+                onClick={() => setModalAberto(false)}
+                className="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
+              >
+                <X size={18} aria-hidden />
+              </button>
+            </header>
+
+            <div
+              onDragOver={(event) => {
+                event.preventDefault();
+                setArrastando(true);
+              }}
+              onDragLeave={() => setArrastando(false)}
+              onDrop={(event) => {
+                event.preventDefault();
+                setArrastando(false);
+                adicionarArquivos(Array.from(event.dataTransfer.files));
+              }}
+              className={`flex min-h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed px-5 py-8 text-center transition-colors sm:min-h-72 ${
+                arrastando ? "border-blue-300 bg-blue-400/15" : "border-blue-500/80 bg-blue-500/[0.04]"
+              }`}
+            >
+              <span className="mb-4 flex items-center gap-4 text-blue-400">
+                <FileSpreadsheet size={25} aria-hidden />
+                <Files size={30} aria-hidden />
+                <FolderOpen size={27} aria-hidden />
+              </span>
+              <p className="text-lg font-semibold text-blue-100">Solte os arquivos aqui</p>
+              <p className="mt-1 text-sm text-white/55">ou clique abaixo para procurar no computador</p>
+              <label className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-400 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-300">
+                <input
+                  type="file"
+                  multiple
+                  accept=".xlsx,.zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/zip"
+                  className="sr-only"
+                  disabled={carregando}
+                  onChange={(event) => {
+                    adicionarArquivos(Array.from(event.currentTarget.files ?? []));
+                    event.currentTarget.value = "";
+                  }}
+                />
+                <Upload size={16} aria-hidden />
+                Selecionar arquivos
+              </label>
+              <p className="mt-4 text-xs text-white/45">.xlsx ou .zip · até 20 arquivos · 30 MB por arquivo · 50 MB por lote · duplicados são recusados</p>
+            </div>
+
+            {erro && (
+              <p className="mt-4 flex items-start gap-2 rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-200" role="alert">
+                <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden />
+                {erro}
+              </p>
+            )}
+
+            {arquivosSelecionados.length > 0 && (
+              <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <h3 className="text-sm font-medium">{arquivosSelecionados.length} arquivo(s) selecionado(s)</h3>
+                  <span className="text-xs text-white/50">{formatarTamanho(arquivosSelecionados.reduce((soma, arquivo) => soma + arquivo.size, 0))}</span>
+                </div>
+                <ul className="max-h-36 space-y-1 overflow-y-auto">
+                  {arquivosSelecionados.map((arquivo) => {
+                    const zip = arquivo.name.toLowerCase().endsWith(".zip");
+                    const Icone = zip ? FileArchive : FileSpreadsheet;
+                    return (
+                      <li key={`${arquivo.name}:${arquivo.size}:${arquivo.lastModified}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-white/5">
+                        <Icone size={15} className="shrink-0 text-blue-300" aria-hidden />
+                        <span className="min-w-0 flex-1 truncate">{arquivo.name}</span>
+                        <span className="shrink-0 text-xs text-white/45">{formatarTamanho(arquivo.size)}</span>
+                        <button
+                          type="button"
+                          aria-label={`Remover ${arquivo.name}`}
+                          disabled={carregando}
+                          onClick={() => removerArquivo(arquivo)}
+                          className="rounded-md p-1 text-white/45 hover:bg-white/10 hover:text-white disabled:opacity-40"
+                        >
+                          <Trash2 size={14} aria-hidden />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+
+            {carregando && (
+              <p className="mt-4 flex items-center gap-2 text-sm text-blue-100" role="status" aria-live="polite">
+                <LoaderCircle size={15} className="animate-spin" aria-hidden />
+                {progresso || "Preparando a prévia..."}
+              </p>
+            )}
+
+            <footer className="mt-5 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                disabled={carregando}
+                onClick={() => {
+                  setArquivosSelecionados([]);
+                  setErro("");
+                  setModalAberto(false);
+                }}
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/75 transition-colors hover:bg-white/5 disabled:opacity-40"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={carregando || arquivosSelecionados.length === 0}
+                onClick={() => void validarSelecionados()}
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {carregando && <LoaderCircle size={15} className="animate-spin" aria-hidden />}
+                {carregando ? "Validando e salvando..." : `Validar e salvar ${arquivosSelecionados.length} arquivo(s)`}
+              </button>
+            </footer>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
