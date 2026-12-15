@@ -17,7 +17,7 @@ export function NavOperacao({ admin }: { admin: boolean }) {
   ];
   return (
     <LayoutGroup id="nav-operacao">
-      <nav className="flex gap-1">
+      <nav className="flex min-w-0 gap-1 overflow-x-auto lg:flex-col lg:overflow-visible" aria-label="Navegação da operação">
         {itens.map(({ href, label, icon: Icon, ativo }) => (
           <Link
             key={href}
@@ -25,9 +25,11 @@ export function NavOperacao({ admin }: { admin: boolean }) {
             prefetch={true}
             onClick={marcarInteracao}
             aria-current={ativo ? "page" : undefined}
-            className={`relative flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${ativo ? "font-medium text-ink" : "text-ink-2 hover:text-ink"}`}
+            className={`relative flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+              ativo ? "operacao-nav-link-active font-medium" : "operacao-nav-link"
+            }`}
           >
-            {ativo && <motion.span layoutId="nav-op-ativo" transition={TRANSICAO} className="absolute inset-0 rounded-lg bg-surface-2" aria-hidden />}
+            {ativo && <motion.span layoutId="nav-op-ativo" transition={TRANSICAO} className="operacao-nav-active-bg absolute inset-0 rounded-xl" aria-hidden />}
             <Icon size={16} className="relative" aria-hidden />
             <span className="relative">{label}</span>
           </Link>

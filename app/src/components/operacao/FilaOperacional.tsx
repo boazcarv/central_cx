@@ -13,7 +13,7 @@ import { ScoreBloco } from "./ScoreBloco";
 
 const PASSO = 60;
 const ALERTA: Faixa[] = ["VERMELHO CRÍTICO", "VERMELHO", "AMARELO"];
-const sel = "rounded-lg border border-border bg-surface px-3 py-2 text-sm";
+const sel = "operacao-filter-control rounded-lg border border-border bg-surface px-3 py-2 text-sm";
 // Verdes sob demanda: uma requisição por sessão, iniciada já no hover/foco do chip.
 let verdesPromise: Promise<CxLinha[]> | null = null;
 const carregarVerdes = () =>
@@ -88,6 +88,10 @@ export function FilaOperacional({ linhas: alerta, porFaixa }: { linhas: CxLinha[
 
   return (
     <section aria-label="Fila de clientes" className="min-w-0">
+      <header className="mb-4">
+        <h2 className="text-lg font-semibold tracking-tight">Clientes priorizados</h2>
+        <p className="mt-1 text-sm text-ink-2">Busque e filtre os alertas para organizar a triagem da equipe.</p>
+      </header>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Faixas">
         {FAIXAS.map((f) => {
           const on = faixas.has(f);
@@ -99,7 +103,9 @@ export function FilaOperacional({ linhas: alerta, porFaixa }: { linhas: CxLinha[
               onClick={() => alternarFaixa(f)}
               onPointerEnter={f === "VERDE" ? () => void carregarVerdes().catch(() => {}) : undefined}
               onFocus={f === "VERDE" ? () => void carregarVerdes().catch(() => {}) : undefined}
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm active:scale-[0.97] ${on ? "border-transparent bg-ink text-surface" : "border-border bg-surface text-ink-2 hover:text-ink"}`}
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors active:scale-[0.97] ${
+                on ? "operacao-chip-active border-transparent" : "operacao-chip border-border bg-surface text-ink-2 hover:text-ink"
+              }`}
             >
               {f === "VERDE" && carregando ? (
                 <LoaderCircle size={12} className="animate-spin" aria-hidden />
@@ -146,7 +152,9 @@ export function FilaOperacional({ linhas: alerta, porFaixa }: { linhas: CxLinha[
           type="button"
           aria-pressed={proativo}
           onClick={() => mudou(setProativo)(!proativo)}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm active:scale-[0.97] ${proativo ? "border-accent text-accent" : "border-border bg-surface text-ink-2 hover:text-ink"}`}
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm active:scale-[0.97] ${
+            proativo ? "operacao-radar-active border-accent text-accent" : "border-border bg-surface text-ink-2 hover:text-ink"
+          }`}
         >
           <Radar size={15} aria-hidden /> Radar proativo
         </button>

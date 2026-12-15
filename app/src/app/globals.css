@@ -77,6 +77,93 @@ body {
   border-radius: 12px;
 }
 
+.operacao-shell {
+  --plane: #f7f5f8;
+  --surface: #ffffff;
+  --surface-2: #f2eef4;
+  --ink: #211d24;
+  --ink-2: #716a76;
+  --line: #e9e4eb;
+  --axis: #c9c1cc;
+  --border: rgba(37, 27, 43, 0.1);
+  --accent: #85517c;
+  color-scheme: light;
+  background: var(--plane);
+  color: var(--ink);
+}
+
+.operacao-sidebar {
+  --ink: #f7f4f8;
+  --ink-2: #a9a2ad;
+  --surface: #211e26;
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, #17151b, #211c25);
+  color: var(--ink);
+}
+
+.operacao-nav-link {
+  color: #b7b0bb;
+}
+
+.operacao-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.operacao-nav-link-active {
+  color: #241d28;
+}
+
+.operacao-nav-active-bg {
+  background: #f6f0f7;
+}
+
+.operacao-profile > div {
+  flex-wrap: wrap;
+}
+
+.operacao-profile form {
+  flex-basis: 100%;
+}
+
+.operacao-profile form button {
+  width: 100%;
+  justify-content: center;
+}
+
+.operacao-stat-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 1rem;
+  box-shadow: 0 4px 16px rgba(37, 27, 43, 0.035);
+}
+
+.operacao-stat-primary {
+  --ink: #ffffff;
+  --ink-2: #c5bec9;
+  --surface-2: rgba(255, 255, 255, 0.12);
+  border-color: #211d26;
+  background: linear-gradient(145deg, #19171e, #2a252e);
+  color: var(--ink);
+}
+
+.operacao-filter-control {
+  box-shadow: 0 1px 2px rgba(37, 27, 43, 0.04);
+}
+
+.operacao-chip-active {
+  background: #28232c;
+  color: #ffffff;
+}
+
+.operacao-radar-active {
+  background: color-mix(in oklab, var(--accent) 8%, white);
+}
+
 /*
  * Cards fora da tela não passam por estilo/layout/pintura até se aproximarem do viewport:
  * filtros e navegação re-renderizam páginas longas sem pagar o layout do que não está visível.
