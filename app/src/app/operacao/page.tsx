@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { AlertTriangle, CalendarClock, CircleDollarSign, FileWarning, Radar, UsersRound } from "lucide-react";
 
 import { FilaOperacional } from "@/components/operacao/FilaOperacional";
+import { ValidadorPlanilhas } from "@/components/operacao/ValidadorPlanilhas";
 import { DonoTag } from "@/components/ui";
 import { listaOperacional, resumoOperacional } from "@/lib/adapters/cxAdapter";
 import { brlK, dataHora, int, PERFIL_COR } from "@/lib/format";
+import { getPerfil } from "@/lib/session";
 import { PERFIS, SETORES } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Fila do dia — Operação · Central de Experiência" };
@@ -13,7 +15,8 @@ export const metadata: Metadata = { title: "Fila do dia — Operação · Centra
  * Tela "Clientes em risco" do `central_cx`, adaptada: leitura do dia à esquerda e fila filtrável
  * à direita. A fila chega enxuta pelo adaptador e é filtrada no navegador (920 linhas, < 1 ms).
  */
-export default function OperacaoPage() {
+export default async function OperacaoPage() {
+  const perfil = await getPerfil();
   const linhas = listaOperacional();
   const r = resumoOperacional(linhas);
   const maxPerfil = Math.max(1, ...PERFIS.map((p) => r.porPerfil[p]));
@@ -42,6 +45,8 @@ export default function OperacaoPage() {
           </span>
         </div>
       </header>
+
+      {perfil === "operacional" && <ValidadorPlanilhas />}
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" aria-label="Indicadores da operação">
         {indicadores.map(({ label, valor, detalhe, Icone, destaque }) => (
