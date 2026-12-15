@@ -30,7 +30,9 @@ Os dados usados são exclusivamente os arquivos fictícios de `data/raw/`. O pro
 
 ## Início rápido
 
-Execute os comandos a partir da raiz do projeto:
+Escolha uma das opções abaixo. Os comandos devem ser executados a partir da raiz do projeto.
+
+### Opção 1: Executar localmente
 
 ```bash
 # Instalar as dependências Python
@@ -39,17 +41,28 @@ uv sync
 # Gerar a auditoria, os dados intermediários e o motor de risco
 uv run python -m pipeline.build_risk_engine
 
-# Instalar as dependências do frontend
+# Instalar as dependências e iniciar o frontend
 cd app
 npm install
-
-# Iniciar o painel em modo desenvolvimento
 npm run dev
 ```
 
 Abra <http://localhost:3000>.
 
-Para interromper o servidor de desenvolvimento, pressione `Ctrl+C`.
+Para interromper o servidor local, pressione `Ctrl+C`.
+
+### Opção 2: Build e execução com Docker
+
+```bash
+# Na raiz do projeto, buildar a imagem de produção
+docker build -t interjato-churn-mvp:latest .
+
+# Iniciar o container
+docker run --rm --name interjato-churn-mvp \
+  -p 127.0.0.1:3000:3000 interjato-churn-mvp:latest
+```
+
+Abra <http://localhost:3000>. Para interromper o container, pressione `Ctrl+C`; a opção `--rm` o remove ao encerrar.
 
 ## Execução completa por etapa
 
@@ -209,12 +222,11 @@ Execute os testes de integridade, anti-leakage, métricas e scoring sintético:
 uv run pytest
 ```
 
-Para validar o build e medir a aplicação com limite de 1 GiB e 1 CPU:
+Para medir a aplicação com limite de 1 GiB e 1 CPU, inicie uma instância isolada da imagem Docker buildada pela opção 2 do “Início rápido”:
 
 ```bash
-docker build -t interjato-churn-mvp:test .
 docker run -d --name interjato-churn-mvp-test \
-  --memory=1g --cpus=1 -p 127.0.0.1:3100:3000 interjato-churn-mvp:test
+  --memory=1g --cpus=1 -p 127.0.0.1:3100:3000 interjato-churn-mvp:latest
 uv run python tests/load_test.py \
   --base-url http://127.0.0.1:3100 \
   --container interjato-churn-mvp-test \

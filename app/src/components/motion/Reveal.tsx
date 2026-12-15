@@ -1,9 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 
-import { duracaoNoOrcamento } from "./orcamento";
+import { cabeNoOrcamento, duracaoNoOrcamento } from "./orcamento";
 import { ENTRADA, MAX_ITENS_ANIMADOS } from "./tokens";
 
 /**
@@ -12,13 +12,18 @@ import { ENTRADA, MAX_ITENS_ANIMADOS } from "./tokens";
  */
 // `transform` explícito (em vez de `y`) para o Framer Motion usar WAAPI no compositor: a entrada
 // segue fluida mesmo com a thread principal ocupada montando o gráfico.
+/** Alvo das entradas após um clique: 210 ms + ~30 ms até o 1º quadro ≈ 250 ms. */
+const ALVO_ENTRADA = 0.21;
+
 export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reduzir = useReducedMotion();
-  const duracao = duracaoNoOrcamento(ENTRADA.duration, 0.15);
+  // Decidido uma vez, na montagem: se os dados chegaram tarde, entra sem animação.
+  const [anima] = useState(() => cabeNoOrcamento(0.15, ALVO_ENTRADA));
+  const duracao = duracaoNoOrcamento(ENTRADA.duration, 0.15, ALVO_ENTRADA);
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, transform: reduzir ? "none" : "translateY(8px)" }}
+      initial={anima ? { opacity: 0, transform: reduzir ? "none" : "translateY(8px)" } : false}
       animate={{ opacity: 1, transform: "translateY(0px)" }}
       transition={{ ...ENTRADA, duration: duracao, delay }}
     >
@@ -34,7 +39,9 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
  */
 export function RevealRow({ index, children, className, style }: { index: number; children: ReactNode; className?: string; style?: CSSProperties }) {
   const reduzir = useReducedMotion();
-  if (index >= MAX_ITENS_ANIMADOS) {
+  // Escalonamento das linhas só ao abrir a página direto; vindo de um clique, o bloco já entra.
+  const [anima] = useState(() => cabeNoOrcamento(0.24, ALVO_ENTRADA));
+  if (index >= MAX_ITENS_ANIMADOS || !anima) {
     return (
       <tr className={className} style={style}>
         {children}

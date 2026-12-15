@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGroup, motion } from "framer-motion";
-import { ClipboardList, LayoutDashboard, Network, ScanSearch } from "lucide-react";
+import { ClipboardList, LayoutDashboard, Network, ScanSearch, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -14,6 +14,7 @@ const ITENS = [
   { href: "/fila", label: "Fila de Ação", icon: ClipboardList, match: (p: string) => p.startsWith("/fila") },
   { href: "/clientes", label: "Raio-X do Cliente", icon: ScanSearch, match: (p: string) => p.startsWith("/clientes") },
   { href: "/arquitetura", label: "Arquitetura & Integração", icon: Network, match: (p: string) => p.startsWith("/arquitetura") },
+  { href: "/operacao", label: "Visão Operacional", icon: UsersRound, match: (p: string) => p.startsWith("/operacao") },
 ];
 
 /**
