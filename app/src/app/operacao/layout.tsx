@@ -2,6 +2,7 @@ import { Activity, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { NavOperacao } from "@/components/operacao/NavOperacao";
+import { ValidadorPlanilhas } from "@/components/operacao/ValidadorPlanilhas";
 import { PerfilSessao } from "@/components/PerfilSessao";
 import { getSnapshot } from "@/lib/data";
 import { dataHora } from "@/lib/format";
@@ -28,6 +29,8 @@ export default async function OperacaoLayout({ children }: { children: ReactNode
         </div>
 
         <NavOperacao admin={perfil === "admin"} />
+
+        {perfil === "operacional" && <ValidadorPlanilhas />}
 
         <div className="mt-auto border-t border-white/10 pt-4">
           <div className="operacao-profile">

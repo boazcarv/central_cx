@@ -4,17 +4,18 @@ import { unzipSync } from "fflate";
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
   FileArchive,
   FileSpreadsheet,
   Files,
   FolderOpen,
   LoaderCircle,
-  Plus,
   Trash2,
   Upload,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 
 import { SCHEMAS } from "@/lib/operacao/planilhaSchemas";
 
@@ -225,10 +226,25 @@ export function ValidadorPlanilhas() {
   const [progresso, setProgresso] = useState("");
   const [mensagemSalvamento, setMensagemSalvamento] = useState("");
   const [modalAberto, setModalAberto] = useState(false);
+  const [areaImportacaoAberta, setAreaImportacaoAberta] = useState(false);
   const [arrastando, setArrastando] = useState(false);
   const [arquivosSelecionados, setArquivosSelecionados] = useState<File[]>([]);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  const adicionarArquivos = (novos: File[]) => {
+  useEffect(() => {
+    if (modalAberto) dialogRef.current?.focus();
+  }, [modalAberto]);
+
+  useEffect(() => {
+    if (!modalAberto) return;
+    const fecharComEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !carregando) setModalAberto(false);
+    };
+    window.addEventListener("keydown", fecharComEscape);
+    return () => window.removeEventListener("keydown", fecharComEscape);
+  }, [modalAberto, carregando]);
+
+  const adicionarArquivos = (novos: File[], substituir = false) => {
     setErro("");
     const suportados = novos.filter((arquivo) => /\.(xlsx|zip)$/i.test(arquivo.name));
     const invalidos = novos.filter((arquivo) => !/\.(xlsx|zip)$/i.test(arquivo.name));
@@ -236,7 +252,7 @@ export function ValidadorPlanilhas() {
     if (suportados.length === 0) return;
 
     const unicos = new Map(
-      [...arquivosSelecionados, ...suportados].map((arquivo) => [`${arquivo.name}:${arquivo.size}:${arquivo.lastModified}`, arquivo]),
+      [...(substituir ? [] : arquivosSelecionados), ...suportados].map((arquivo) => [`${arquivo.name}:${arquivo.size}:${arquivo.lastModified}`, arquivo]),
     );
     const lote = [...unicos.values()];
     const total = lote.reduce((soma, arquivo) => soma + arquivo.size, 0);
@@ -255,6 +271,17 @@ export function ValidadorPlanilhas() {
     }
 
     setArquivosSelecionados(lote);
+  };
+
+  const iniciarSelecao = (arquivos: File[]) => {
+    setErro("");
+    setRelatorios([]);
+    setIgnorados(0);
+    setMensagemSalvamento("");
+    setArquivosSelecionados([]);
+    setAreaImportacaoAberta(false);
+    setModalAberto(true);
+    adicionarArquivos(arquivos, true);
   };
 
   const validarSelecionados = async () => {
@@ -300,7 +327,6 @@ export function ValidadorPlanilhas() {
         setRelatorios(novosRelatorios);
         setErro("Nenhum arquivo foi salvo. Corrija ou remova as planilhas incompatíveis e tente novamente.");
         setArquivosSelecionados([]);
-        setModalAberto(false);
         return;
       }
 
@@ -320,7 +346,6 @@ export function ValidadorPlanilhas() {
       setIgnorados(totalIgnorados);
       setMensagemSalvamento(`${workbooksParaSalvar.length} planilha(s) salva(s) em data\\raw. O painel não foi recalculado.`);
       setArquivosSelecionados([]);
-      setModalAberto(false);
     } catch (error) {
       setErro(error instanceof Error ? error.message : "Não foi possível processar o arquivo.");
     } finally {
@@ -346,126 +371,84 @@ export function ValidadorPlanilhas() {
 
   return (
     <>
-      <section className="card overflow-hidden" aria-label="Validação de planilhas">
-        <header className="flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
-          <span className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent">
-              <FileSpreadsheet size={18} aria-hidden />
-            </span>
-            <span className="min-w-0">
-              <span className="block font-semibold">Enviar arquivos XLSX</span>
-              <span className="block text-xs text-ink-2">Valide XLSX ou ZIP e salve as planilhas compatíveis em data\raw.</span>
-            </span>
+      <section className="rounded-2xl border border-white/10 bg-white/[0.045] p-2.5 shadow-sm" aria-label="Enviar planilhas">
+        <button
+          type="button"
+          aria-expanded={areaImportacaoAberta}
+          aria-controls="planilhas-dropzone"
+          disabled={carregando}
+          onClick={() => setAreaImportacaoAberta((aberta) => !aberta)}
+          className="flex w-full items-center gap-2.5 rounded-xl p-2 text-left transition-colors hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a8d1] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#85517c]/20 text-[#d9a8d1]">
+            <FileSpreadsheet size={18} aria-hidden />
           </span>
-          <button
-            type="button"
-            disabled={carregando}
-            onClick={() => {
-              setErro("");
-              setArquivosSelecionados([]);
-              setModalAberto(true);
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">Importar planilhas</span>
+            <span className="block text-[11px] text-ink-2">Enviar XLSX ou ZIP</span>
+          </span>
+          <ChevronDown size={16} className={`shrink-0 text-ink-2 transition-transform ${areaImportacaoAberta ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+
+        <div id="planilhas-dropzone" className={areaImportacaoAberta ? "mt-2" : "hidden"}>
+          <label
+            onDragOver={(event) => {
+              event.preventDefault();
+              setArrastando(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-ink px-3.5 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+            onDragLeave={() => setArrastando(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setArrastando(false);
+              const arquivos = Array.from(event.dataTransfer.files);
+              if (arquivos.length) iniciarSelecao(arquivos);
+            }}
+            className={`flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-3 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#d9a8d1] ${
+              arrastando ? "border-[#d9a8d1] bg-[#85517c]/20" : "border-white/20 bg-white/[0.03] hover:border-white/35 hover:bg-white/[0.06]"
+            }`}
           >
-            <Plus size={16} aria-hidden />
-            Adicionar arquivos
-          </button>
-        </header>
+            <input
+              type="file"
+              multiple
+              accept=".xlsx,.zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/zip"
+              className="sr-only"
+              disabled={carregando}
+              onChange={(event) => {
+                const arquivos = Array.from(event.currentTarget.files ?? []);
+                event.currentTarget.value = "";
+                if (arquivos.length) iniciarSelecao(arquivos);
+              }}
+            />
+            <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-[#d9a8d1]">
+              <Upload size={16} aria-hidden />
+            </span>
+            <span>
+              <span className="block text-xs font-semibold">Solte os arquivos aqui</span>
+              <span className="mt-0.5 block text-[11px] text-ink-2">ou clique para selecionar</span>
+            </span>
+          </label>
 
-        <div className="border-t border-line px-4 py-4 sm:px-5">
-          <p className="text-sm text-ink-2">Use apenas dados fictícios. Planilhas compatíveis são salvas em data\raw; nenhum arquivo é enviado às integrações nem recalcula o painel.</p>
-          {mensagemSalvamento && (
-            <p className="mt-3 rounded-lg border border-good/20 bg-good/5 px-3 py-2 text-sm text-good" role="status">
-              {mensagemSalvamento}
-            </p>
-          )}
-          {erro && !modalAberto && (
-            <p className="mt-3 flex items-start gap-2 rounded-lg border border-critical/20 bg-critical/5 px-3 py-2 text-sm text-critical" role="alert">
-              <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden />
-              {erro}
-            </p>
-          )}
-          {relatorios.length > 0 && (
-            <div className="mt-5 space-y-3" aria-live="polite">
-              <p className="text-sm font-medium">
-                {relatorios.length} planilha(s): {totalCompativeis} compatível(is), {totalAtencao} para verificar e {totalErros} com erro de leitura.
-                {ignorados > 0 && <span className="font-normal text-ink-2"> {ignorados} item(ns) não XLSX foram ignorados.</span>}
-              </p>
-              {relatorios.map((relatorio, index) => (
-                <details key={`${relatorio.nome}-${index}`} className="rounded-xl border border-border bg-surface" open={index === 0}>
-                  <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-3 py-3">
-                    <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
-                      {relatorio.status === "compativel" ? (
-                        <CheckCircle2 size={16} className="shrink-0 text-good" aria-hidden />
-                      ) : (
-                        <AlertCircle size={16} className="shrink-0 text-warning" aria-hidden />
-                      )}
-                      <span className="truncate">{relatorio.nome}</span>
-                    </span>
-                    <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs">{ROTULO_STATUS[relatorio.status]}</span>
-                  </summary>
-
-                  <div className="border-t border-line px-3 py-3">
-                    <p className="text-sm text-ink-2">{relatorio.previa?.mensagem ?? relatorio.mensagem}</p>
-                    {relatorio.previa && (
-                      <>
-                        <p className="mt-2 text-xs text-ink-2">
-                          Primeira aba: {relatorio.previa.abas[0] || "sem nome"} · {relatorio.previa.totalLinhas.toLocaleString("pt-BR")} linha(s) na área usada ·{" "}
-                          {relatorio.previa.totalColunas} coluna(s)
-                          {relatorio.previa.abas.length > 1 && <> · outras abas: {relatorio.previa.abas.slice(1).join(", ")}</>}
-                        </p>
-                        {relatorio.previa.abas.length > 1 && (
-                          <p className="mt-1 text-xs text-ink-2">A validação de colunas e a prévia consideram a primeira aba, como na leitura atual do pipeline.</p>
-                        )}
-                        {relatorio.previa.cabecalhos.length > 0 && (
-                          <div className="mt-3 overflow-x-auto rounded-lg border border-line">
-                            <table className="min-w-full text-left text-xs">
-                              <thead className="bg-surface-2">
-                                <tr>
-                                  {relatorio.previa.cabecalhos.map((cabecalho, coluna) => (
-                                    <th key={`${cabecalho}-${coluna}`} className="whitespace-nowrap px-2.5 py-2 font-semibold">
-                                      {cabecalho || "(vazio)"}
-                                    </th>
-                                  ))}
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {relatorio.previa.linhas.map((linha, linhaIndex) => (
-                                  <tr key={linhaIndex} className="border-t border-line">
-                                    {relatorio.previa?.cabecalhos.map((_, coluna) => (
-                                      <td key={coluna} className="max-w-56 truncate px-2.5 py-2" title={linha[coluna]}>
-                                        {linha[coluna] || "—"}
-                                      </td>
-                                    ))}
-                                  </tr>
-                                ))}
-                                {relatorio.previa.linhas.length === 0 && (
-                                  <tr>
-                                    <td colSpan={relatorio.previa.cabecalhos.length} className="px-2.5 py-3 text-ink-2">
-                                      Sem linhas de dados para pré-visualizar.
-                                    </td>
-                                  </tr>
-                                )}
-                              </tbody>
-                            </table>
-                          </div>
-                        )}
-                        {relatorio.previa.totalColunas > PREVIEW_COLUMNS && (
-                          <p className="mt-1 text-xs text-ink-2">Prévia limitada às primeiras {PREVIEW_COLUMNS} colunas.</p>
-                        )}
-                      </>
-                    )}
-                  </div>
-                </details>
-              ))}
-            </div>
-          )}
+          <p className="mt-2 text-center text-[10px] leading-relaxed text-ink-2">XLSX ou ZIP · até 20 arquivos · 30 MB cada</p>
+          <p className="mt-2 border-t border-white/10 pt-2 text-[10px] leading-relaxed text-ink-2">
+            Apenas dados fictícios; salva em data\raw. Nenhum envio externo ou recálculo do painel.
+          </p>
         </div>
+        {mensagemSalvamento && (
+          <p className="mt-3 rounded-lg border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-2 text-xs text-emerald-100" role="status">
+            {mensagemSalvamento}
+          </p>
+        )}
+        {erro && !modalAberto && (
+          <p className="mt-3 flex items-start gap-2 rounded-lg border border-red-300/20 bg-red-300/10 px-2.5 py-2 text-xs text-red-100" role="alert">
+            <AlertCircle size={14} className="mt-0.5 shrink-0" aria-hidden />
+            {erro}
+          </p>
+        )}
       </section>
 
-      {modalAberto && (
+      {modalAberto && createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#080a0f]/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-[#080a0f]/80 p-4 backdrop-blur-md"
           role="presentation"
           onClick={(event) => {
             if (event.target === event.currentTarget && !carregando) setModalAberto(false);
@@ -474,12 +457,11 @@ export function ValidadorPlanilhas() {
           <div
             role="dialog"
             aria-modal="true"
+            ref={dialogRef}
             aria-labelledby="planilhas-dialog-title"
             tabIndex={-1}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && !carregando) setModalAberto(false);
-            }}
-            className="w-full max-w-3xl rounded-2xl border border-white/10 bg-[#15171d] p-5 text-white shadow-2xl sm:p-7"
+            onClick={(event) => event.stopPropagation()}
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#15171d] p-5 text-white shadow-2xl outline-none sm:p-7"
           >
             <header className="mb-5 flex items-start justify-between gap-4">
               <div>
@@ -575,6 +557,81 @@ export function ValidadorPlanilhas() {
               </div>
             )}
 
+            {relatorios.length > 0 && (
+              <section className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4" aria-live="polite">
+                <h3 className="text-sm font-semibold">Resultado da validação</h3>
+                <p className="mt-1 text-xs text-white/60">
+                  {relatorios.length} planilha(s): {totalCompativeis} compatível(is), {totalAtencao} para verificar e {totalErros} com erro de leitura.
+                  {ignorados > 0 && ` ${ignorados} item(ns) não XLSX foram ignorados.`}
+                </p>
+                <div className="mt-3 space-y-2">
+                  {relatorios.map((relatorio, index) => (
+                    <details key={`${relatorio.nome}-${index}`} className="rounded-lg border border-white/10 bg-black/10" open={index === 0}>
+                      <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm">
+                        <span className="flex min-w-0 items-center gap-2 font-medium">
+                          {relatorio.status === "compativel" ? (
+                            <CheckCircle2 size={16} className="shrink-0 text-emerald-300" aria-hidden />
+                          ) : (
+                            <AlertCircle size={16} className="shrink-0 text-amber-300" aria-hidden />
+                          )}
+                          <span className="truncate">{relatorio.nome}</span>
+                        </span>
+                        <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs">{ROTULO_STATUS[relatorio.status]}</span>
+                      </summary>
+                      <div className="border-t border-white/10 px-3 py-3">
+                        <p className="text-sm text-white/70">{relatorio.previa?.mensagem ?? relatorio.mensagem}</p>
+                        {relatorio.previa && (
+                          <>
+                            <p className="mt-2 text-xs text-white/50">
+                              Primeira aba: {relatorio.previa.abas[0] || "sem nome"} · {relatorio.previa.totalLinhas.toLocaleString("pt-BR")} linha(s) · {relatorio.previa.totalColunas} coluna(s)
+                              {relatorio.previa.abas.length > 1 && <> · outras abas: {relatorio.previa.abas.slice(1).join(", ")}</>}
+                            </p>
+                            {relatorio.previa.abas.length > 1 && (
+                              <p className="mt-1 text-xs text-white/50">A prévia considera a primeira aba, como na leitura atual do pipeline.</p>
+                            )}
+                            {relatorio.previa.cabecalhos.length > 0 && (
+                              <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+                                <table className="min-w-full text-left text-xs">
+                                  <thead className="bg-white/5">
+                                    <tr>
+                                      {relatorio.previa.cabecalhos.map((cabecalho, coluna) => (
+                                        <th key={`${cabecalho}-${coluna}`} className="whitespace-nowrap px-2.5 py-2 font-semibold">{cabecalho || "(vazio)"}</th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {relatorio.previa.linhas.map((linha, linhaIndex) => (
+                                      <tr key={linhaIndex} className="border-t border-white/10">
+                                        {relatorio.previa?.cabecalhos.map((_, coluna) => (
+                                          <td key={coluna} className="max-w-56 truncate px-2.5 py-2" title={linha[coluna]}>{linha[coluna] || "—"}</td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                    {relatorio.previa.linhas.length === 0 && (
+                                      <tr><td colSpan={relatorio.previa.cabecalhos.length} className="px-2.5 py-3 text-white/50">Sem linhas de dados para pré-visualizar.</td></tr>
+                                    )}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                            {relatorio.previa.totalColunas > PREVIEW_COLUMNS && (
+                              <p className="mt-1 text-xs text-white/50">Prévia limitada às primeiras {PREVIEW_COLUMNS} colunas.</p>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {mensagemSalvamento && (
+              <p className="mt-4 rounded-lg border border-emerald-300/20 bg-emerald-300/10 px-3 py-2 text-sm text-emerald-100" role="status">
+                {mensagemSalvamento}
+              </p>
+            )}
+
             {carregando && (
               <p className="mt-4 flex items-center gap-2 text-sm text-blue-100" role="status" aria-live="polite">
                 <LoaderCircle size={15} className="animate-spin" aria-hidden />
@@ -606,7 +663,8 @@ export function ValidadorPlanilhas() {
               </button>
             </footer>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
