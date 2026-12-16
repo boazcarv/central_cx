@@ -1,7 +1,39 @@
+# Ambientes locais de Python
+.venv/
+venv/
+env/
+
+# Cache, bytecode e resultados locais de testes
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Configuracoes locais e segredos
+.env
+.env.*
+!.env.example
+
+# Dados intermediarios gerados pelo pipeline
+data/interim/
+
+# Arquivos locais de sistema e editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+*.log
+.ai-jail
+
+# Arquivos temporarios e bases locais
 data/*.duckdb
 data/*.tmp
 data/acoes.sqlite
-.env
+
+# Arquivos locais de reports
+data/reports-agents/

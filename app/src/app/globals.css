@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Tokens (referência da skill de dataviz): superfícies, tintas, categórica e status. */
+:root {
+  color-scheme: dark;
+  --sidebar: #09090b;
+  --plane: #111215;
+  --surface: #181a1f;
+  --surface-2: #1f2229;
+  --surface-hover: #1f2229;
+  --ink: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --line: rgba(255, 255, 255, 0.08);
+  --axis: #3f3f46;
+  --border: rgba(255, 255, 255, 0.1);
+  --cat-1: #338ced;
+  --cat-2: #e76624;
+  --cat-3: #00a888;
+  --cat-4: #9887ef;
+  --st-good: #0aac23;
+  --st-warning: #fbb315;
+  --st-serious: #f18a59;
+  --st-critical: #dc3c3d;
+  --accent: #338ced;
+  --accent-soft: #8ab8f0;
+}
+
+@theme inline {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-sidebar: var(--sidebar);
+  --color-surface-hover: var(--surface-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-critical: var(--st-critical);
+  --color-serious: var(--st-serious);
+  --color-warning: var(--st-warning);
+  --color-good: var(--st-good);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: var(--plane);
+  color: var(--ink);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Tabelas: hover sutil nas linhas (grafite elevado). */
+tbody tr {
+  transition: background-color 120ms ease-out;
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Sidebar única (Admin e Operação): preto profundo, altura total, borda sutil. */
+.app-sidebar {
+  background: var(--sidebar);
+  color: var(--ink);
+}
+
+.sidebar-profile > div {
+  flex-wrap: wrap;
+}
+
+.sidebar-profile form {
+  flex-basis: 100%;
+}
+
+.sidebar-profile form button {
+  width: 100%;
+  justify-content: center;
+}
+
+.operacao-stat-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 1rem;
+  transition: background-color 120ms ease-out;
+}
+
+.operacao-stat-card:hover {
+  background: var(--surface-hover);
+}
+
+.operacao-stat-primary {
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+}
+
+.operacao-stat-primary:hover {
+  background: color-mix(in oklab, var(--accent) 16%, var(--surface));
+}
+
+.operacao-chip-active {
+  background: var(--ink);
+  color: var(--plane);
+}
+
+.operacao-radar-active {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+/*
+ * Cards fora da tela não passam por estilo/layout/pintura até se aproximarem do viewport:
+ * filtros e navegação re-renderizam páginas longas sem pagar o layout do que não está visível.
+ * `auto` lembra a última altura real, então não há salto de rolagem.
+ */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
