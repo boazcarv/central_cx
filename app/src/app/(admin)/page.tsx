@@ -24,11 +24,12 @@ import { AnimatedNumber as N } from "@/components/motion/AnimatedNumber";
 import { PilotoImpacto } from "@/components/PilotoImpacto";
 import { Card, DonoTag, FaixaBadge, PageHeader, PerfilChip, StatTile } from "@/components/ui";
 import { basePiloto, EM_ALERTA, filtrarClientes, getSnapshot, mapaDores, parseFiltros, resumir, resumoMobilizacao } from "@/lib/data";
-import { brl, brlK, data, dataHora, DONO_COR, duracao, FAIXA_ROTULO, int, pct } from "@/lib/format";
+import { brl, brlK, data, dataHora, DONO_COR, duracao, FAIXA_COR, FAIXA_ROTULO, int, pct } from "@/lib/format";
 import { FAIXAS, PERFIS, SETORES, type Cliente } from "@/lib/types";
 
 const LIMIAR_AMARELO = 35;
 const LIMIAR_VERMELHO = 55;
+const LIMIAR_CRITICO = 75;
 
 function qs(base: Record<string, string | undefined>, extra: Record<string, string>) {
   const sp = new URLSearchParams();
@@ -184,10 +185,31 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
               <FaixaBars data={faixaData} medida="mrr" total={r.mrr} />
             </div>
           </div>
-          <p className="mt-3 text-xs text-ink-2">
-            Faixas: Verde &lt; {LIMIAR_AMARELO} ≤ Amarelo &lt; {LIMIAR_VERMELHO} ≤ Vermelho &lt; 75 ≤ Vermelho Crítico. Score = 100·lift/(lift+3), onde
-            lift = probabilidade ÷ taxa base ({pct(meta.taxa_base_cliente_90d)}).
-          </p>
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Legenda das faixas de risco">
+            {(
+              [
+                ["VERDE", `< ${LIMIAR_AMARELO}`, "Operação estável"],
+                ["AMARELO", `${LIMIAR_AMARELO} – ${LIMIAR_VERMELHO - 1}`, "Atenção preventiva"],
+                ["VERMELHO", `${LIMIAR_VERMELHO} – ${LIMIAR_CRITICO - 1}`, "Risco alto de churn"],
+                ["VERMELHO CRÍTICO", `≥ ${LIMIAR_CRITICO}`, "Ação imediata (24h)"],
+              ] as const
+            ).map(([fx, faixaScore, desc]) => (
+              <li
+                key={fx}
+                className="rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-xs"
+                style={{ borderLeft: `3px solid ${FAIXA_COR[fx]}` }}
+              >
+                <div className="flex items-baseline justify-between gap-1.5">
+                  <span className="flex items-center gap-1.5 font-medium text-ink">
+                    <span className="size-2 shrink-0 rounded-full" style={{ background: FAIXA_COR[fx] }} aria-hidden />
+                    {FAIXA_ROTULO[fx]}
+                  </span>
+                  <span className="tabular text-ink-2">{faixaScore}</span>
+                </div>
+                <div className="mt-0.5 text-ink-2">{desc}</div>
+              </li>
+            ))}
+          </ul>
         </Card>
 
         <Card title="Perfil dominante × faixa" subtitle="Clientes acima do Verde por perfil; clique na matriz para abrir a fila filtrada">

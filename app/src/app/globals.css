@@ -2,43 +2,28 @@
 
 /* Tokens (referência da skill de dataviz): superfícies, tintas, categórica e status. */
 :root {
-  color-scheme: light;
-  --plane: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f3f4f6;
-  --ink: #191919;
-  --ink-2: #666666;
-  --line: #e7e7e7;
-  --axis: #c2c2c2;
-  --border: rgba(11, 11, 11, 0.1);
-  --cat-1: #257de0;
-  --cat-2: #f47230;
-  --cat-3: #00b894;
-  --cat-4: #6a4ce2;
+  color-scheme: dark;
+  --sidebar: #09090b;
+  --plane: #111215;
+  --surface: #181a1f;
+  --surface-2: #1f2229;
+  --surface-hover: #1f2229;
+  --ink: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --line: rgba(255, 255, 255, 0.08);
+  --axis: #3f3f46;
+  --border: rgba(255, 255, 255, 0.1);
+  --cat-1: #338ced;
+  --cat-2: #e76624;
+  --cat-3: #00a888;
+  --cat-4: #9887ef;
   --st-good: #0aac23;
   --st-warning: #fbb315;
   --st-serious: #f18a59;
   --st-critical: #dc3c3d;
-  --accent: #257de0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --plane: #0b0b0b;
-    --surface: #191919;
-    --surface-2: #222222;
-    --ink: #efefef;
-    --ink-2: #9c9c9c;
-    --line: #303030;
-    --axis: #474747;
-    --border: rgba(255, 255, 255, 0.1);
-    --cat-1: #338ced;
-    --cat-2: #e76624;
-    --cat-3: #00a888;
-    --cat-4: #9887ef;
-    --accent: #338ced;
-  }
+  --accent: #338ced;
+  --accent-soft: #8ab8f0;
 }
 
 @theme inline {
@@ -47,6 +32,10 @@
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-sidebar: var(--sidebar);
+  --color-surface-hover: var(--surface-hover);
+  --color-accent-soft: var(--accent-soft);
   --color-line: var(--line);
   --color-border: var(--border);
   --color-accent: var(--accent);
@@ -77,58 +66,30 @@ body {
   border-radius: 12px;
 }
 
-.operacao-shell {
-  --plane: #f7f5f8;
-  --surface: #ffffff;
-  --surface-2: #f2eef4;
-  --ink: #211d24;
-  --ink-2: #716a76;
-  --line: #e9e4eb;
-  --axis: #c9c1cc;
-  --border: rgba(37, 27, 43, 0.1);
-  --accent: #85517c;
-  color-scheme: light;
-  background: var(--plane);
+/* Tabelas: hover sutil nas linhas (grafite elevado). */
+tbody tr {
+  transition: background-color 120ms ease-out;
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Sidebar única (Admin e Operação): preto profundo, altura total, borda sutil. */
+.app-sidebar {
+  background: var(--sidebar);
   color: var(--ink);
 }
 
-.operacao-sidebar {
-  --ink: #f7f4f8;
-  --ink-2: #a9a2ad;
-  --surface: #211e26;
-  --surface-2: rgba(255, 255, 255, 0.09);
-  --line: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.14);
-  background: linear-gradient(160deg, #17151b, #211c25);
-  color: var(--ink);
-}
-
-.operacao-nav-link {
-  color: #b7b0bb;
-}
-
-.operacao-nav-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
-.operacao-nav-link-active {
-  color: #241d28;
-}
-
-.operacao-nav-active-bg {
-  background: #f6f0f7;
-}
-
-.operacao-profile > div {
+.sidebar-profile > div {
   flex-wrap: wrap;
 }
 
-.operacao-profile form {
+.sidebar-profile form {
   flex-basis: 100%;
 }
 
-.operacao-profile form button {
+.sidebar-profile form button {
   width: 100%;
   justify-content: center;
 }
@@ -136,32 +97,32 @@ body {
 .operacao-stat-card {
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
   padding: 1rem;
-  box-shadow: 0 4px 16px rgba(37, 27, 43, 0.035);
+  transition: background-color 120ms ease-out;
+}
+
+.operacao-stat-card:hover {
+  background: var(--surface-hover);
 }
 
 .operacao-stat-primary {
-  --ink: #ffffff;
-  --ink-2: #c5bec9;
-  --surface-2: rgba(255, 255, 255, 0.12);
-  border-color: #211d26;
-  background: linear-gradient(145deg, #19171e, #2a252e);
-  color: var(--ink);
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
 }
 
-.operacao-filter-control {
-  box-shadow: 0 1px 2px rgba(37, 27, 43, 0.04);
+.operacao-stat-primary:hover {
+  background: color-mix(in oklab, var(--accent) 16%, var(--surface));
 }
 
 .operacao-chip-active {
-  background: #28232c;
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--plane);
 }
 
 .operacao-radar-active {
-  background: color-mix(in oklab, var(--accent) 8%, white);
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
 }
 
 /*

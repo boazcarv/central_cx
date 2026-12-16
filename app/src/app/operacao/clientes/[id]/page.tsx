@@ -41,7 +41,7 @@ function Regua({ f }: { f: CxFicha }) {
   const limites = f.limites.filter((l) => l.min > 0).sort((a, b) => a.min - b.min);
   return (
     <div className="mt-5">
-      <div className="relative h-3 rounded bg-surface">
+      <div className="relative h-3 rounded bg-surface-2">
         <span className="absolute inset-y-0 left-0 rounded" style={{ width: `${f.score}%`, background: cor }} />
         {limites.map((l) => (
           <span key={l.faixa} className="absolute -inset-y-1 w-0.5 bg-ink opacity-50" style={{ left: `${l.min}%` }} title={`${l.faixa} a partir de ${l.min}`} />
@@ -125,7 +125,7 @@ export default async function FichaOperacional({ params }: PageProps<"/operacao/
       </p>
 
       <Reveal className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
-        <section className="h-fit rounded-xl bg-surface-2 p-6 lg:sticky lg:top-4" aria-label="Diagnóstico">
+        <section className="card h-fit p-6 lg:sticky lg:top-4" aria-label="Diagnóstico">
           <div className="flex items-end gap-4">
             <div className="tabular text-8xl font-semibold leading-none tracking-tight" style={{ color: corScore }}>
               {f.score}
@@ -144,7 +144,7 @@ export default async function FichaOperacional({ params }: PageProps<"/operacao/
             {f.categorias.map((c) => (
               <li key={c.categoria} className="grid grid-cols-[8.5em_minmax(0,1fr)_2em] items-center gap-2.5 text-sm">
                 <span>{c.categoria}</span>
-                <span className="h-2.5 overflow-hidden rounded-sm bg-surface">
+                <span className="h-2.5 overflow-hidden rounded-sm bg-surface-2">
                   <span className="block h-full origin-left rounded-sm" style={{ background: COR_CATEGORIA[c.categoria], transform: `scaleX(${c.n / maxCat})` }} />
                 </span>
                 <b className="tabular text-right">{c.n}</b>
@@ -153,7 +153,7 @@ export default async function FichaOperacional({ params }: PageProps<"/operacao/
           </ul>
 
           {m && (
-            <div className="mt-6 rounded-lg border border-border bg-surface p-4">
+            <div className="mt-6 rounded-lg border border-border bg-surface-2 p-4">
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <Siren size={16} style={{ color: "var(--st-critical)" }} aria-hidden />
                 <span className="font-semibold">{m.tipo === "preventivo" ? "Alerta preventivo" : "Alerta multi-setor"}</span>

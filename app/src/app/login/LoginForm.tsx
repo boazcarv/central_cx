@@ -7,7 +7,7 @@ import { useFormStatus } from "react-dom";
 import { entrar, entrarDemo, type EstadoLogin } from "./actions";
 
 const campo =
-  "mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "mt-1 w-full rounded-lg border border-border bg-plane px-3 py-2 text-sm text-ink placeholder:text-ink-3 outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 function Enviar({ children, className, nome, valor }: { children: React.ReactNode; className: string; nome?: string; valor?: string }) {
   const { pending, data } = useFormStatus();
@@ -52,7 +52,7 @@ export function LoginForm({ next, credenciais }: { next: string; credenciais: { 
       <div className="grid gap-2">
         <form action={entrarDemo}>
           <input type="hidden" name="next" value={next} />
-          <Enviar nome="perfil" valor="admin" className="flex w-full items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-left text-sm hover:bg-surface-2">
+          <Enviar nome="perfil" valor="admin" className="flex w-full items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-hover">
             <ShieldCheck size={18} style={{ color: "var(--cat-4)" }} aria-hidden />
             <span className="flex-1">
               <span className="block font-medium">Entrar como Admin / CEO</span>
@@ -62,7 +62,7 @@ export function LoginForm({ next, credenciais }: { next: string; credenciais: { 
         </form>
         <form action={entrarDemo}>
           <input type="hidden" name="next" value={next} />
-          <Enviar nome="perfil" valor="operacional" className="flex w-full items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-left text-sm hover:bg-surface-2">
+          <Enviar nome="perfil" valor="operacional" className="flex w-full items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface-hover">
             <UserRound size={18} style={{ color: "var(--cat-1)" }} aria-hidden />
             <span className="flex-1">
               <span className="block font-medium">Entrar como Usuário Operacional</span>
@@ -72,7 +72,7 @@ export function LoginForm({ next, credenciais }: { next: string; credenciais: { 
         </form>
       </div>
 
-      <details className="mt-4 text-xs text-ink-2">
+      <details className="mt-4 text-xs text-ink-3">
         <summary className="cursor-pointer">Credenciais do login padrão</summary>
         <ul className="mt-2 space-y-1 font-mono">
           {credenciais.map((c) => (

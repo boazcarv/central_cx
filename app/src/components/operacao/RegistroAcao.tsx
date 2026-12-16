@@ -39,7 +39,7 @@ export function RegistroAcao({ clienteId }: { clienteId: number }) {
 
   return (
     <form onSubmit={registrar} className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-line pt-4">
-      <select aria-label="Situação da ação" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
+      <select aria-label="Situação da ação" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-border bg-plane px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent">
         {STATUS.map((s) => <option key={s}>{s}</option>)}
       </select>
       <button type="submit" className="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-surface active:scale-[0.97]">
@@ -50,7 +50,7 @@ export function RegistroAcao({ clienteId }: { clienteId: number }) {
         onChange={(e) => setObs(e.target.value)}
         placeholder="O que foi feito ou combinado com o cliente"
         aria-label="Observação"
-        className="col-span-2 min-h-[64px] rounded-lg border border-border bg-surface p-2.5 text-sm"
+        className="col-span-2 min-h-[64px] rounded-lg border border-border bg-plane p-2.5 text-sm text-ink placeholder:text-ink-3 focus-visible:outline-2 focus-visible:outline-accent"
       />
       <div className="col-span-2 space-y-0.5 text-xs text-ink-2">
         {regs.slice(0, 4).map((r, i) => (
@@ -59,7 +59,7 @@ export function RegistroAcao({ clienteId }: { clienteId: number }) {
             {r.obs ? ` · ${r.obs}` : ""}
           </div>
         ))}
-        <div className="pt-1">No protótipo o registro fica só neste navegador. Na versão integrada, vira tarefa no Bitrix24 (simulado, LGPD).</div>
+        <div className="pt-1 text-ink-3">No protótipo o registro fica só neste navegador. Na versão integrada, vira tarefa no Bitrix24 (simulado, LGPD).</div>
       </div>
     </form>
   );

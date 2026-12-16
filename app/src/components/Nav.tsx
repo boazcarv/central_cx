@@ -41,11 +41,11 @@ export function Nav() {
                 setClique({ href, de: pathname });
               }}
               aria-current={ativo ? "page" : undefined}
-              className={`relative flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm ${
-                ativo ? "font-medium text-ink" : "text-ink-2 hover:text-ink"
+              className={`relative flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-colors ${
+                ativo ? "font-medium text-ink" : "text-ink-2 hover:bg-white/5 hover:text-ink"
               }`}
             >
-              {ativo && <motion.span layoutId="nav-ativo" transition={TRANSICAO} className="absolute inset-0 rounded-lg bg-surface-2" aria-hidden />}
+              {ativo && <motion.span layoutId="nav-ativo" transition={TRANSICAO} className="absolute inset-0 rounded-lg border border-white/10 bg-surface-2" aria-hidden />}
               <Icon size={16} aria-hidden className="relative" />
               <span className="relative">{label}</span>
             </Link>

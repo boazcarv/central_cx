@@ -11,9 +11,9 @@ import { FAIXAS, PERFIS, SETORES, type Faixa } from "@/lib/types";
 
 import { ScoreBloco } from "./ScoreBloco";
 
-const PASSO = 60;
+const PASSO = 20; // número de linhas a mais a cada clique no botão "Mostrar mais"
 const ALERTA: Faixa[] = ["VERMELHO CRÍTICO", "VERMELHO", "AMARELO"];
-const sel = "operacao-filter-control rounded-lg border border-border bg-surface px-3 py-2 text-sm";
+const sel = "rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-3 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-accent";
 // Verdes sob demanda: uma requisição por sessão, iniciada já no hover/foco do chip.
 let verdesPromise: Promise<CxLinha[]> | null = null;
 const carregarVerdes = () =>
@@ -28,7 +28,7 @@ const normaliza = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "
 
 /**
  * Fila filtrável (lista do `central_cx`): chips de faixa, busca e filtros aplicados no navegador
- * sobre a lista enxuta do adaptador. Renderiza 60 linhas por vez para cada resposta ficar bem
+ * sobre a lista enxuta do adaptador. Renderiza 20 linhas por vez para cada resposta ficar bem
  * abaixo de 280 ms; a busca usa `useDeferredValue` para a digitação nunca travar.
  */
 export function FilaOperacional({ linhas: alerta, porFaixa }: { linhas: CxLinha[]; porFaixa: Record<Faixa, number> }) {
@@ -104,7 +104,7 @@ export function FilaOperacional({ linhas: alerta, porFaixa }: { linhas: CxLinha[
               onPointerEnter={f === "VERDE" ? () => void carregarVerdes().catch(() => {}) : undefined}
               onFocus={f === "VERDE" ? () => void carregarVerdes().catch(() => {}) : undefined}
               className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors active:scale-[0.97] ${
-                on ? "operacao-chip-active border-transparent" : "operacao-chip border-border bg-surface text-ink-2 hover:text-ink"
+                on ? "operacao-chip-active border-transparent" : "border-border bg-surface text-ink-2 hover:text-ink"
               }`}
             >
               {f === "VERDE" && carregando ? (
@@ -174,7 +174,7 @@ export function FilaOperacional({ linhas: alerta, porFaixa }: { linhas: CxLinha[
               <ScoreBloco score={l.score} faixa={l.faixa} />
               <span className="min-w-0">
                 <span className="block truncate font-medium">{l.nome}</span>
-                <span className="block text-xs text-ink-2">
+                <span className="block text-xs text-ink-3">
                   {l.empresa} · {l.segmento} · {brl(l.valorMensal)}/mês
                 </span>
                 {(l.proativo || l.cancelamento) && (

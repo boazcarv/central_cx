@@ -34,7 +34,7 @@ export default async function OperacaoPage() {
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Fila do dia</h1>
           <p className="mt-1 text-sm text-ink-2">Clientes em risco e mobilização dos quatro setores.</p>
         </div>
-        <div className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm shadow-sm">
+        <div className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm">
           <CalendarClock size={16} className="text-accent" aria-hidden />
           <span>
             <span className="block text-[11px] text-ink-2">Triagem dos quatro setores até</span>
