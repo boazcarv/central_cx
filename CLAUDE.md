@@ -63,7 +63,7 @@ Todo cliente ativo em `2026-08-31` deve receber:
 
 ## Perfis de Acesso e Visões (`/login`)
 - Sessão de demonstração em cookie assinado (`cx_sessao`, HMAC; segredo em `CX_SESSION_SECRET`), validada em `app/src/proxy.ts` (antigo middleware) e de novo nos layouts.
-- **`admin` (CEO):** rotas do grupo `app/src/app/(admin)/` — painel executivo, fila, Raio-X, ROI do piloto, saúde do modelo e arquitetura; também pode abrir `/operacao`.
+- **`admin` (CEO):** rotas do grupo `app/src/app/admin/` — painel executivo, fila, Raio-X, ROI do piloto, saúde do modelo e arquitetura; também pode abrir `/operacao`.
 - **`operacional`:** só `/operacao` (telas adaptadas do protótipo `central_cx/`) e `/api/operacao/*`; demais páginas redirecionam para `/operacao` e demais APIs respondem 403.
 - A visão operacional consome apenas `app/src/lib/adapters/cxAdapter.ts`: score/faixa, motivo resumido, ponto afetado, setor líder, SLA 24h e canais. Nunca expor probabilidades, contribuições/pesos, cenários ou métricas do modelo nessa visão.
 

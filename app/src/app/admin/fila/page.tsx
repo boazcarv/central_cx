@@ -10,7 +10,7 @@ import { brl, brlK, data, dataHora, int, vigenciaTexto } from "@/lib/format";
 
 const POR_PAGINA = 50;
 
-export default async function Fila({ searchParams }: PageProps<"/fila">) {
+export default async function Fila({ searchParams }: PageProps<"/admin/fila">) {
   const sp = await searchParams;
   const f = parseFiltros(sp);
   const { ordem, dir, pagina } = parseOrdem(sp);
@@ -26,7 +26,7 @@ export default async function Fila({ searchParams }: PageProps<"/fila">) {
   const href = (patch: Record<string, string | undefined>) => {
     const s = new URLSearchParams();
     for (const [k, v] of Object.entries({ ...base, ...patch })) if (v) s.set(k, v);
-    return `/fila?${s}`;
+    return `/admin/fila?${s}`;
   };
   const ordHref = (o: Ordem) => {
     const padraoAsc = o === "prazo" || o === "vigencia";
@@ -86,7 +86,7 @@ export default async function Fila({ searchParams }: PageProps<"/fila">) {
             {linhas.map((l, i) => (
               <tr key={l.id} className="border-b border-line align-top last:border-0 hover:bg-surface-2">
                 <td className="px-3 py-2.5">
-                  <ClienteLink href={`/clientes/${l.id}`} className="block truncate font-medium hover:underline" title={l.nome}>
+                  <ClienteLink href={`/admin/clientes/${l.id}`} className="block truncate font-medium hover:underline" title={l.nome}>
                     <span className="mr-1 text-xs font-normal text-ink-2">{(atual - 1) * POR_PAGINA + i + 1}.</span>
                     {l.nome}
                   </ClienteLink>

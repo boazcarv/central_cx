@@ -18,9 +18,9 @@ cd app && npm install && npm run dev      # http://localhost:3000
 | Rota | Visão |
 |---|---|
 | `/` | Painel Executivo (KPIs, faixas, perfil × faixa, Prevenção NOC) — filtros `empresa`, `segmento`, `perfil` |
-| `/fila` | Fila priorizada (ordem `score`/`valor`/`vigencia`/`prazo`, filtros + busca, 50 por página) |
-| `/clientes/[id]` | Raio-X: diagnóstico, checklist, linha do tempo 90d, saúde por ponto |
-| `/arquitetura?cliente=ID` | Fluxo de dados, payload Bitrix24 simulado, simulador "E se?" |
+| `/admin/fila` | Fila priorizada (ordem `score`/`valor`/`vigencia`/`prazo`, filtros + busca, 50 por página) |
+| `/admin/clientes/[id]` | Raio-X: diagnóstico, checklist, linha do tempo 90d, saúde por ponto |
+| `/admin/arquitetura?cliente=ID` | Fluxo de dados, payload Bitrix24 simulado, simulador "E se?" |
 | `/operacao` | Fila operacional; validação e envio de XLSX/ZIP para `data/raw/`, apenas para o perfil operacional |
 | `/api/operacao/planilhas` | Salva planilhas validadas em `data/raw/`; exige sessão operacional e recusa nomes duplicados |
 | `/api/resumo`, `/api/clientes`, `/api/clientes/[id]`, `/api/clientes/[id]/timeline`, `/api/clientes/[id]/bitrix-payload` | APIs somente leitura |

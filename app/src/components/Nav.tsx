@@ -10,10 +10,10 @@ import { marcarInteracao } from "./motion/orcamento";
 import { TRANSICAO } from "./motion/tokens";
 
 const ITENS = [
-  { href: "/", label: "Painel Executivo", icon: LayoutDashboard, match: (p: string) => p === "/" },
-  { href: "/fila", label: "Fila de Ação", icon: ClipboardList, match: (p: string) => p.startsWith("/fila") },
-  { href: "/clientes", label: "Raio-X do Cliente", icon: ScanSearch, match: (p: string) => p.startsWith("/clientes") },
-  { href: "/arquitetura", label: "Arquitetura & Integração", icon: Network, match: (p: string) => p.startsWith("/arquitetura") },
+  { href: "/admin", label: "Painel Executivo", icon: LayoutDashboard, match: (p: string) => p === "/admin" },
+  { href: "/admin/fila", label: "Fila de Ação", icon: ClipboardList, match: (p: string) => p.startsWith("/admin/fila") },
+  { href: "/admin/clientes", label: "Raio-X do Cliente", icon: ScanSearch, match: (p: string) => p.startsWith("/admin/clientes") },
+  { href: "/admin/arquitetura", label: "Arquitetura & Integração", icon: Network, match: (p: string) => p.startsWith("/admin/arquitetura") },
   { href: "/operacao", label: "Visão Operacional", icon: UsersRound, match: (p: string) => p.startsWith("/operacao") },
 ];
 

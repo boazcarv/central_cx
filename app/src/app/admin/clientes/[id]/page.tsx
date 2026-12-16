@@ -13,14 +13,14 @@ import { empresaCurta, getCliente, getSnapshot, getTimeline } from "@/lib/data";
 import { brl, data, dataHora, duracao, FAIXA_COR, scoreTxt, GRUPO_COR, GRUPO_ROTULO, int, num, pct, vigenciaTexto } from "@/lib/format";
 import { JANELAS, SETORES, type Cliente, type Evidencia, type Grupo, type Ponto } from "@/lib/types";
 
-export async function generateMetadata({ params }: PageProps<"/clientes/[id]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/admin/clientes/[id]">): Promise<Metadata> {
   const c = getCliente(Number((await params).id));
   return { title: c ? `${c.nome} — Raio-X` : "Cliente não encontrado" };
 }
 
 const FONTE_ICONE: Record<string, typeof Database> = { Zabbix: RadioTower, Bitrix24: TicketCheck, Omie: Receipt };
 
-export default async function RaioX({ params }: PageProps<"/clientes/[id]">) {
+export default async function RaioX({ params }: PageProps<"/admin/clientes/[id]">) {
   const id = Number((await params).id);
   const c = getCliente(id);
   if (!c) notFound();
@@ -32,7 +32,7 @@ export default async function RaioX({ params }: PageProps<"/clientes/[id]">) {
 
   return (
     <>
-      <Link href="/fila" className="mb-3 inline-flex items-center gap-1 text-xs text-ink-2 hover:text-ink">
+      <Link href="/admin/fila" className="mb-3 inline-flex items-center gap-1 text-xs text-ink-2 hover:text-ink">
         <ArrowLeft size={12} /> Fila de ação
       </Link>
       <header className="mb-5 flex flex-wrap items-start justify-between gap-4">

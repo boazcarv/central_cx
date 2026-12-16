@@ -13,7 +13,7 @@ export async function getPerfil(): Promise<PerfilSessao | null> {
 export async function exigirPerfil(...aceitos: PerfilSessao[]): Promise<PerfilSessao> {
   const perfil = await getPerfil();
   if (!perfil) redirect("/login");
-  if (!aceitos.includes(perfil)) redirect(perfil === "admin" ? "/" : "/operacao");
+  if (!aceitos.includes(perfil)) redirect(perfil === "admin" ? "/admin" : "/operacao");
   return perfil;
 }
 

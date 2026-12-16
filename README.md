@@ -193,9 +193,9 @@ Os JSONs são recarregados automaticamente pelo servidor quando o arquivo em dis
 | Rota | Função |
 |---|---|
 | `/` | Painel executivo, KPIs, faixas de risco e prevenção NOC |
-| `/fila` | Fila priorizada de clientes com filtros e busca |
-| `/clientes/[id]` | Diagnóstico, evidências, checklist e linha do tempo |
-| `/arquitetura` | Fluxo de dados, modelo, payload e simulador |
+| `/admin/fila` | Fila priorizada de clientes com filtros e busca |
+| `/admin/clientes/[id]` | Diagnóstico, evidências, checklist e linha do tempo |
+| `/admin/arquitetura` | Fluxo de dados, modelo, payload e simulador |
 
 ## API somente leitura
 

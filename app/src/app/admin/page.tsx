@@ -37,7 +37,7 @@ function qs(base: Record<string, string | undefined>, extra: Record<string, stri
   return sp.toString();
 }
 
-export default async function PainelExecutivo({ searchParams }: PageProps<"/">) {
+export default async function PainelExecutivo({ searchParams }: PageProps<"/admin">) {
   const sp = await searchParams;
   const f = parseFiltros(sp);
   const filtros = { empresa: f.empresa, segmento: f.segmento, perfil: f.perfil };
@@ -128,7 +128,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
           }
           subtitle={`Cada cliente em risco gera um alerta no Bitrix24 para os 4 setores, com triagem em ${meta.sla_triagem_horas}h e um setor líder conforme o perfil`}
           action={
-            <Link href={`/arquitetura`} className="text-xs text-accent hover:underline">
+            <Link href={`/admin/arquitetura`} className="text-xs text-accent hover:underline">
               Ver payload
             </Link>
           }
@@ -152,7 +152,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
               return (
                 <li key={s} className="text-xs">
                   <div className="flex items-baseline justify-between gap-2">
-                    <Link href={`/fila?${qs(filtros, { lider: s })}`} className="hover:underline">
+                    <Link href={`/admin/fila?${qs(filtros, { lider: s })}`} className="hover:underline">
                       <span className="font-medium">{s}</span> <span className="text-ink-2">· {papel}</span>
                     </Link>
                     <span className="tabular whitespace-nowrap text-ink-2">
@@ -235,7 +235,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
                   {FAIXAS.map((fx) => (
                     <td key={fx} className="py-1.5 text-right">
                       {r.perfilXFaixa[p][fx] ? (
-                        <Link className="hover:underline" href={`/fila?${qs(filtros, { perfil: p, faixa: fx })}`}>
+                        <Link className="hover:underline" href={`/admin/fila?${qs(filtros, { perfil: p, faixa: fx })}`}>
                           {r.perfilXFaixa[p][fx]}
                         </Link>
                       ) : (
@@ -261,7 +261,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
           }
           subtitle="Clientes de perfil Técnico em Amarelo: o problema ainda é só de rede — agir antes que vire Misto/Vermelho."
           action={
-            <Link href={`/fila?${qs({ empresa: f.empresa, segmento: f.segmento }, { perfil: "Técnico", faixa: "AMARELO" })}`} className="text-xs text-accent hover:underline">
+            <Link href={`/admin/fila?${qs({ empresa: f.empresa, segmento: f.segmento }, { perfil: "Técnico", faixa: "AMARELO" })}`} className="text-xs text-accent hover:underline">
               Abrir na fila
             </Link>
           }
@@ -295,7 +295,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
               <ul className="space-y-1 text-xs">
                 {incidentesAtivos.map((i) => (
                   <li key={i.eventid} className="flex flex-wrap items-center justify-between gap-2">
-                    <ClienteLink href={`/clientes/${i.cliente.id}`} className="hover:underline">
+                    <ClienteLink href={`/admin/clientes/${i.cliente.id}`} className="hover:underline">
                       {i.ponto}
                     </ClienteLink>
                     <span className="text-ink-2">
@@ -318,7 +318,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
           }
           subtitle={`Concentração de alarmes Zabbix e chamados no mesmo ponto nos últimos ${meta.radar_proativo.janela_dias} dias, mesmo sem atraso no Omie: abordar antes de o cliente reclamar`}
           action={
-            <Link href={`/fila?${qs(filtros, { proativo: "1" })}`} className="text-xs text-accent hover:underline">
+            <Link href={`/admin/fila?${qs(filtros, { proativo: "1" })}`} className="text-xs text-accent hover:underline">
               Abrir na fila
             </Link>
           }
@@ -344,7 +344,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
                 return (
                   <li key={c.id} className="py-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <ClienteLink href={`/clientes/${c.id}`} className="truncate text-sm font-medium hover:underline">
+                      <ClienteLink href={`/admin/clientes/${c.id}`} className="truncate text-sm font-medium hover:underline">
                         {c.nome}
                       </ClienteLink>
                       <FaixaBadge faixa={c.faixa} score={c.score} />
@@ -368,7 +368,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
           title="Prioridades do dia"
           subtitle="Maiores scores com os filtros atuais"
           action={
-            <Link href={`/fila?${qs(filtros, {})}`} className="inline-flex items-center gap-1 text-xs text-accent hover:underline">
+            <Link href={`/admin/fila?${qs(filtros, {})}`} className="inline-flex items-center gap-1 text-xs text-accent hover:underline">
               Fila completa <ArrowRight size={12} />
             </Link>
           }
@@ -377,7 +377,7 @@ export default async function PainelExecutivo({ searchParams }: PageProps<"/">) 
             {top.map((c) => (
               <li key={c.id} className="py-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <ClienteLink href={`/clientes/${c.id}`} className="truncate text-sm font-medium hover:underline">
+                  <ClienteLink href={`/admin/clientes/${c.id}`} className="truncate text-sm font-medium hover:underline">
                     {c.nome}
                   </ClienteLink>
                   <FaixaBadge faixa={c.faixa} score={c.score} />
@@ -420,7 +420,7 @@ function NocItem({ c }: { c: Cliente }) {
     <li className="grid gap-2 py-3 md:grid-cols-[1fr_auto]">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <ClienteLink href={`/clientes/${c.id}`} className="text-sm font-medium hover:underline">
+          <ClienteLink href={`/admin/clientes/${c.id}`} className="text-sm font-medium hover:underline">
             {c.nome}
           </ClienteLink>
           <FaixaBadge faixa={c.faixa} score={c.score} />

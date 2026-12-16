@@ -15,7 +15,7 @@ export const PERFIL_ROTULO: Record<PerfilSessao, string> = {
 };
 
 export const ROTA_INICIAL: Record<PerfilSessao, string> = {
-  admin: "/",
+  admin: "/admin",
   operacional: "/operacao",
 };
 

@@ -33,7 +33,7 @@ import { FAIXAS, SETORES } from "@/lib/types";
 type Chamada = { metodo: string; payload: Record<string, unknown> };
 type Payload = { chamadas: Chamada[]; comunicacao_cliente: { metodo: string; canal: string; status: string }[] };
 
-export default async function Arquitetura({ searchParams }: PageProps<"/arquitetura">) {
+export default async function Arquitetura({ searchParams }: PageProps<"/admin/arquitetura">) {
   const sp = await searchParams;
   const snap = getSnapshot();
   const elegiveis = snap.clientes.filter((c) => c.integracao_simulada);
@@ -231,7 +231,7 @@ export default async function Arquitetura({ searchParams }: PageProps<"/arquitet
             fase. Veja as mensagens de cada cliente no Raio-X.
           </p>
           {c.comunicacao && (
-            <ClienteLink href={`/clientes/${c.id}`} className="mt-2 inline-block text-xs text-accent hover:underline">
+            <ClienteLink href={`/admin/clientes/${c.id}`} className="mt-2 inline-block text-xs text-accent hover:underline">
               Abrir mensagens de {c.nome} no Raio-X
             </ClienteLink>
           )}

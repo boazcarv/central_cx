@@ -17,7 +17,7 @@ export function NavOperacao({ admin, extra }: { admin: boolean; extra?: ReactNod
   const pathname = usePathname();
   const itens = [
     { href: "/operacao", label: "Fila do dia", icon: ClipboardList, ativo: pathname.startsWith("/operacao") },
-    ...(admin ? [{ href: "/", label: "Painel executivo", icon: LayoutDashboard, ativo: false }] : []),
+    ...(admin ? [{ href: "/admin", label: "Painel executivo", icon: LayoutDashboard, ativo: false }] : []),
   ];
   return (
     <LayoutGroup id="nav-operacao">
